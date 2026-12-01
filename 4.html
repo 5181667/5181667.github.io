@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+本文件引用的所有图片地址清单 (Referenced Image URLs & Local Paths)
+--------------------------------------------------------------------------------
+01 坐姿器械腿举 (Seated Leg Press)
+  本地: assets/workout/leg/01_seated_leg_press.jpg
+  原主图: https://www.puregym.com/media/zuspqi2u/seated-leg-press.jpg?quality=80
+  备用: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRakDjYZGHU9MgVQ7xCMLOKV8dGzfzdX99aLy5kIOcIJMVsfkWyINWUMa8V&s=10
+
+02 哑铃高脚杯深蹲 (Dumbbell Goblet Squat)
+  本地: assets/workout/leg/02_goblet_squat.jpg
+  原主图: https://www.puregym.com/media/h5kbjugt/goblet-squat.jpg?quality=80
+  备用1: https://images.ctfassets.net/8urtyqugdt2l/56AQL6OUTCfTjfSzcmkl3r/e86840c8ea82de5a79f0439fd15cff7c/goblet-squat.jpg
+  备用2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAdhvHgpjGlu5hM6u7NHfbn3Y1BL1gjWeC1dBr0F3hIe8Qz2s8wKhhLwY&s=10
+
+03 坐姿腿弯举 (Seated Leg Curl)
+  本地: assets/workout/leg/03_seated_leg_curl.jpg
+  原主图: https://www.puregym.com/media/kq0hvbec/hamstring-curl.jpg?quality=80
+  备用1: https://images.ctfassets.net/8urtyqugdt2l/4DRhERHEzOSi7POHiecCsT/b923dfac31133585e0b337b7201ad19f/desktop-prone-vs-seated-leg-curl.jpg
+  备用2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuy-rX1mtfykn-b5RJJfaDLoIAd-zLHEyqYgpKzzxys9hOTDfFiXfXUx4&s=10
+
+04 俯身鸟狗式 (Bird Dog Core Stability)
+  本地: assets/workout/leg/04_bird_dog.webp
+  原主图: https://media.post.rvohealth.io/wp-content/uploads/sites/2/2021/02/NarrowVibrantHawk-size_restricted.gif
+  备用1: https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_3840,q_90/https://downloads.ctfassets.net/6ilvqec50fal/5nQGp48V3EAxox4AO3eMF6/8ae484c40222dcd33c03c3da6b99ebcb/2024.10.02_OUTDOOR_APP_PILATES_REGINAS_WORKOUT_PILATES_0188.jpg
+  备用2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyapR0T0Ue33wfuGWQQDBlTfBgS4H0MFIsjXkGj5hLdF9UYTfk28NyONs&s=10
+
+05 前臂平板支撑 (Forearm Plank)
+  本地: assets/workout/leg/05_forearm_plank.jpg
+  原主图: https://cdn.yogajournal.com/wp-content/uploads/2022/01/Forearm-Plank_Andrew-Clark.jpg?auto=webp&width=3840&quality=75&fit=cover
+  备用1: https://res.cloudinary.com/ggus-dev/image/private/s--t_C9Ockd--/c_auto,g_auto,w_3840,h_2400/v1/25fcf1e9/blog-post-how-to-do-a-proper-plank.webp?_a=BAAAV6DQ
+  备用2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCqOPz2bZLFdTsL0zghzq1jqh7Ppd1pxIVl2FBEp7YIfiIyfpr7S2gQ1E&s=10
+
+06 椭圆机低冲击燃脂 (Elliptical Low-Impact Cardio)
+  本地: assets/workout/leg/06_elliptical.webp
+  原主图: https://images.loseitblog.com/images/elliptical-for-fat-loss-1440x810.jpg
+  备用1: https://www.lifespanfitness.com.au/cdn/shop/articles/Elliptical-Trainer_01_2a6a7374-dcda-43be-89cf-281b82ba569e.jpg?v=1737347790
+  备用2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoJrbzwvLM1Iqe7LACaVVd62zHRlW116h1JDuFH_YOTc3bklYuozs_44Y&s=10
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精简练腿与核心燃脂 · 动作图解手册</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #182230;
+      --text-sub: #475467;
+      --text-muted: #667085;
+      --border: #e4e7ec;
+      --accent: #6d28d9;
+      --accent-soft: #f5f3ff;
+      --accent-border: #ddd6fe;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --tip-bg: #f0f9ff;
+      --tip-border: #bae6fd;
+      --tip-text: #075985;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #4c1d95 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 740px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 8px;
+      color: #f8fafc;
+    }
+
+    /* Sticky Quick Jump Nav */
+    .quick-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .quick-nav a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Card & Sections */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-heading h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .panel h3 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    /* Overview Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 620px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    .row-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .row-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Two-column guide grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clean-list strong {
+      color: var(--text-main);
+    }
+
+    /* Exercise Cards */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 72px;
+    }
+
+    .exercise-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .exercise-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .num-badge {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .exercise-title-group h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .en-name {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .exercise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .volume-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .muscle-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Real Photo Figure */
+    .photo-figure {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 14px;
+      text-align: center;
+    }
+
+    .photo-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 430px;
+      cursor: zoom-in;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+
+    .photo-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .photo-caption strong {
+      color: var(--text-sub);
+    }
+
+    /* Exercise Body */
+    .exercise-body {
+      padding: 22px 24px 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .steps-block h4,
+    .notes-block h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .steps-list li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .steps-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steps-list strong {
+      color: var(--text-main);
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .callout:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-tip {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    /* Footer */
+    .footer-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox for clicking photos */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96%;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px 12px 48px;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .two-col,
+      .exercise-body {
+        grid-template-columns: 1fr;
+      }
+      .exercise-header,
+      .photo-figure,
+      .exercise-body,
+      .panel {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .photo-frame,
+      .photo-frame img {
+        max-height: 300px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .quick-nav,
+      .lightbox {
+        display: none !important;
+      }
+      .exercise-card,
+      .panel,
+      .guide-box {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <span class="hero-eyebrow">3上肢 + 1精简腿 · 下肢代谢与核心日阅读版</span>
+      <h1>精简练腿与核心燃脂 · 动作详解手册</h1>
+      <p>
+        专为“上肢优先塑形 + 稳健减脂”设计的轻负担下肢方案：用 25 分钟护膝下肢动作激活全身最大肌群、拉高全天燃脂代谢（不练废腿不影响日常走路），同时为连续训练后的胸、背、肩留出完整修复窗口，方便后天满血重启上肢训练。
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">总时长：45–50 分钟</span>
+        <span class="meta-pill">精简护膝下肢：25 分钟（3 动作）</span>
+        <span class="meta-pill">核心收腹 + 椭圆机：20 分钟（3 动作）</span>
+        <span class="meta-pill">点击任意实拍图可放大查看细节</span>
+      </div>
+    </header>
+
+    <!-- Quick Jump Navigation -->
+    <nav class="quick-nav" aria-label="快速跳转">
+      <a href="#overview">一页总览</a>
+      <a href="#warmup">护膝热身与口诀</a>
+      <a href="#ex-1">01 坐姿器械腿举</a>
+      <a href="#ex-2">02 哑铃高脚杯深蹲</a>
+      <a href="#ex-3">03 坐姿腿弯举</a>
+      <a href="#ex-4">04 俯身鸟狗式</a>
+      <a href="#ex-5">05 前臂平板支撑</a>
+      <a href="#ex-6">06 椭圆机燃脂</a>
+      <a href="#recovery">练后恢复与衔接</a>
+    </nav>
+
+    <!-- Overview Table -->
+    <section id="overview" class="panel">
+      <h3>一页式训练总览表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>顺序</th>
+              <th>动作名称</th>
+              <th>主要目标肌群</th>
+              <th>建议组数 × 次数</th>
+              <th>组间休息</th>
+              <th>核心控制要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>热身</td>
+              <td>平坡慢走 + 摆腿 + 徒手深蹲</td>
+              <td>髋、膝、踝关节润滑</td>
+              <td>共 4 分钟</td>
+              <td>—</td>
+              <td>充分活动下肢关节，避免冷启动膝盖弹响</td>
+            </tr>
+            <tr>
+              <td>01</td>
+              <td><a class="row-link" href="#ex-1">坐姿器械腿举</a></td>
+              <td>股四头肌、臀大肌</td>
+              <td>3 组 × 12 次</td>
+              <td>75 秒</td>
+              <td>腰臀贴死靠垫，蹬至顶点保留微屈不锁膝</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><a class="row-link" href="#ex-2">哑铃高脚杯深蹲</a></td>
+              <td>股四头肌、臀部、核心稳定</td>
+              <td>3 组 × 12 次</td>
+              <td>60 秒</td>
+              <td>哑铃贴胸挺直上身，双膝对准脚尖微外展</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><a class="row-link" href="#ex-3">坐姿腿弯举</a></td>
+              <td>大腿后侧（腘绳肌）</td>
+              <td>3 组 × 12–15 次</td>
+              <td>60 秒</td>
+              <td>膝关节对准轴心，脚尖微勾发力勾至底部</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td><a class="row-link" href="#ex-4">俯身鸟狗式</a></td>
+              <td>深层腹横肌、脊柱抗旋转</td>
+              <td>3 组 × 每侧 10 次</td>
+              <td>45 秒</td>
+              <td>骨盆保持水平不翻转，伸直后停顿 2 秒</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td><a class="row-link" href="#ex-5">前臂平板支撑</a></td>
+              <td>核心整体收紧、腹横肌</td>
+              <td>3 组 × 40–45 秒</td>
+              <td>45 秒</td>
+              <td>微卷尾骨夹臀，头背臀脚成一线绝不塌腰</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td><a class="row-link" href="#ex-6">椭圆机低冲击燃脂</a></td>
+              <td>全身低冲击有氧、下肢排酸</td>
+              <td>15 分钟（轻中阻力）</td>
+              <td>—</td>
+              <td>全脚掌贴合踏板不踮脚，匀速顺畅呼吸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Warmup & Cues -->
+    <section id="warmup" class="two-col">
+      <div class="guide-box">
+        <h3>开练前 4 分钟护膝动态热身</h3>
+        <ul class="clean-list">
+          <li><strong>平坡慢走（3 分钟）：</strong>跑步机坡度 0%、速度 4.5 km/h 轻松热身，让下肢温度和膝关节滑液先上来。</li>
+          <li><strong>扶墙前后摆腿（左右各 12 次）：</strong>手扶器械立柱，放松大幅度前后摆动单腿，把久坐偏紧的髋屈肌和大腿后侧活动开。</li>
+          <li><strong>徒手慢速深蹲（1 组 × 12 次）：</strong>不拿任何负重，下放 2 秒、起立 1 秒，顺便检查膝盖和脚踝有没有发紧或卡顿感。</li>
+        </ul>
+      </div>
+      <div class="guide-box">
+        <h3>精简练腿“护膝不伤腰”3 个口诀</h3>
+        <ul class="clean-list">
+          <li><strong>膝盖永远顺着脚尖走：</strong>无论腿举还是深蹲，发力蹬起那一瞬间脑子里想着“把双膝微微往外顶开”，杜绝膝盖往中间磕（膝内扣）。</li>
+          <li><strong>顶点留微屈，绝不锁死：</strong>腿举蹬到最直时留出 5°–10° 的微小弯曲，既保护膝关节韧带，又能让肌肉持续受力不卸压。</li>
+          <li><strong>每组留 2 次余力：</strong>今天是“精简代谢腿”，核心目标是安全激活大肌群和拉高热量消耗，选能标准控稳的中等重量，不必冲极限力竭。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Part 1 -->
+    <div class="section-heading">
+      <h2>第一部分：精简护膝下肢力量</h2>
+      <span class="section-badge">预计耗时 25 分钟 · 3 个核心动作</span>
+    </div>
+
+    <!-- Exercise 1 -->
+    <article id="ex-1" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">01</div>
+          <div>
+            <h3>坐姿器械腿举</h3>
+            <div class="en-name">Seated Leg Press</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：股四头肌 · 臀大肌</span>
+          <span class="volume-pill">3 组 × 12 次 · 休 75 秒</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/01_seated_leg_press.jpg"
+            data-fallback="https://www.puregym.com/media/zuspqi2u/seated-leg-press.jpg?quality=80"
+            data-fallback2="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRakDjYZGHU9MgVQ7xCMLOKV8dGzfzdX99aLy5kIOcIJMVsfkWyINWUMa8V&s=10"
+            alt="坐姿器械腿举健身房实拍示范图，展示腰背与臀部紧贴靠垫、双手握稳座椅两侧把手、双脚与肩同宽踩在踏板上屈膝蓄力的姿态"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>注意双脚与肩同宽平稳踩在踏板中上部、全脚掌贴实不悬空；双手拉稳座椅两侧把手，把屁股和下背牢牢固定在靠垫上。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准动作拆解</h4>
+          <ol class="steps-list">
+            <li><strong>调座椅与脚位：</strong>调整座椅距离使起始屈膝接近 90°；坐稳后确保后脑勺、上背、下腰与臀部贴实靠垫，双脚与肩同宽踩在踏板中上部，脚尖微朝外约 15°。</li>
+            <li><strong>全脚掌平稳蹬出：</strong>呼气，用脚跟和全脚掌均匀发力将踏板向前蹬出，直到双腿接近伸直（保留 5°–10° 微屈不锁死膝盖），短暂停顿感受大腿前侧收紧。</li>
+            <li><strong>慢速控制回收：</strong>吸气，用 2 秒缓慢屈膝让踏板回到接近 90° 的起始位置（配重片不猛烈相撞卸力），立刻衔接下一次蹬出。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">大体重与新手最稳的练腿起点</div>
+            靠背把脊柱和腰椎完全托住，不用分心维持平衡，能安全、高效地唤醒整块股四头肌，把心率和全身代谢瞬间带起来。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            切忌蹬到顶把膝盖彻底打直锁死（极易给膝关节造成反弓压力）；回放时如果发现尾椎和屁股被顶得卷起离开靠垫，说明座椅调得太近，往后调远一格即可。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercise 2 -->
+    <article id="ex-2" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">02</div>
+          <div>
+            <h3>哑铃高脚杯深蹲</h3>
+            <div class="en-name">Dumbbell Goblet Squat</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：大腿前侧 · 臀部 · 核心</span>
+          <span class="volume-pill">3 组 × 12 次 · 休 60 秒</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/02_goblet_squat.jpg"
+            data-fallback="https://www.puregym.com/media/h5kbjugt/goblet-squat.jpg?quality=80"
+            data-fallback2="https://images.ctfassets.net/8urtyqugdt2l/56AQL6OUTCfTjfSzcmkl3r/e86840c8ea82de5a79f0439fd15cff7c/goblet-squat.jpg"
+            alt="高脚杯深蹲实拍示范图，展示双手在胸前竖直托稳负重、双脚略宽于肩、脚尖微外展并保持上身挺直下蹲至大腿平行地面的标准底部姿态"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>注意底部的三个关键细节——双脚全脚掌踩实地面、双膝明显朝向脚尖方向外展不内扣、胸口始终挺直朝前不弯腰驼背（可用哑铃或壶铃竖捧于胸前）。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准动作拆解</h4>
+          <ol class="steps-list">
+            <li><strong>胸前捧稳哑铃：</strong>双手掌心向上托住一只中等重量哑铃的一端紧贴胸口，双肘自然向下收拢；双脚站距略宽于肩，脚尖向外打开约 15°–30°。</li>
+            <li><strong>屈髋屈膝垂直下蹲：</strong>核心收紧吸气，想象向身后的小板凳坐下，保持上身尽量挺直、双膝顺着脚尖方向外展，缓慢下蹲至大腿与地面平行。</li>
+            <li><strong>全脚掌蹬地站起：</strong>呼气，脚跟与前脚掌均匀发力蹬地站直，起立至顶部自然夹紧臀部（不刻意向前顶腰），停顿半秒后进入下一次。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">脚踝偏紧的实用小技巧</div>
+            前置负重天然帮你把重心拉正、保护下背；如果下蹲到底时感觉脚后跟忍不住翘起或身体前扑，在两只脚后跟下各垫一片 2.5kg 薄杠铃片，蹲深和舒适度会立刻提升。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            切忌起立瞬间膝盖向内夹拢；不要把哑铃举得离胸口太远（否则手臂和下背会先酸），全程让哑铃贴紧胸骨。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercise 3 -->
+    <article id="ex-3" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">03</div>
+          <div>
+            <h3>坐姿腿弯举</h3>
+            <div class="en-name">Seated Leg Curl</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：大腿后侧（腘绳肌）</span>
+          <span class="volume-pill">3 组 × 12–15 次 · 休 60 秒</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/03_seated_leg_curl.jpg"
+            data-fallback="https://www.puregym.com/media/kq0hvbec/hamstring-curl.jpg?quality=80"
+            data-fallback2="https://images.ctfassets.net/8urtyqugdt2l/4DRhERHEzOSi7POHiecCsT/b923dfac31133585e0b337b7201ad19f/desktop-prone-vs-seated-leg-curl.jpg"
+            alt="坐姿腿弯举健身房实拍特写，展示上方压腿垫稳固压在大腿前侧、下方阻力滚轴卡在脚踝后方准备向座椅下方勾动发力的起始位"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>注意两个固定点——上方滚筒牢牢压在大腿靠近膝盖上方防止大腿抬起，下方滚轴正好抵在脚踝后侧跟腱上方，避免压到小腿肚中间。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准动作拆解</h4>
+          <ol class="steps-list">
+            <li><strong>校准器械轴心：</strong>调整靠背前后位置，让膝关节外侧精准对齐器械侧面的旋转轴心点；放下上方压腿垫压紧大腿，把下方滚轴调至脚踝后侧。</li>
+            <li><strong>发力向下勾腿：</strong>腰背靠实、双手握紧扶手，呼气时保持脚尖微微向自己勾起，用大腿后侧发力将小腿向座椅正下方勾至最底部，停顿半秒挤压腘绳肌。</li>
+            <li><strong>控制慢速还原：</strong>吸气，用 2 秒缓慢抵抗阻力伸直双腿回到起始位置（不要被配重片弹回去），在膝盖微屈处衔接下一次。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">平衡前后肌力、保护膝盖</div>
+            前两个动作主练大腿前侧，加一个坐姿腿弯举能把大腿后侧（腘绳肌）补齐，既让膝关节前后张力更稳定，又完全不给下背添压力。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            勾到底时不要靠臀部抬离座椅或猛仰上身借力；如果感觉小腿抽筋或发酸多于大腿后侧，把配重调轻一档并稍微放松脚踝试试。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Part 2 -->
+    <div class="section-heading">
+      <h2>第二部分：核心收腹与低冲击燃脂</h2>
+      <span class="section-badge">预计耗时 20 分钟 · 3 个核心与有氧动作</span>
+    </div>
+
+    <!-- Exercise 4 -->
+    <article id="ex-4" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">04</div>
+          <div>
+            <h3>俯身鸟狗式</h3>
+            <div class="en-name">Bird Dog Core Stability</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：深层腹横肌 · 脊柱稳定</span>
+          <span class="volume-pill">3 组 × 每侧 10 次 · 休 45 秒</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/04_bird_dog.webp"
+            data-fallback="https://media.post.rvohealth.io/wp-content/uploads/sites/2/2021/02/NarrowVibrantHawk-size_restricted.gif"
+            data-fallback2="https://images.onepeloton.com/peloton-cycle/image/fetch/f_auto,c_limit,w_3840,q_90/https://downloads.ctfassets.net/6ilvqec50fal/5nQGp48V3EAxox4AO3eMF6/8ae484c40222dcd33c03c3da6b99ebcb/2024.10.02_OUTDOOR_APP_PILATES_REGINAS_WORKOUT_PILATES_0188.jpg"
+            alt="俯身鸟狗式真人动态示范，展示四足支撑下缓慢同步伸直对侧手臂与腿部，同时保持骨盆水平、腰背平直的标准核心控制姿态"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>动作核心在于“慢而稳”——后腿是水平向正后方蹬远而不是向上猛踢，骨盆和后背保持水平像能放稳一杯水，伸直顶点稳稳停顿 2 秒。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准动作拆解</h4>
+          <ol class="steps-list">
+            <li><strong>四足支撑起势：</strong>跪在瑜伽垫上，双手撑在双肩正下方，双膝在髋关节正下方，收紧腹部保持脊柱平直，目光自然看向前下方垫面。</li>
+            <li><strong>对侧伸展停顿：</strong>呼气，保持骨盆不歪斜，缓慢同步向前伸直左手、向正后方蹬直右腿（脚跟向后顶），使指尖到脚跟成一条水平直线，停顿 2 秒。</li>
+            <li><strong>平稳收回换侧：</strong>吸气，缓慢放回起始四足支撑位，确认腰腹稳定不晃动后，换右手与左腿交替完成。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">从内部收紧腰腹围度</div>
+            专门训练深层腹横肌的“抗旋转”功能，像给腰腹系上一条天然束腰，既能帮小腹显得更平整，又能在深蹲后温和稳定下背。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            不要把后腿抬得高于臀部（会导致塌腰、下背代偿发酸）；全程保持颈椎顺直，不要抬头往前看。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercise 5 -->
+    <article id="ex-5" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">05</div>
+          <div>
+            <h3>前臂平板支撑</h3>
+            <div class="en-name">Forearm Plank</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：核心整体收紧 · 腹直肌/腹横肌</span>
+          <span class="volume-pill">3 组 × 40–45 秒 · 休 45 秒</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/05_forearm_plank.jpg"
+            data-fallback="https://cdn.yogajournal.com/wp-content/uploads/2022/01/Forearm-Plank_Andrew-Clark.jpg?auto=webp&width=3840&quality=75&fit=cover"
+            data-fallback2="https://res.cloudinary.com/ggus-dev/image/private/s--t_C9Ockd--/c_auto,g_auto,w_3840,h_2400/v1/25fcf1e9/blog-post-how-to-do-a-proper-plank.webp?_a=BAAAV6DQ"
+            alt="前臂平板支撑侧面实拍示范图，展示双肘位于双肩正下方、前臂贴地、收紧腰腹与臀部使头顶到脚跟呈一条笔直斜线的标准动作"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>从侧面观察身体线条——手肘精准落在双肩正下方，耳、肩、髋、膝、踝连成一条笔直斜线，既不塌腰也不高高撅起屁股。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准动作拆解</h4>
+          <ol class="steps-list">
+            <li><strong>标准撑地定位：</strong>俯卧在垫面上，双肘撑于肩膀正下方，前臂平行贴地（或双手轻握拳），双脚与髋同宽脚尖蹬地将身体平稳撑起。</li>
+            <li><strong>卷尾骨收紧核心：</strong>主动收紧腹部，同时做一点轻微的“骨盆后倾（向内微卷尾骨）”并夹紧臀部和大腿，瞬间锁死核心发力感。</li>
+            <li><strong>保持匀速呼吸：</strong>目光落在双手之间垫面，保持匀速顺畅呼吸（千万不要憋气），坚持 40–45 秒后平稳屈膝落地休息。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">让平板支撑真正“炸腹”的细节</div>
+            撑住时暗暗想象把两个手肘往脚尖方向拉、把脚尖往手肘方向拉（身体实际不动，靠静力对抗），肚子发紧的效率立刻翻倍。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            只要撑到 30 秒左右感觉腰部开始向下塌陷或后腰发酸，立刻提前停下休息，宁可做 30 秒标准版也不要硬撑坏姿势；肩膀要主动推离地面不要塌肩缩脖。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercise 6 -->
+    <article id="ex-6" class="exercise-card">
+      <div class="exercise-header">
+        <div class="exercise-title-group">
+          <div class="num-badge">06</div>
+          <div>
+            <h3>椭圆机低冲击燃脂</h3>
+            <div class="en-name">Elliptical Low-Impact Cardio</div>
+          </div>
+        </div>
+        <div class="exercise-tags">
+          <span class="muscle-pill">目标：零冲击有氧 · 腿部排酸</span>
+          <span class="volume-pill">15 分钟 · 轻中阻力匀速踩踏</span>
+        </div>
+      </div>
+      <figure class="photo-figure">
+        <div class="photo-frame">
+          <img
+            src="assets/workout/leg/06_elliptical.webp"
+            data-fallback="https://images.loseitblog.com/images/elliptical-for-fat-loss-1440x810.jpg"
+            data-fallback2="https://www.lifespanfitness.com.au/cdn/shop/articles/Elliptical-Trainer_01_2a6a7374-dcda-43be-89cf-281b82ba569e.jpg?v=1737347790"
+            alt="椭圆机低冲击有氧训练实拍示范图，展示挺胸抬头、全脚掌平稳踩实踏板、双手自然配合联动扶手流畅推进的标准姿态"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <strong>看图要点：</strong>身体保持挺直、目视前方，全脚掌平稳贴合踏板（不要脚跟翘起踮脚尖踩），双手自然跟随活动扶手推拉以带动全身循环。
+        </figcaption>
+      </figure>
+      <div class="exercise-body">
+        <div class="steps-block">
+          <h4>标准执行步骤</h4>
+          <ol class="steps-list">
+            <li><strong>阻力设定：</strong>踏上椭圆机后选择轻中档阻力（踩起来有一定脚感但不费劲），前 2 分钟慢速过渡让下肢适应节奏。</li>
+            <li><strong>维持匀速燃脂区间：</strong>保持脚跟不离踏板、核心微收，匀速踩踏约 11 分钟，维持微微出汗、呼吸稍促但能顺畅说完整句子的中低强度燃脂状态。</li>
+            <li><strong>2 分钟低阻冷身：</strong>最后 2 分钟把阻力调到最低档慢速滑行，帮大腿充血平稳回流、缓解肌肉紧绷。</li>
+          </ol>
+        </div>
+        <div class="notes-block">
+          <h4>发力感与常见避坑</h4>
+          <div class="callout callout-tip">
+            <div class="callout-title">为什么练腿日用椭圆机代替跑步/爬坡</div>
+            刚做完腿举和深蹲后膝踝和股四头肌处于充血期，零腾空冲击的椭圆机既能接力燃烧脂肪，又能充当温和的主动排酸，第二天上下楼梯会轻松很多。
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">常见错误与避坑</div>
+            不要把整个身体趴在固定扶手上借力（减少燃脂且易驼背）；也不要把阻力开得过重硬踩，避免变成二次伤膝。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Recovery & Next Cycle Footer -->
+    <section id="recovery" class="footer-card">
+      <h3>练后 2 分钟下肢放松 &amp; 后天上肢衔接建议</h3>
+      <ul class="clean-list">
+        <li><strong>大腿前侧与后侧柔和拉伸（各 20–30 秒）：</strong>单手扶器械站稳，另一手向后拉住同侧脚背轻拉大腿前侧；随后单脚脚跟着地微屈支撑腿、挺背微俯身拉松大腿后侧，减轻次日酸胀感。</li>
+        <li><strong>练前碳水与练后补给：</strong>练腿消耗比练肩更高，<strong>开练前 1.5–2 小时</strong>记得把主食碳水吃足（如杂粮饭或自制燕麦牛肉饭），避免深蹲时低血糖发虚；晚间依然保持清淡高蛋白、小口补水防晨起浮肿。</li>
+        <li><strong>无缝衔接新一轮“上肢优先”周期：</strong>完成今天这节精简腿后，你的胸、背、肩已经拿到完整的 48 小时恢复窗口——<strong>明天即可满血重启“上肢推（重点轰炸上胸 + 侧平举）”</strong>，正式跑通一周 3 上肢 + 1 精简腿的高频塑形节奏。</li>
+      </ul>
+      <p class="footer-note">
+        提示：本手册为纯阅读版静态网页，所有引用的实拍图片均已本地化存储于仓库并在文件开头提供来源清单；点击页面中任意动作实拍图可放大查看姿态细节。
+      </p>
+    </section>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="放大查看动作图片">
+    <img id="lightbox-img" src="" alt="动作细节放大图" referrerpolicy="no-referrer" />
+  </div>
+
+  <script>
+    // 自动处理图片备用源，确保真实图片稳定显示
+    document.querySelectorAll('.photo-frame img').forEach(function (img) {
+      img.addEventListener('error', function () {
+        if (!img.dataset.tried1 && img.dataset.fallback) {
+          img.dataset.tried1 = '1';
+          img.src = img.dataset.fallback;
+        } else if (!img.dataset.tried2 && img.dataset.fallback2) {
+          img.dataset.tried2 = '1';
+          img.src = img.dataset.fallback2;
+        }
+      });
+
+      // 点击图片放大查看
+      img.addEventListener('click', function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+
+    document.getElementById('lightbox').addEventListener('click', function () {
+      this.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
