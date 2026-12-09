@@ -7,7 +7,8 @@
 <meta name="description" content="河南省语驰网络科技有限公司 —— 专业定制各种程序。微信小程序 / Web 管理系统 / 数据可视化大屏 / AI 应用 / 算法系统，从需求到部署一站式交付，已沉淀 50+ 完整系统。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/logo.svg" />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -48,9 +49,8 @@
 <div class="bg-layer"></div>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 
-<!-- Cursor -->
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"></div>
+<!-- Subtle Ambient Cursor Halo -->
+<div class="cursor-ring" id="cring" aria-hidden="true"></div>
 <div class="progress" id="progress"></div>
 
 <!-- Nav -->
@@ -62,9 +62,10 @@
     <a href="#cases">案例</a>
     <a href="#skills">能力</a>
     <a href="#process">合作</a>
+    <a href="#contact" class="nav-mobile-cta">联系合作</a>
   </div>
-  <a href="#contact" class="nav-cta">联系合作 →</a>
-  <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+  <a href="#contact" class="nav-cta">联系合作<svg class="btn-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <div class="nav-burger" id="burger" aria-label="菜单"><span></span><span></span><span></span></div>
 </nav>
 
 <!-- Hero -->
@@ -81,37 +82,47 @@
       <div class="role">从一个想法到 <span class="typed" id="typed"></span></div>
       <p class="lead">小程序、Web 管理系统、数据可视化大屏、AI 应用、深度学习与算法系统——需求、设计、前后端、算法到部署，<b>一站式</b>交付。已沉淀 <b>50+</b> 个真实跑通的系统，<b>可商用、可二次开发</b>。</p>
       <div class="prog-chips" aria-label="可定制的程序类型">
-        <span>微信小程序</span>
-        <span>Web 管理系统</span>
-        <span>数据可视化大屏</span>
-        <span>AI 智能体 / RAG</span>
-        <span>计算机视觉</span>
-        <span>算法 / 运筹优化</span>
-        <span>多模态深度学习</span>
+        <button type="button" data-filter="mp"><i class="chip-dot"></i>微信小程序</button>
+        <button type="button" data-filter="web"><i class="chip-dot"></i>Web 管理系统</button>
+        <button type="button" data-filter="data"><i class="chip-dot"></i>数据可视化大屏</button>
+        <button type="button" data-filter="ai"><i class="chip-dot"></i>AI 智能体 / RAG</button>
+        <button type="button" data-filter="ai"><i class="chip-dot"></i>计算机视觉</button>
+        <button type="button" data-filter="ai"><i class="chip-dot"></i>算法 / 运筹优化</button>
+        <button type="button" data-filter="ai"><i class="chip-dot"></i>多模态深度学习</button>
       </div>
       <div class="hero-cta">
-        <a href="#cases" class="btn btn-primary" data-cursor>查看案例 <span>→</span></a>
-        <a href="#contact" class="btn btn-ghost">聊聊你的项目</a>
+        <a href="#cases" class="btn btn-primary" data-cursor>查看案例<svg class="btn-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="#contact" class="btn btn-ghost"><svg class="btn-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>聊聊你的项目</a>
       </div>
       <div class="hero-stats">
-        <div><div class="num grad-text" data-count="50" data-suffix="+">0</div><div class="lbl">交付系统</div></div>
-        <div><div class="num grad-text" data-count="8" data-suffix="">0</div><div class="lbl">技术方向</div></div>
-        <div><div class="num grad-text" data-count="100" data-suffix="%">0</div><div class="lbl">源码交付</div></div>
-        <div><div class="num grad-text" data-count="5" data-suffix="min">0</div><div class="lbl">极速响应</div></div>
+        <div class="stat-item"><div class="num grad-text" data-count="50" data-suffix="+">0</div><div class="lbl">交付系统</div></div>
+        <div class="stat-item"><div class="num grad-text" data-count="8" data-suffix="">0</div><div class="lbl">技术方向</div></div>
+        <div class="stat-item"><div class="num grad-text" data-count="100" data-suffix="%">0</div><div class="lbl">源码交付</div></div>
+        <div class="stat-item"><div class="num grad-text" data-count="5" data-suffix="min">0</div><div class="lbl">极速响应</div></div>
       </div>
     </div>
 
     <div class="hero-visual">
       <div class="showcase" id="tiltCard">
-        <div class="sc-top"><span class="sc-dots"><i></i><i></i><i></i></span><span class="sc-url">yuchi-tech.com / 交付看板</span></div>
+        <div class="sc-top">
+          <span class="sc-dots"><i></i><i></i><i></i></span>
+          <span class="sc-url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>yuchi-tech.com / 交付看板</span>
+          <span class="sc-live"><i></i>运行中</span>
+        </div>
         <div class="sc-body">
           <div class="sc-kpis">
-            <div class="sc-kpi"><b class="grad-text">50+</b><small>交付系统</small><span class="delta">▲</span></div>
+            <div class="sc-kpi">
+              <b class="grad-text">50+</b><small>交付系统</small>
+              <span class="delta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+            </div>
             <div class="sc-kpi"><b class="grad-text">8</b><small>技术方向</small></div>
             <div class="sc-kpi"><b class="grad-text">100%</b><small>源码交付</small></div>
           </div>
           <div class="sc-panel">
-            <div class="sc-head"><span class="sc-title">项目交付趋势</span><span class="sc-pill">近 7 期 ▲</span></div>
+            <div class="sc-head">
+              <span class="sc-title">项目交付趋势</span>
+              <span class="sc-pill">近 7 期<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+            </div>
             <svg class="sc-graph" viewBox="0 0 440 150" aria-hidden="true">
               <defs>
                 <linearGradient id="scStroke" x1="0" y1="0" x2="1" y2="0">
@@ -142,9 +153,21 @@
             </svg>
           </div>
           <div class="sc-legend"><span>小程序</span><span>Web 系统</span><span>数据大屏</span><span>AI 应用</span></div>
+          <div class="sc-feed">
+            <div class="sc-feed-item">
+              <span class="feed-ico ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span class="feed-txt">大模型 RAG 智能体 · 源码验收</span>
+              <span class="feed-tag">已交付</span>
+            </div>
+            <div class="sc-feed-item">
+              <span class="feed-ico info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <span class="feed-txt">全栈微服务部署 · CI/CD 就绪</span>
+              <span class="feed-tag">运行中</span>
+            </div>
+          </div>
         </div>
-        <div class="float-badge one">⚡ 周期短 · 响应快</div>
-        <div class="float-badge two">🛠️ 前端+后端+算法+部署</div>
+        <div class="float-badge one"><span class="fb-ico amber"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>周期短 · 响应快</div>
+        <div class="float-badge two"><span class="fb-ico blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>前端+后端+算法+部署</div>
       </div>
     </div>
   </div>
@@ -153,8 +176,8 @@
 <!-- Marquee -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>全栈定制开发<i></i></span><span>大模型 RAG 智能体<i></i></span><span>微服务架构<i></i></span><span>数据可视化大屏<i></i></span><span>计算机视觉<i></i></span><span>AIGC 生成式应用<i></i></span><span>智能优化算法<i></i></span><span>多模态 AI<i></i></span><span>云原生部署<i></i></span>
-    <span>全栈定制开发<i></i></span><span>大模型 RAG 智能体<i></i></span><span>微服务架构<i></i></span><span>数据可视化大屏<i></i></span><span>计算机视觉<i></i></span><span>AIGC 生成式应用<i></i></span><span>智能优化算法<i></i></span><span>多模态 AI<i></i></span><span>云原生部署<i></i></span>
+    <span>全栈定制开发</span><span>大模型 RAG 智能体</span><span>微服务架构</span><span>数据可视化大屏</span><span>计算机视觉</span><span>AIGC 生成式应用</span><span>智能优化算法</span><span>多模态 AI</span><span>云原生部署</span>
+    <span>全栈定制开发</span><span>大模型 RAG 智能体</span><span>微服务架构</span><span>数据可视化大屏</span><span>计算机视觉</span><span>AIGC 生成式应用</span><span>智能优化算法</span><span>多模态 AI</span><span>云原生部署</span>
   </div>
 </div>
 
@@ -166,16 +189,24 @@
     <div class="about-grid">
       <div class="reveal d2">
         <div class="about-card">
-          <h3>👋 一句话介绍</h3>
+          <div class="about-card-head">
+            <span class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+            <div><h3>一句话介绍</h3><small>TEAM OVERVIEW</small></div>
+          </div>
           <p>语驰网络科技是一支专注软件定制与 AI 落地的团队。我们交付过 <b>50+</b> 套真实跑通的系统：从外卖点餐与就业服务平台，到遗传算法物流调度、多模态遥感分类，再到大模型 RAG 智能问答与 AI 经营分析。借助 AI 工程化开发，我们把<b>前端 + 后端 + 算法 + 部署</b>一站式打通——周期更短、响应更快、交付更稳。</p>
+          <div class="about-pillars">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>全栈自研</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>AI 工程提效</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>分阶段透明验收</span>
+          </div>
         </div>
       </div>
       <div class="reveal d3">
         <div class="fact-list">
-          <div class="fact"><span class="ico">🎯</span><div><b>擅长领域</b><small>小程序 / Web 系统 / 数据可视化大屏 / AI 应用 / 算法建模</small></div></div>
-          <div class="fact"><span class="ico">🧩</span><div><b>技术栈</b><small>SpringBoot · Python(FastAPI/Django/Flask) · Vue3 / React · MySQL/PostgreSQL/Redis</small></div></div>
-          <div class="fact"><span class="ico">📦</span><div><b>交付标准</b><small>源码 + 数据库 + 部署文档 + 远程部署讲解，分阶段验收</small></div></div>
-          <div class="fact"><span class="ico">⚡</span><div><b>工作方式</b><small>用 AI 提效，先聊清需求清单再开工，白纸黑字不扯皮</small></div></div>
+          <div class="fact"><span class="ico t-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span><div><b>擅长领域</b><small>小程序 / Web 系统 / 数据可视化大屏 / AI 应用 / 算法建模</small></div></div>
+          <div class="fact"><span class="ico t-cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><div><b>技术栈</b><small>SpringBoot · Python(FastAPI/Django/Flask) · Vue3 / React · MySQL/PostgreSQL/Redis</small></div></div>
+          <div class="fact"><span class="ico t-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span><div><b>交付标准</b><small>源码 + 数据库 + 部署文档 + 远程部署讲解，分阶段验收</small></div></div>
+          <div class="fact"><span class="ico t-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><b>工作方式</b><small>用 AI 提效，先聊清需求清单再开工，白纸黑字不扯皮</small></div></div>
         </div>
       </div>
     </div>
@@ -193,14 +224,26 @@
           <h3>河南省语驰网络科技有限公司</h3>
           <p class="yc">专注于软件定制开发与 AI 应用落地。我们相信「小团队 + AI 工具」也能做出专业、可商用、可持续维护的系统。无论是实体小店想要自己的小程序，还是企业需要数据可视化大屏与 AI 能力，语驰都能从 0 到 1 帮你交付。</p>
           <div class="hero-cta">
-            <a href="#cases" class="btn btn-primary" data-cursor>查看服务案例 →</a>
+            <a href="#cases" class="btn btn-primary" data-cursor>查看服务案例<svg class="btn-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </div>
         <div class="company-meta">
-          <div class="meta-item"><div class="t">所在地</div><div class="v">河南 · 郑州</div></div>
-          <div class="meta-item"><div class="t">主营业务</div><div class="v">软件定制 / AI</div></div>
-          <div class="meta-item"><div class="t">服务对象</div><div class="v">小微商家 · 企业 · 高校</div></div>
-          <div class="meta-item"><div class="t">交付模式</div><div class="v">分阶段 · 全包</div></div>
+          <div class="meta-item">
+            <div class="meta-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div class="t">所在地</div></div>
+            <div class="v">河南 · 郑州</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><div class="t">主营业务</div></div>
+            <div class="v">软件定制 / AI</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="t">服务对象</div></div>
+            <div class="v">小微商家 · 企业 · 高校</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><div class="t">交付模式</div></div>
+            <div class="v">分阶段 · 全包</div>
+          </div>
         </div>
       </div>
     </div>
@@ -214,11 +257,11 @@
     <h2 class="section-title reveal d1">交付过的<span class="grad-text">那些真实系统</span></h2>
     <p class="section-sub reveal d2">从小程序到大模型，从 Web 系统到多模态深度学习，已沉淀 <b>50+</b> 套真实系统。下面是精选案例，点开任意卡片可看完整功能清单与技术栈。</p>
     <div class="filters reveal d2" id="filters">
-      <button class="filter active" data-f="all">全部</button>
-      <button class="filter" data-f="web">Web 系统</button>
-      <button class="filter" data-f="ai">AI / 算法</button>
-      <button class="filter" data-f="data">大数据 / 可视化</button>
-      <button class="filter" data-f="mp">小程序</button>
+      <button class="filter active" data-f="all"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>全部<span class="f-cnt"></span></button>
+      <button class="filter" data-f="web"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Web 系统<span class="f-cnt"></span></button>
+      <button class="filter" data-f="ai"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>AI / 算法<span class="f-cnt"></span></button>
+      <button class="filter" data-f="data"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>大数据 / 可视化<span class="f-cnt"></span></button>
+      <button class="filter" data-f="mp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>小程序<span class="f-cnt"></span></button>
     </div>
     <div class="cases" id="cases-grid"></div>
     <div class="cases-more" id="casesMore">
@@ -297,10 +340,38 @@
     <h2 class="section-title reveal d1">怎么<span class="grad-text">和我们合作</span></h2>
     <p class="section-sub reveal d2">透明、分阶段、不扯皮。先把需求聊清楚，再一步步交付。</p>
     <div class="steps">
-      <div class="step reveal d1"><div class="no">01</div><h4>聊需求</h4><p>列功能清单，白纸黑字写清「做什么、不做什么」。</p></div>
-      <div class="step reveal d2"><div class="no">02</div><h4>定方案</h4><p>评估工期与报价，给出技术方案 / 原型。</p></div>
-      <div class="step reveal d3"><div class="no">03</div><h4>分阶段做</h4><p>定金 → 看到演示 → 验收尾款，进度可见。</p></div>
-      <div class="step reveal d4"><div class="no">04</div><h4>交付讲解</h4><p>源码 + 部署文档 + 远程跑通讲解，确保你能用起来。</p></div>
+      <div class="step reveal d1">
+        <div class="step-top">
+          <div class="no">01</div>
+          <div class="step-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg></div>
+        </div>
+        <h4>聊需求</h4>
+        <p>列功能清单，白纸黑字写清「做什么、不做什么」。</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-top">
+          <div class="no">02</div>
+          <div class="step-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        </div>
+        <h4>定方案</h4>
+        <p>评估工期与报价，给出技术方案 / 原型。</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-top">
+          <div class="no">03</div>
+          <div class="step-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        </div>
+        <h4>分阶段做</h4>
+        <p>定金 → 看到演示 → 验收尾款，进度可见。</p>
+      </div>
+      <div class="step reveal d4">
+        <div class="step-top">
+          <div class="no">04</div>
+          <div class="step-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/><path d="m9 16 2 2 4-4"/></svg></div>
+        </div>
+        <h4>交付讲解</h4>
+        <p>源码 + 部署文档 + 远程跑通讲解，确保你能用起来。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -309,15 +380,25 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact-card reveal">
-      <h2>有想法？一起把它做出来</h2>
-      <p>无论是小程序、管理系统、数据大屏还是 AI 应用，先聊聊你的需求。我们会评估工期和报价，给你一个靠谱的交付方案。</p>
-      <div class="contact-actions">
-        <a href="#top" class="btn btn-primary" data-cursor>📮 说说你的项目</a>
-        <a href="#cases" class="btn btn-ghost">再看看案例</a>
-      </div>
-      <div class="contact-qr reveal">
-        <img src="assets/wechat-qr.jpg" alt="语驰科技 微信二维码 - 扫码添加好友" loading="lazy" />
-        <span>微信扫码 · 直接联系语驰科技</span>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <span class="contact-eyebrow">免费需求评估</span>
+          <h2>有想法？一起把它做出来</h2>
+          <p>无论是小程序、管理系统、数据大屏还是 AI 应用，先聊聊你的需求。我们会评估工期和报价，给你一个靠谱的交付方案。</p>
+          <ul class="contact-perks">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>需求清单免费评估</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>100% 源码交付</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>远程部署跑通讲解</li>
+          </ul>
+          <div class="contact-actions">
+            <a href="#contact-qr" class="btn btn-primary" id="contactBtn" data-cursor><svg class="btn-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>说说你的项目</a>
+            <a href="#cases" class="btn btn-ghost">再看看案例<svg class="btn-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+        </div>
+        <div class="contact-qr reveal" id="contact-qr">
+          <img src="assets/wechat-qr.jpg" alt="语驰科技 微信二维码 - 扫码添加好友" loading="lazy" />
+          <span><svg class="qr-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="3" height="3"/><rect x="14" y="7" width="3" height="3"/><rect x="7" y="14" width="3" height="3"/><path d="M14 14h3v3h-3z"/></svg>微信扫码 · 直接联系语驰科技</span>
+        </div>
       </div>
     </div>
   </div>
@@ -329,7 +410,16 @@
       <div class="brand" style="margin-bottom:8px"><span class="logo"><img src="assets/logo.svg" alt="语驰" width="34" height="34" /></span><span class="brand-name">语驰网络科技<small>YUCHI TECH</small></span></div>
       <div class="copy">© 2026 河南省语驰网络科技有限公司 · 软件定制开发 · AI 应用落地</div>
     </div>
-    <a href="#top" class="back-top" data-cursor title="回到顶部">↑</a>
+    <div class="foot-right">
+      <div class="foot-links">
+        <a href="#about">关于我们</a>
+        <a href="#company">公司</a>
+        <a href="#cases">案例</a>
+        <a href="#skills">能力</a>
+        <a href="#process">合作</a>
+      </div>
+      <a href="#top" class="back-top" data-cursor title="回到顶部" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </div>
   </div>
 </footer>
 
@@ -337,7 +427,7 @@
 <div class="modal" id="modal">
   <div class="modal-bg" data-close></div>
   <div class="modal-box">
-    <div class="modal-close" data-close>✕</div>
+    <button type="button" class="modal-close" data-close aria-label="关闭弹窗"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div id="modal-media"></div>
     <div class="modal-pad">
       <div class="cat" id="m-cat"></div>

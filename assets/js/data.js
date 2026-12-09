@@ -1,6 +1,6 @@
 const CASES = [
   /* ===== 小程序 / 商用向 ===== */
-  { cat:"mp", catName:"小程序", emoji:"🍰", g1:"#7c2d12", g2:"#b45309", title:"私房烘焙点单小程序",
+  { cat:"mp", catName:"小程序", icon:"store", g1:"#7c2d12", g2:"#b45309", title:"私房烘焙点单小程序",
     img:"assets/bakery_mp.png", cover:null,
     desc:"帮烘焙店做的全流程小程序，点单 → 下单 → 配送 → 数据看板。",
     tags:["SpringBoot3","Vue3","原生小程序","Redis"], price:"全流程闭环 · 可商用",
@@ -8,7 +8,7 @@ const CASES = [
     stack:["SpringBoot3","MyBatis-Plus","MySQL","Redis","Vue3","原生小程序"],
     scenes:["烘焙 / 奶茶 / 水果店","小程序毕设","私域点单上线"] },
 
-  { cat:"web", catName:"小程序·云开发", emoji:"🛡️", g1:"#1e40af", g2:"#0e7490", title:"网络安全教育小程序",
+  { cat:"web", catName:"小程序·云开发", icon:"shield", g1:"#1e40af", g2:"#0e7490", title:"网络安全教育小程序",
     img:null, cover:"assets/cover_security.png",
     desc:"微信云开发，零服务器运维，答题 / 排行 / 成就 / AI 问答全都有。",
     tags:["云开发","小程序","Vue 后台"], price:"零运维 · 低成本上线",
@@ -17,7 +17,7 @@ const CASES = [
     scenes:["低成本快速上线","云开发毕设","安全 / 普法教育"] },
 
   /* ===== Web 系统 ===== */
-  { cat:"web", catName:"Web 系统", emoji:"🍱", g1:"#b45309", g2:"#ea580c", title:"四端外卖点餐与晒单社区",
+  { cat:"web", catName:"Web 系统", icon:"utensils", g1:"#b45309", g2:"#ea580c", title:"四端外卖点餐与晒单社区",
     img:"assets/cover_waimai.png", cover:null,
     desc:"用户 / 商家 / 骑手 / 管理员四端的外卖点餐与晒单社区。",
     tags:["SpringBoot3","Vue3","MySQL","JWT"], price:"四端权限 · O2O 全流程",
@@ -25,7 +25,7 @@ const CASES = [
     stack:["SpringBoot3","Java17","Vue3","Element Plus","MyBatis-Plus","MySQL8","Spring Security"],
     scenes:["O2O 外卖业务","多角色权限毕设","口碑分享社区"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"💼", g1:"#1d4ed8", g2:"#4338ca", title:"大学生就业服务平台",
+  { cat:"web", catName:"Web 系统", icon:"briefcase", g1:"#1d4ed8", g2:"#4338ca", title:"大学生就业服务平台",
     img:"assets/cover_jobs.png", cover:null,
     desc:"学生 / 企业 / 管理员三端的就业招聘与简历管理平台。",
     tags:["SpringBoot3","Vue3","ECharts","JWT"], price:"三端 · 智能岗位推荐",
@@ -33,7 +33,7 @@ const CASES = [
     stack:["SpringBoot3","Vue3","Element Plus","MyBatis-Plus","MySQL8","ECharts"],
     scenes:["高校就业指导中心","HR 招聘 SaaS 原型","多角色平台毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🏪", g1:"#0e7490", g2:"#155e75", title:"门店销售与库存分析平台",
+  { cat:"web", catName:"Web 系统", icon:"store", g1:"#0e7490", g2:"#155e75", title:"门店销售与库存分析平台",
     img:"assets/cover_store.png", cover:null,
     desc:"门店进销存与 DeepSeek AI 经营分析一体化系统。",
     tags:["SpringBoot","Vue3","ECharts","DeepSeek"], price:"进销存 + AI 经营分析",
@@ -41,7 +41,7 @@ const CASES = [
     stack:["SpringBoot","Vue3","MyBatis-Plus","MySQL8","ECharts","DeepSeek API"],
     scenes:["便利店 / 连锁门店数字化","零售进销存","AI 辅助经营决策"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"✨", g1:"#2563eb", g2:"#0891b2", title:"星座社交对话系统",
+  { cat:"web", catName:"Web 系统", icon:"sparkles", g1:"#2563eb", g2:"#0891b2", title:"星座社交对话系统",
     img:"assets/cover_constellation.png", cover:null,
     desc:"星座主题的社交匹配、即时聊天与社区动态平台。",
     tags:["SpringBoot3","WebSocket","Vue3","Redis"], price:"实时通信 · 兴趣社交",
@@ -49,7 +49,7 @@ const CASES = [
     stack:["SpringBoot3","Vue3","WebSocket STOMP","MySQL8","Redis","Element Plus"],
     scenes:["兴趣社交 App 原型","实时通信毕设","垂直社区运营"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"♻️", g1:"#16a34a", g2:"#0e7490", title:"社区闲置物品互助交易平台",
+  { cat:"web", catName:"Web 系统", icon:"repeat", g1:"#16a34a", g2:"#0e7490", title:"社区闲置物品互助交易平台",
     img:null, cover:"assets/cover_market.png",
     desc:"社区闲置物品发布、交易、地图分布与实时互助平台。",
     tags:["Django","Vue3","WebSocket","Leaflet"], price:"二手交易 · 地图 + 实时聊天",
@@ -57,7 +57,7 @@ const CASES = [
     stack:["Django","DRF","Channels","Vue3","PostgreSQL","Leaflet"],
     scenes:["校园 / 社区二手交易","循环经济平台","地图 + IM 毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🗺️", g1:"#0891b2", g2:"#0e7490", title:"旅游资源分享与推荐平台",
+  { cat:"web", catName:"Web 系统", icon:"map", g1:"#0891b2", g2:"#0e7490", title:"旅游资源分享与推荐平台",
     img:null, cover:"assets/cover_travel.png",
     desc:"用户分享旅游资源并获得 AI 个性化推荐的 UGC 社区。",
     tags:["Flask","高德地图","scikit-learn","DeepSeek"], price:"UGC + AI 推荐",
@@ -65,7 +65,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","MySQL","Bootstrap5","高德地图","DeepSeek"],
     scenes:["旅游 UGC 社区","本地生活内容平台","Flask + AI 推荐毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🎫", g1:"#1d4ed8", g2:"#0c4a6e", title:"大麦购票系统",
+  { cat:"web", catName:"Web 系统", icon:"ticket", g1:"#1d4ed8", g2:"#0c4a6e", title:"大麦购票系统",
     img:null, cover:"assets/cover_ticket.png",
     desc:"仿大麦的在线购票系统，选座 / 下单 / 订单全流程。",
     tags:["Flask","MySQL","Bootstrap"], price:"Web 类经典范本",
@@ -74,7 +74,7 @@ const CASES = [
     scenes:["Web 类毕设","票务 / 预订系统"] },
 
   /* ===== AI / 算法 ===== */
-  { cat:"ai", catName:"AI 智能体", emoji:"🐕", g1:"#0e7490", g2:"#4338ca", title:"PetAI 宠物行为分析",
+  { cat:"ai", catName:"AI 智能体", icon:"bot", g1:"#0e7490", g2:"#4338ca", title:"PetAI 宠物行为分析",
     img:"assets/petai_chat.png", cover:null,
     desc:"大模型 + RAG 知识库，传宠物图片 / 视频自动出行为分析和训练建议。",
     tags:["FastAPI","Vue3","DeepSeek","RAG"], price:"大模型应用范本",
@@ -82,7 +82,7 @@ const CASES = [
     stack:["FastAPI","Vue3","DeepSeek","ChromaDB","PyTorch"],
     scenes:["AI 应用毕设","宠物 SaaS 产品","任意行业问答助手"] },
 
-  { cat:"ai", catName:"AIGC", emoji:"🧵", g1:"#b45309", g2:"#c2410c", title:"壮锦智创 · 非遗 AI 生成",
+  { cat:"ai", catName:"AIGC", icon:"palette", g1:"#b45309", g2:"#c2410c", title:"壮锦智创 · 非遗 AI 生成",
     img:"assets/zhuangjin_gen.png", cover:null,
     desc:"把国家级非遗壮锦喂给 AI，上传图就能生成全新织锦图案。",
     tags:["SpringBoot","FastAPI","PyTorch","即梦3.0"], price:"传统文化 + AI 范本",
@@ -90,7 +90,7 @@ const CASES = [
     stack:["SpringBoot","FastAPI","PyTorch","MySQL","MongoDB","Redis","Vue3"],
     scenes:["AIGC / 文创毕设","非遗数字化","文化 IP 衍生设计"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"🚚", g1:"#0f766e", g2:"#0c4a6e", title:"智能物流配送调度系统",
+  { cat:"ai", catName:"AI/算法", icon:"truck", g1:"#0f766e", g2:"#0c4a6e", title:"智能物流配送调度系统",
     img:"assets/cover_logistics.png", cover:null,
     desc:"遗传算法优化城市配送路径，融合高德地图与大模型助手。",
     tags:["FastAPI","遗传算法","高德地图","DeepSeek"], price:"运筹优化 + 大模型",
@@ -98,7 +98,7 @@ const CASES = [
     stack:["FastAPI","Vue3","高德地图 API","MySQL","Redis","LangChain","DeepSeek"],
     scenes:["城配 / 快递调度中心","运筹优化演示","供应链管理毕设"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"📚", g1:"#4338ca", g2:"#1e3a8a", title:"智能考研备考系统",
+  { cat:"ai", catName:"AI/算法", icon:"book", g1:"#4338ca", g2:"#1e3a8a", title:"智能考研备考系统",
     img:"assets/cover_kaoyan.png", cover:null,
     desc:"LLM + RAG 驱动的考研智能问答、组卷与批改平台。",
     tags:["FastAPI","React","RAG","DeepSeek"], price:"LLM + 向量检索",
@@ -106,7 +106,7 @@ const CASES = [
     stack:["FastAPI","React18","Ant Design","PostgreSQL","pgvector","Redis","Meilisearch","DeepSeek"],
     scenes:["考研培训机构数字化","教育 RAG 系统","LLM + 向量检索毕设"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"🍲", g1:"#15803d", g2:"#166534", title:"二十四节气药膳推荐平台",
+  { cat:"ai", catName:"AI/算法", icon:"leaf", g1:"#15803d", g2:"#166534", title:"二十四节气药膳推荐平台",
     img:"assets/cover_yaoshan.png", cover:null,
     desc:"节气 + 体质双维度的 AI 中医药膳推荐与问诊系统。",
     tags:["FastAPI","React","RAG","pgvector"], price:"中医 + AI · 垂直 RAG",
@@ -114,7 +114,7 @@ const CASES = [
     stack:["FastAPI","React18","Ant Design","PostgreSQL","pgvector","DeepSeek"],
     scenes:["中医养生 / 药膳电商","垂直领域 RAG","健康管理类毕设"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"🏛️", g1:"#0e7490", g2:"#1e3a8a", title:"图书馆智能问答系统",
+  { cat:"ai", catName:"AI/算法", icon:"building", g1:"#0e7490", g2:"#1e3a8a", title:"图书馆智能问答系统",
     img:"assets/cover_library.png", cover:null,
     desc:"RAG 驱动的图书馆藏书、规章与借阅一体化智能问答。",
     tags:["FastAPI","Vue3","RAG","通义千问"], price:"RAG 知识库问答",
@@ -122,7 +122,7 @@ const CASES = [
     stack:["FastAPI","Vue3","PostgreSQL","pgvector","LangChain","通义千问 DashScope"],
     scenes:["高校 / 公共图书馆数字化","RAG 知识库问答","智慧图书馆毕设"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"🧭", g1:"#2563eb", g2:"#0e7490", title:"个性化学习日程规划系统",
+  { cat:"ai", catName:"AI/算法", icon:"compass", g1:"#2563eb", g2:"#0e7490", title:"个性化学习日程规划系统",
     img:null, cover:"assets/cover_study.png",
     desc:"AI 驱动学习路径生成、知识图谱与日程排程平台。",
     tags:["Django","Vue3","DeepSeek","AntV G6"], price:"知识图谱 + AI 排程",
@@ -130,7 +130,7 @@ const CASES = [
     stack:["Django","DRF","Vue3","TypeScript","PostgreSQL","Celery","Redis","DeepSeek","AntV G6"],
     scenes:["考研 / 技能自学规划","培训机构个性化方案","AI + 教育毕设"] },
 
-  { cat:"ai", catName:"AI/算法", emoji:"🛰️", g1:"#1d4ed8", g2:"#0e7490", title:"校园网设备故障预测系统",
+  { cat:"ai", catName:"AI/算法", icon:"server", g1:"#1d4ed8", g2:"#0e7490", title:"校园网设备故障预测系统",
     img:"assets/cover_netdevice.png", cover:null,
     desc:"多模型融合预测校园网设备故障的可解释 AI 运维平台。",
     tags:["FastAPI","Vue3","XGBoost","LSTM"], price:"多模型 + 可解释 AI",
@@ -138,7 +138,7 @@ const CASES = [
     stack:["FastAPI","Vue3","XGBoost","LightGBM","PyTorch LSTM","SHAP","WebSocket"],
     scenes:["校园 / 企业 IT 运维预警","可解释 AI 运维","机器学习工程化落地"] },
 
-  { cat:"ai", catName:"算法 / 建模", emoji:"🔋", g1:"#065f46", g2:"#0f172a", title:"充电站选址优化系统",
+  { cat:"ai", catName:"算法 / 建模", icon:"zap", g1:"#065f46", g2:"#0f172a", title:"充电站选址优化系统",
     img:null, cover:"assets/cover_charging.png",
     desc:"用遗传算法在地图上跑最优建站点，成本最低 + 覆盖最广。",
     tags:["遗传算法","FastAPI","Vue3","Leaflet"], price:"数学建模 · 可换场景",
@@ -147,7 +147,7 @@ const CASES = [
     scenes:["数学建模 / 算法毕设","物流 / 基站 / 门店选址"] },
 
   /* ===== 深度学习 (归入 AI 筛选) ===== */
-  { cat:"ai", catName:"深度学习", emoji:"🌊", g1:"#0f766e", g2:"#1e293b", title:"自然灾害智能检测",
+  { cat:"ai", catName:"深度学习", icon:"radar", g1:"#0f766e", g2:"#1e293b", title:"自然灾害智能检测",
     img:null, cover:"assets/cover_disaster.png",
     desc:"上传一张照片，YOLOv8 自动框出灾害位置、类型和置信度。",
     tags:["YOLOv8","Django","Vue3","PyTorch"], price:"AI 视觉 · 检测可视化",
@@ -155,7 +155,7 @@ const CASES = [
     stack:["PyTorch","YOLOv8","Django REST","Vue3","Element Plus","ECharts"],
     scenes:["AI 视觉毕设","安防监测","应急减灾"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"👷", g1:"#b45309", g2:"#1e293b", title:"工地安全帽检测",
+  { cat:"ai", catName:"深度学习", icon:"shield-alert", g1:"#b45309", g2:"#1e293b", title:"工地安全帽检测",
     img:null, cover:"assets/cover_helmet.png",
     desc:"YOLO 实时识别工地安全帽与隐患，带论文与答辩材料。",
     tags:["YOLO","目标检测","Python","Vue3"], price:"检测类 · 含答辩素材",
@@ -163,7 +163,7 @@ const CASES = [
     stack:["PyTorch","YOLO","Python","Vue3"],
     scenes:["安全生产监管","检测类毕设","智慧工地"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"💡", g1:"#ca8a04", g2:"#1e293b", title:"车间照明节能系统",
+  { cat:"ai", catName:"深度学习", icon:"zap", g1:"#ca8a04", g2:"#1e293b", title:"车间照明节能系统",
     img:"assets/cover_lighting.png", cover:null,
     desc:"YOLOv8 视觉感知驱动的车间照明节能提示与能耗分析。",
     tags:["YOLOv8","ByteTrack","FastAPI","Vue3"], price:"视觉 + IoT · 绿色制造",
@@ -171,7 +171,7 @@ const CASES = [
     stack:["FastAPI","Vue3","YOLOv8","ByteTrack","SQLite","WebSocket"],
     scenes:["智慧工厂 / 车间节能","CV + IoT 融合","绿色制造毕设"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"🎥", g1:"#be123c", g2:"#1e293b", title:"视频异常行为检测系统",
+  { cat:"ai", catName:"深度学习", icon:"video", g1:"#be123c", g2:"#1e293b", title:"视频异常行为检测系统",
     img:"assets/cover_video.png", cover:null,
     desc:"监控视频中打架、暴力等异常行为的弱监督自动检测。",
     tags:["PyTorch","R3D-18","RTFM","Flask"], price:"弱监督 · 视频异常检测",
@@ -179,7 +179,7 @@ const CASES = [
     stack:["Flask","Vue3","PyTorch","R3D-18","RTFM","OpenCV"],
     scenes:["安防监控智能分析","弱监督视频异常研究","智慧校园 / 园区安全"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"🌍", g1:"#047857", g2:"#1e3a8a", title:"多模态遥感影像分类系统",
+  { cat:"ai", catName:"深度学习", icon:"globe", g1:"#047857", g2:"#1e3a8a", title:"多模态遥感影像分类系统",
     img:"assets/cover_remote.png", cover:null,
     desc:"HSI + SAR / DSM 多模态遥感地物分类、对比与可视化实验台。",
     tags:["FastAPI","React","PyTorch","跨模态融合"], price:"多模态 · 科研级实验台",
@@ -188,7 +188,7 @@ const CASES = [
     scenes:["遥感图像智能解译","多模态深度学习研究","智慧城市 / GIS 毕设"] },
 
   /* ===== 大数据 / 可视化 ===== */
-  { cat:"data", catName:"大数据", emoji:"🎬", g1:"#1e3a8a", g2:"#0ea5b7", title:"SparkFlix 电影实时推荐",
+  { cat:"data", catName:"大数据", icon:"film", g1:"#1e3a8a", g2:"#0ea5b7", title:"SparkFlix 电影实时推荐",
     img:null, cover:"assets/cover_sparkflix.png",
     desc:"刚点一下评分，几秒后首页推荐立刻变化的实时推荐大屏系统。",
     tags:["Spark","Kafka","ALS","Vue3"], price:"实时大屏 · 大数据范本",
@@ -196,7 +196,7 @@ const CASES = [
     stack:["Spark","Kafka","Redis","FastAPI","Vue3","MySQL"],
     scenes:["大数据方向毕设","推荐系统教学演示","实时数仓 Demo"] },
 
-  { cat:"data", catName:"大数据 / 可视化", emoji:"📡", g1:"#1d4ed8", g2:"#0891b2", title:"智能舆情分析平台",
+  { cat:"data", catName:"大数据 / 可视化", icon:"radar", g1:"#1d4ed8", g2:"#0891b2", title:"智能舆情分析平台",
     img:null, cover:"assets/cover_opinion.png",
     desc:"从采集到可视化的中文舆情智能分析与情感判断平台。",
     tags:["FastAPI","React","FAISS","DeepSeek"], price:"NLP + 大模型 + 可视化",
@@ -204,7 +204,7 @@ const CASES = [
     stack:["FastAPI","React18","MySQL8","FAISS","sentence-transformers","SnowNLP","Scrapy","DeepSeek"],
     scenes:["政企舆情监测","品牌口碑分析","NLP + 可视化毕设"] },
 
-  { cat:"data", catName:"数据分析", emoji:"📊", g1:"#1d4ed8", g2:"#0891b2", title:"招聘大数据分析平台",
+  { cat:"data", catName:"数据分析", icon:"bar-chart", g1:"#1d4ed8", g2:"#0891b2", title:"招聘大数据分析平台",
     img:"assets/salary_map.png", cover:null,
     desc:"招聘数据爬取分析 + 薪资地图可视化，一眼看懂行情。",
     tags:["Flask","MySQL","爬虫","ECharts"], price:"数据分析 / 爬虫范本",
@@ -213,7 +213,7 @@ const CASES = [
     scenes:["数据分析 / 爬虫毕设","行情洞察","区域薪资对比"] },
 
   /* ===== 新增项目 ===== */
-  { cat:"web", catName:"Web 系统", emoji:"🌸", g1:"#be123c", g2:"#9f1239", title:"花店订单与花期库存系统",
+  { cat:"web", catName:"Web 系统", icon:"leaf", g1:"#be123c", g2:"#9f1239", title:"花店订单与花期库存系统",
     img:"assets/cover_flowershop.png", cover:null,
     desc:"专为花店打造，订单库存自动联动、花期预警不损耗。",
     tags:["SpringBoot3","Vue3","MyBatis-Plus","ECharts"], price:"进销存 + 花期预警",
@@ -221,7 +221,7 @@ const CASES = [
     stack:["SpringBoot3","Spring Security","MyBatis-Plus","MySQL8","JWT","EasyExcel","Vue3","Element Plus","ECharts"],
     scenes:["小型花店 / 生鲜门店数字化","带批次与保质期管理的零售毕设","前后端分离管理后台范本"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"🔤", g1:"#0e7490", g2:"#155e75", title:"AI OCR 多引擎文字识别软件",
+  { cat:"ai", catName:"深度学习", icon:"scan-text", g1:"#0e7490", g2:"#155e75", title:"AI OCR 多引擎文字识别软件",
     img:"assets/cover_ocr.png", cover:null,
     desc:"桌面级 OCR，Paddle / EasyOCR 多引擎，批量导出 Word。",
     tags:["PyQt6","PaddleOCR","EasyOCR","PyTorch"], price:"桌面级 · 多引擎 OCR",
@@ -229,7 +229,7 @@ const CASES = [
     stack:["Python","PyQt6","PaddleOCR","PaddlePaddle","PyTorch","EasyOCR","OpenCV","python-docx","SQLite"],
     scenes:["办公文档数字化录入","OCR 桌面软件毕设","多引擎 OCR 效果对比研究"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"📝", g1:"#1d4ed8", g2:"#0e7490", title:"文献综述与论文 AI 写作平台",
+  { cat:"ai", catName:"AI 智能体", icon:"file-text", g1:"#1d4ed8", g2:"#0e7490", title:"文献综述与论文 AI 写作平台",
     img:null, cover:null,
     desc:"搜文献、写综述、生成章节，一键导出 Word。",
     tags:["FastAPI","Next.js","OpenAI","SSE"], price:"RAG + 流式生成",
@@ -237,7 +237,7 @@ const CASES = [
     stack:["FastAPI","Next.js","OpenAI API","SQLAlchemy","aiosqlite","python-docx","pypdf","Docker Compose"],
     scenes:["高校论文 / 文献综述写作辅助","科研团队文献调研提效","RAG + 流式生成的 AI 写作产品"] },
 
-  { cat:"ai", catName:"AIGC", emoji:"📖", g1:"#ea580c", g2:"#b45309", title:"AI 互动绘本故事生成系统",
+  { cat:"ai", catName:"AIGC", icon:"palette", g1:"#ea580c", g2:"#b45309", title:"AI 互动绘本故事生成系统",
     img:null, cover:null,
     desc:"AI 写故事、画插图，还能和角色对话，导出 PDF。",
     tags:["FastAPI","React","AIGC","ReportLab"], price:"AIGC 图文叙事",
@@ -245,7 +245,7 @@ const CASES = [
     stack:["FastAPI","React","Vite","ReportLab","httpx","LLM 图像生成"],
     scenes:["儿童教育互动内容创作","AIGC 图文叙事产品原型","绘本 / 故事类创新创业项目"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"📑", g1:"#0f766e", g2:"#0c4a6e", title:"公务员考试 AI 真题解析平台",
+  { cat:"ai", catName:"AI 智能体", icon:"file-text", g1:"#0f766e", g2:"#0c4a6e", title:"公务员考试 AI 真题解析平台",
     img:null, cover:null,
     desc:"上传真题拍照即析，联网搜答案还能导出 Word。",
     tags:["FastAPI","Gemini","Tavily","python-docx"], price:"拍照搜题 + 深度解析",
@@ -253,7 +253,7 @@ const CASES = [
     stack:["FastAPI","Google GenAI","Tavily 搜索","aiosqlite","python-docx","PyMuPDF"],
     scenes:["公考 / 事业编备考机构","AI 答疑类产品","拍照搜题 + 深度解析场景"] },
 
-  { cat:"ai", catName:"AIGC", emoji:"🎞️", g1:"#1e40af", g2:"#0e7490", title:"AIGC 多素材 AI 视频生成平台",
+  { cat:"ai", catName:"AIGC", icon:"video", g1:"#1e40af", g2:"#0e7490", title:"AIGC 多素材 AI 视频生成平台",
     img:null, cover:null,
     desc:"上传素材选模型，队列生成高清短视频，可商用。",
     tags:["NestJS","BullMQ","Vue3","腾讯云 VOD"], price:"商用级 · 异步生成",
@@ -261,7 +261,7 @@ const CASES = [
     stack:["NestJS","Prisma","BullMQ","Redis","Vue3","腾讯云 VOD/COS","Swagger","Docker Compose"],
     scenes:["短视频营销内容批量生产","MCN / 电商 AIGC 素材工具","商用级 AIGC SaaS MVP"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"✍️", g1:"#0891b2", g2:"#0e7490", title:"学术论文 AIGC 降重工具",
+  { cat:"ai", catName:"AI 智能体", icon:"file-text", g1:"#0891b2", g2:"#0e7490", title:"学术论文 AIGC 降重工具",
     img:null, cover:null,
     desc:"上传论文自动句式改写，降低 AIGC 检测率。",
     tags:["FastAPI","DeepSeek","python-docx","ReportLab"], price:"句式改写降 AIGC 率",
@@ -269,7 +269,7 @@ const CASES = [
     stack:["FastAPI","DeepSeek API","python-docx","ReportLab","httpx"],
     scenes:["毕业生论文润色降重","学术写作辅助工具","LLM 文本改写类产品"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🧱", g1:"#1d4ed8", g2:"#0c4a6e", title:"FAIGC AI 低代码应用生成平台",
+  { cat:"web", catName:"Web 系统", icon:"blocks", g1:"#1d4ed8", g2:"#0c4a6e", title:"FAIGC AI 低代码应用生成平台",
     img:null, cover:null,
     desc:"描述需求就生成 Flask 全栈应用，带数据库和页面。",
     tags:["Flask","SQLAlchemy","AI 生成","低代码"], price:"描述即生成全栈应用",
@@ -277,7 +277,7 @@ const CASES = [
     stack:["Flask3","SQLAlchemy","Flask-Migrate","Alembic","SQLite","Jinja2"],
     scenes:["企业内部轻量系统快速搭建","AI + 低代码教学演示","毕设 / 原型极速交付"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"🧠", g1:"#047857", g2:"#1e3a8a", title:"连续学习图像分类实验平台",
+  { cat:"ai", catName:"深度学习", icon:"cpu", g1:"#047857", g2:"#1e3a8a", title:"连续学习图像分类实验平台",
     img:null, cover:null,
     desc:"L2P / EASE / SimpleCIL 三算法，训练推理可视化一条龙。",
     tags:["PyTorch","ViT","L2P / EASE","FastAPI"], price:"增量学习 · 实验台",
@@ -285,7 +285,7 @@ const CASES = [
     stack:["Python","PyTorch","FastAPI","ViT","L2P","EASE","SimpleCIL"],
     scenes:["计算机视觉增量学习研究","高校深度学习实验平台","CV 算法对比与可视化展示"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"🧩", g1:"#1d4ed8", g2:"#0891b2", title:"智能行测备考与知识图谱平台",
+  { cat:"ai", catName:"AI 智能体", icon:"cpu", g1:"#1d4ed8", g2:"#0891b2", title:"智能行测备考与知识图谱平台",
     img:null, cover:null,
     desc:"刷题 + 知识图谱 + AI 变式题，薄弱点一眼看清。",
     tags:["Flask","Neo4j","ChromaDB","DeepSeek"], price:"刷题 + 知识图谱",
@@ -293,7 +293,7 @@ const CASES = [
     stack:["Flask","Vue3","MySQL","Redis","Neo4j","ChromaDB","LangChain","Celery","DeepSeek"],
     scenes:["公务员考试 / 事业单位备考","智能题库 + 知识图谱产品","教育 AI 个性化推荐毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🎬", g1:"#1e3a8a", g2:"#0ea5b7", title:"Movvie 电影推荐互动社区",
+  { cat:"web", catName:"Web 系统", icon:"film", g1:"#1e3a8a", g2:"#0ea5b7", title:"Movvie 电影推荐互动社区",
     img:null, cover:null,
     desc:"个性化荐片、评分收藏标签，还有管理后台。",
     tags:["SpringBoot3","Vue3","MyBatis-Plus","JWT"], price:"个性化荐片社区",
@@ -301,7 +301,7 @@ const CASES = [
     stack:["SpringBoot3","MyBatis-Plus","JWT","Vue3","Vite","MySQL"],
     scenes:["影视社区 / 影评平台","推荐系统 Web 毕设","内容类 UGC 社区原型"] },
 
-  { cat:"data", catName:"大数据分析", emoji:"🛒", g1:"#1d4ed8", g2:"#0891b2", title:"电商大数据分析与推荐系统",
+  { cat:"data", catName:"大数据分析", icon:"shopping-cart", g1:"#1d4ed8", g2:"#0891b2", title:"电商大数据分析与推荐系统",
     img:null, cover:null,
     desc:"漏斗热力图用户分群，协同过滤 + SVD 双推荐。",
     tags:["Flask","PySpark","scikit-learn","HDFS"], price:"用户分群 + 双推荐",
@@ -309,7 +309,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","MySQL","Pandas","scikit-learn","PySpark","HDFS"],
     scenes:["电商平台运营分析","大数据 + 推荐算法毕设","数据可视化大屏数据源"] },
 
-  { cat:"ai", catName:"计算机视觉", emoji:"🏋️", g1:"#0f766e", g2:"#1e293b", title:"健身姿态识别与动作计数系统",
+  { cat:"ai", catName:"计算机视觉", icon:"activity", g1:"#0f766e", g2:"#1e293b", title:"健身姿态识别与动作计数系统",
     img:"assets/cover_fitness.png", cover:null,
     desc:"摄像头实时识别俯卧撑深蹲，自动帮你数次数。",
     tags:["MediaPipe","OpenCV","Flask","WebSocket"], price:"姿态识别 · 自动计数",
@@ -317,7 +317,7 @@ const CASES = [
     stack:["Flask","OpenCV","MediaPipe","scikit-learn","SQLite","Matplotlib"],
     scenes:["健身房 / 居家健身 AI 教练","体感交互与姿态识别毕设","运动健康类应用后端"] },
 
-  { cat:"ai", catName:"深度学习", emoji:"🐾", g1:"#15803d", g2:"#166534", title:"野生动物 YOLO 智能检测系统",
+  { cat:"ai", catName:"深度学习", icon:"focus", g1:"#15803d", g2:"#166534", title:"野生动物 YOLO 智能检测系统",
     img:null, cover:null,
     desc:"YOLOv5 识别野生动物，框出位置还能科普介绍。",
     tags:["YOLOv5","Django","Vue3","PyTorch"], price:"目标检测 + AI 科普",
@@ -325,7 +325,7 @@ const CASES = [
     stack:["Django","DRF","SimpleJWT","Vue3","YOLOv5","PyTorch","OpenCV","MySQL"],
     scenes:["自然保护区巡护监测","生态科普教育平台","YOLO 目标检测毕设（动物场景）"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"📐", g1:"#0e7490", g2:"#1e3a8a", title:"论文 UML / 架构图 AI 生成器",
+  { cat:"ai", catName:"AI 智能体", icon:"git-branch", g1:"#0e7490", g2:"#1e3a8a", title:"论文 UML / 架构图 AI 生成器",
     img:null, cover:null,
     desc:"读源码或文档，自动生成用例图 ER 图并导出 draw.io。",
     tags:["FastAPI","DeepSeek","Draw.io","pdfplumber"], price:"源码 / 文档 → 图表",
@@ -333,7 +333,7 @@ const CASES = [
     stack:["FastAPI","DeepSeek API","Pydantic","Draw.io XML","pdfplumber"],
     scenes:["毕设论文配图快速产出","软件设计文档自动化","AI + 制图工具效率产品"] },
 
-  { cat:"ai", catName:"AI 智能体", emoji:"🗂️", g1:"#1d4ed8", g2:"#0e7490", title:"AI 文稿与论文智能生成系统",
+  { cat:"ai", catName:"AI 智能体", icon:"file-text", g1:"#1d4ed8", g2:"#0e7490", title:"AI 文稿与论文智能生成系统",
     img:null, cover:null,
     desc:"上传模版填资料，AI 自动写论文还能搜知网文献。",
     tags:["FastAPI","DeepSeek","python-docx","知网检索"], price:"模版填充 + 文献引用",
@@ -341,7 +341,7 @@ const CASES = [
     stack:["FastAPI","DeepSeek / OpenAI","python-docx","PyMuPDF","BeautifulSoup","SSE"],
     scenes:["高校论文写作辅助","公文 / 报告模版智能填充","文档 AI 生成类产品"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"📔", g1:"#0891b2", g2:"#0e7490", title:"英语真题生词管理系统",
+  { cat:"web", catName:"Web 系统", icon:"book", g1:"#0891b2", g2:"#0e7490", title:"英语真题生词管理系统",
     img:null, cover:null,
     desc:"真题生词收录复习打印，AI 自动补全释义例句。",
     tags:["Vue3","Express","MySQL","OpenAI"], price:"AI 释义 + 打印",
@@ -349,7 +349,7 @@ const CASES = [
     stack:["Vue3","Vite","Express","MySQL","OpenAI API","Axios"],
     scenes:["考研 / 四六级词汇管理","培训机构单词打印工具","轻量学习类 Web 应用"] },
 
-  { cat:"web", catName:"协作工具", emoji:"💸", g1:"#16a34a", g2:"#0e7490", title:"多人旅行 AA 账本系统",
+  { cat:"web", catName:"协作工具", icon:"wallet", g1:"#16a34a", g2:"#0e7490", title:"多人旅行 AA 账本系统",
     img:null, cover:null,
     desc:"四人旅行记账自动算 AA，局域网扫码就能用。",
     tags:["Fastify","Vue3","Prisma","SQLite"], price:"自动 AA · 扫码即用",
@@ -357,7 +357,7 @@ const CASES = [
     stack:["Node.js","Fastify","Vue3","Prisma","SQLite","TypeScript"],
     scenes:["朋友 / 团队出游费用分摊","轻量协作记账小程序","本地化部署的小型 SaaS"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"📁", g1:"#1e40af", g2:"#0c4a6e", title:"毕设项目 CRM 管理系统",
+  { cat:"web", catName:"Web 系统", icon:"briefcase", g1:"#1e40af", g2:"#0c4a6e", title:"毕设项目 CRM 管理系统",
     img:null, cover:null,
     desc:"接单到交付全流程管，进度收款外包结算一目了然。",
     tags:["React19","Ant Design Pro","Express","Zustand"], price:"接单到交付全流程",
@@ -365,7 +365,7 @@ const CASES = [
     stack:["React19","Ant Design Pro","Vite","Express","Zustand","MySQL / SQLite"],
     scenes:["软件外包 / 毕设辅导工作室","项目交付型团队内部 CRM","服务型小微企业项目管理"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"✏️", g1:"#0891b2", g2:"#155e75", title:"Python 在线题库与组卷系统",
+  { cat:"web", catName:"Web 系统", icon:"clipboard-check", g1:"#0891b2", g2:"#155e75", title:"Python 在线题库与组卷系统",
     img:null, cover:null,
     desc:"Django 在线做题组卷，还能预览导出 Word 试卷。",
     tags:["Django","python-docx","MySQL","Bootstrap"], price:"在线组卷 + 导出",
@@ -373,7 +373,7 @@ const CASES = [
     stack:["Django","python-docx","MySQL / SQLite","Bootstrap"],
     scenes:["学校 / 培训机构在线测验","Python Web 教学案例","简易题库 SaaS 原型"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🧳", g1:"#0891b2", g2:"#0e7490", title:"HCBS 旅游协同过滤推荐平台",
+  { cat:"web", catName:"Web 系统", icon:"map", g1:"#0891b2", g2:"#0e7490", title:"HCBS 旅游协同过滤推荐平台",
     img:null, cover:null,
     desc:"用户分享旅游资源，协同过滤给你推最合口味的。",
     tags:["Flask","scikit-learn","MySQL","Bootstrap"], price:"协同过滤推荐",
@@ -381,7 +381,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","MySQL","scikit-learn","Pandas","Flask-Login","Bootstrap"],
     scenes:["旅游 UGC 内容社区（协同过滤版）","推荐算法实战项目","Flask 全栈社区类毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🧪", g1:"#1d4ed8", g2:"#0e7490", title:"在线考试管理与成绩分析平台",
+  { cat:"web", catName:"Web 系统", icon:"clipboard-check", g1:"#1d4ed8", g2:"#0e7490", title:"在线考试管理与成绩分析平台",
     img:null, cover:null,
     desc:"组卷发考自动阅卷，学生成绩统计分析一站搞定。",
     tags:["Flask","SQLAlchemy","WTForms","MySQL"], price:"自动阅卷 + 统计",
@@ -389,7 +389,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","Flask-Login","Flask-WTF","WTForms","MySQL"],
     scenes:["学校期中期末在线考试","企业培训考核系统","教务管理类 Web 毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"💚", g1:"#15803d", g2:"#0c4a6e", title:"心理健康咨询与测评平台",
+  { cat:"web", catName:"Web 系统", icon:"activity", g1:"#15803d", g2:"#0c4a6e", title:"心理健康咨询与测评平台",
     img:null, cover:null,
     desc:"心理测评、AI 倾诉、知识库，情绪曲线全程记录。",
     tags:["Flask","scikit-learn","Matplotlib","JWT"], price:"测评 + AI 倾诉",
@@ -397,7 +397,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","Flask-Login","Flask-Mail","PyJWT","Matplotlib","scikit-learn"],
     scenes:["高校心理健康中心","企业 EAP 心理服务","医疗健康类 Web 系统毕设"] },
 
-  { cat:"data", catName:"大数据", emoji:"🏥", g1:"#1d4ed8", g2:"#0891b2", title:"卫生健康档案大数据系统",
+  { cat:"data", catName:"大数据", icon:"activity", g1:"#1d4ed8", g2:"#0891b2", title:"卫生健康档案大数据系统",
     img:null, cover:null,
     desc:"居民健康档案数字化管理，大数据统计一屏看清。",
     tags:["Django","HDFS","Vue","ECharts"], price:"健康档案数字化",
@@ -405,7 +405,7 @@ const CASES = [
     stack:["Django","PyMySQL","HDFS","Vue","ECharts","django-cors-headers"],
     scenes:["社区卫生服务中心","公共卫生信息化项目","大数据 + 医疗管理毕设"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🎛️", g1:"#1e40af", g2:"#0e7490", title:"Flask 可视化低代码设计器",
+  { cat:"web", catName:"Web 系统", icon:"blocks", g1:"#1e40af", g2:"#0e7490", title:"Flask 可视化低代码设计器",
     img:null, cover:null,
     desc:"拖拽设计页面和数据库，一键生成 Flask 前后端代码。",
     tags:["Flask","SQLAlchemy","AI 设计","低代码"], price:"拖拽生成前后端",
@@ -413,7 +413,7 @@ const CASES = [
     stack:["Flask","SQLAlchemy","AI 数据库设计","HTML / CSS / JS 生成器","Jinja2"],
     scenes:["快速原型与毕设代码生成","非程序员搭建内部系统","低代码平台教学案例"] },
 
-  { cat:"web", catName:"Web 系统", emoji:"🚌", g1:"#0891b2", g2:"#0e7490", title:"旅游团预订与订单管理系统",
+  { cat:"web", catName:"Web 系统", icon:"compass", g1:"#0891b2", g2:"#0e7490", title:"旅游团预订与订单管理系统",
     img:null, cover:null,
     desc:"在线选团下单管订单，用户端管理端双端齐全。",
     tags:["Vue2","Element UI","Express","MySQL"], price:"在线选团 + 订单",
