@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -95,7 +96,8 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       height: 100%;
     }
 
@@ -356,8 +358,15 @@
     }
 
     @keyframes pageReveal {
-      from { opacity: 0; transform: translateY(4px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Manuscript Header */
@@ -1145,7 +1154,10 @@
 
     /* Responsive */
     @media (max-width: 1040px) {
-      .workspace { grid-template-columns: 1fr; }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
       .toc-pane {
         height: auto;
         position: sticky;
@@ -1154,7 +1166,11 @@
         border-right: none;
         border-bottom: 1px solid var(--rule-light);
       }
-      .toc-header { padding: 12px 16px; }
+
+      .toc-header {
+        padding: 12px 16px;
+      }
+
       .toc-list {
         flex-direction: row;
         overflow-x: auto;
@@ -1163,9 +1179,11 @@
         gap: 6px;
         align-items: center;
       }
+
       .toc-group-label {
         display: none;
       }
+
       .toc-item {
         width: auto;
         min-width: 152px;
@@ -1175,39 +1193,59 @@
         padding: 8px 10px;
         flex-shrink: 0;
       }
+
       .toc-item.active {
         border-left-color: transparent;
         border-bottom-color: var(--navy);
       }
+
       .toc-footer {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
         padding: 8px 16px;
       }
+
       .matrix-btn {
         width: auto;
         padding: 0 14px;
         height: 30px;
         font-size: 12px;
       }
-      .toc-kbd { display: none; }
-      .manuscript-wrap { padding: 18px 14px 36px; }
+
+      .toc-kbd {
+        display: none;
+      }
+
+      .manuscript-wrap {
+        padding: 18px 14px 36px;
+      }
     }
 
     @media (max-width: 740px) {
-      .ms-head, .ms-body, .record-bar {
+
+      .ms-head,
+      .ms-body,
+      .record-bar {
         padding-left: 18px;
         padding-right: 18px;
       }
-      .dual-col, .honest-grid, .module-row, .fig-legend {
+
+      .dual-col,
+      .honest-grid,
+      .module-row,
+      .fig-legend {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-      .memo-box { max-width: 100%; }
+
+      .memo-box {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="workspace">
@@ -1220,8 +1258,9 @@
           <div class="toc-sub">混凝土储电方向 × 非混凝土安全新方向</div>
         </div>
         <button class="icon-action" id="themeBtn" title="切换纸面/深色阅读模式" aria-label="切换主题">
-          <svg id="themeSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          <svg id="themeSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
       </div>
@@ -1230,7 +1269,11 @@
 
       <div class="toc-footer">
         <button class="matrix-btn" id="openMatrixBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="3" y="4" width="18" height="16" rx="1" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
           横向对照表（表 1）
         </button>
         <div class="toc-kbd">键盘 ← / → 切换选题</div>
@@ -1255,7 +1298,10 @@
           </div>
         </div>
         <button class="icon-action" id="closeMatrixBtn" title="关闭 (Esc)" aria-label="关闭">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
       <div class="modal-body" id="matrixBody"></div>
@@ -1269,7 +1315,10 @@
       <div class="lightbox-bar">
         <span id="lightboxCap"></span>
         <button class="icon-action" id="closeLightboxBtn" title="关闭 (Esc)" aria-label="关闭">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
@@ -1346,12 +1395,12 @@
         ]
       },
       "08": {
-        caption: "图 1A  “焰护智甲”气凝胶轻质热障与单兵热蓄积预警防护背心三维概念图",
+        caption: "图 1A  “破烟智瞳”红外-可见光双目跨模态搜救模组与浓烟模拟测试箱三维概念图",
         legend: [
-          "外层防护：深海军灰阻燃芳纶编织耐磨外壳",
-          "胸口阶梯剖切：中层柔性疏水气凝胶隔热毡 + 内层透气蜂窝网布衬里",
-          "监测终端：上胸战术袋内置密封型边缘采集模块（带青/琥珀双色状态光条）",
-          "生命感知：引出内外双侧测温探线与光学心率血氧传感单元，实时计算撤离倒计时"
+          "双目视觉探头：深蓝铝壳集成玻璃可见光镜头与琥珀金膜锗红外热成像镜头",
+          "边缘算力盒：铝制散热鳍片边缘 AI 盒，通过编织线直连双目模组执行实时融合推理",
+          "浓烟模拟箱：拉丝铝底板 + 高透亚克力罩，内置门框障碍与雾化浓烟发生单元",
+          "透烟目标：浓烟后方置有温热模拟被困人偶，验证红外穿烟定位与轮廓融合能力"
         ]
       }
     };
@@ -1360,7 +1409,7 @@
        Team Checkboxes: 组长 / 队员1 / 队员2 / 队员3
        ========================================================================== */
     const MEMBERS = [
-      { key: "m1", label: "组长",  color: "#1b365d" },
+      { key: "m1", label: "组长", color: "#1b365d" },
       { key: "m2", label: "队员1", color: "#9a6523" },
       { key: "m3", label: "队员2", color: "#1d6f6e" },
       { key: "m4", label: "队员3", color: "#8b342a" }
@@ -1708,48 +1757,48 @@
         id: "08",
         group: "non-concrete",
         groupTitle: "二、非混凝土储能新方向（04–08）",
-        codename: "焰护智甲",
-        shortDesc: "气凝胶超薄热防护层 + 消防员热蓄积AI预警",
-        domain: "个体安全防护装备 · 气凝胶穿戴与智能监测",
-        track: "科技发明制作 A 类 · A. 机械与控制 / E. 能源化工",
-        title: "基于疏水气凝胶轻质热障与边缘AI热蓄积预测的消防员智能防护预警背心/头盔衬套",
-        plainHero: "把气凝胶的超轻超隔热优势用在消防员和高温抢险人员的贴身安全装备上：传统消防服笨重闷热，最危险的是“热蓄积隐形烫伤”——外面烤久了热量慢慢透进来，消防员专心救火根本来不及察觉，等感到烫时已经严重烧伤。在防护服/头盔内胆复合轻薄透气气凝胶热障层，并嵌入微型温湿度、心率和跌倒传感器，用边缘 AI 实时算出“安全撤离倒计时”，提前发出强震动与远程告警。",
-        academicPain: "消防救援及冶金抢险人员在高温热辐射环境中面临严峻的体表二度烧伤与热射病威胁；传统多层芳纶隔热衬层厚重且透气差，而现有单兵呼救器多为“静止倒地后被动报警”，缺乏对防护服内侧热通量累积（Henriques 烧伤积分）与生理热应激的提前定量预警。",
-        plainPain: "火场里消防员最容易遭遇“不知不觉被烫伤或热昏迷”，普通呼救器要等人都倒地不动了才响。咱们一方面用轻薄气凝胶内衬大幅挡热减负，另一方面靠芯片和 AI 实时倒数“还能安全坚持几分钟”，把事后呼救变成事前保命。",
-        figCaption: "图 1  气凝胶轻质热障复合防护结构与基于热蓄积模型的单兵安全预警系统原理图",
+        codename: "破烟智瞳",
+        shortDesc: "火场浓烟红外-可见光跨模态透视与实时搜救",
+        domain: "火场视觉感知 · 跨模态融合与智能搜救",
+        track: "科技发明制作 A 类 · A. 机械与控制",
+        title: "“破烟智瞳”——面向火场浓烟遮挡环境的红外-可见光跨模态去烟融合与被困目标实时搜救系统",
+        plainHero: "专门解决火灾现场“黑烟滚滚、伸手不见五指”的救援盲区问题。火场里浓烟把普通摄像头和人眼彻底挡死，而廉价热成像仪分辨率很低、只能看到模糊红团，看不清门框、楼梯和地面障碍物。把一颗普通可见光摄像头和一颗微型热红外模组并排装在一起，配合实时跨模态深度学习融合算法，让画面同时保留红外“穿透浓烟找人”的能力和可见光“看清障碍轮廓”的细节，在电脑或便携屏上实现浓烟透视与被困人员毫秒锁定。",
+        academicPain: "建筑及地下空间火灾伴随高浓度碳烟颗粒散射与吸收，导致可见光光学成像对比度骤降、能见度趋近于零；而常规民用级非制冷微测辐射热计热成像虽具备长波红外穿烟特性，但空间分辨率低、缺乏几何纹理边缘信息，在强热背景干扰下极易引发被困人体与障碍物误判，严重制约黄金救援期搜救效率。",
+        plainPain: "进了着火浓烟屋，普通相机完全抓瞎，便宜热像仪又糊得连门框和桌子都分不清。把两路画面实时对齐拼在一起、再用神经网络去掉白雾噪声并框出被困人员位置和温度，就能用极低成本做出消防员梦寐以求的“穿烟慧眼”。",
+        figCaption: "图 1  “红外热成像—可见光双目配准—轻量化跨模态去烟融合—实时目标检测”技术架构图",
         deliverables: [
           {
-            name: "柔性疏水气凝胶复合隔热内衬样件",
-            academic: "以柔性纤维增强气凝胶毡结合微孔透气膜制备轻质薄型防护内衬，显著降低热传导系数并减轻穿戴重量，通过模拟热辐射测试验证皮肤侧温升抑制效果。",
-            plain: "利用实验室柔性气凝胶毡复合阻燃布料做出轻便的背心/头盔防护内衬实物，用红外热像仪一拍就能看到极佳的隔热减温效果。"
+            name: "低成本红外-可见光双目配准传感模组（硬件实物）",
+            academic: "将广角可见光 CMOS 镜头与微型非制冷红外热成像模组（如 MLX90640/轻量级红外芯）刚性共基线集成于紧凑铝壳中，完成双目内外参联合标定与空间像素级配准，可选手持、头戴或无人机挂载。",
+            plain: "采购成本仅约 200–350 元：把一颗高清 USB 摄像头和一颗迷你热成像模块并排固定在 3D 打印/铝制小外壳里，标定对齐视角即可接入笔记本或边缘开发板。"
           },
           {
-            name: "边缘 AI 热蓄积烧伤倒计时预警模块",
-            academic: "集成防护层内外双侧温度探头、微型心率血氧及六轴姿态传感器（MPU6050），结合热传递与皮肤烧伤积分预测模型，实时推算剩余安全作业时长并识别跌倒失能。",
-            plain: "把火柴盒大小的采集主板缝在防护内衬里，实时监测外层多烫、贴身多热、心跳多快、人有没有摔倒，自动倒计时提醒撤离。"
+            name: "实时跨模态去烟融合与目标检测神经网络",
+            academic: "针对浓烟遮挡与高温干扰，设计双分支轻量化跨模态特征融合网络（融合可见光高频边缘纹理与长波红外热辐射显著特征），耦合轻量化目标检测头（YOLO 系列改进）实现 20+ FPS 边缘实时推理。",
+            plain: "完全发挥计算机视觉优势：用开源红外-可见光配对数据集 + 实验室自采造雾实拍图训练模型，让算法自动穿透浓烟增强门框轮廓，并精准红框标出被困人员与高温火点。"
           },
           {
-            name: "单兵热安全与指挥端联动监控软件",
-            academic: "通过低功耗无线模块将前线单兵内外温差、心率热应激等级、安全倒计时与跌倒状态实时回传至后方指挥看板，支持分级声光震动预警。",
-            plain: "后方电脑大屏像单兵生命体征雷达一样，同时显示队员所处热辐射强度、剩余安全时间与姿态状态，一旦超限或跌倒立刻弹窗声光告警。"
+            name: "桌面透明造雾测试箱与实时搜救指挥大屏",
+            academic: "搭建密闭亚克力浓烟/水雾模拟测试腔，内置微型门框障碍与可控温模拟被困目标，大屏同屏分栏对比“原始可见光盲视画面 / 原始低清热图 / 跨模态透烟融合与目标定位结果”。",
+            plain: "做一个亚克力小箱子，接上十几元的超声波造雾机喷满浓白雾，里面藏个温热模拟人偶和障碍物——现场给评委看三栏实时画面对比，视觉冲击力一目了然。"
           }
         ],
-        demo: "现场展示穿戴式智能气凝胶热防护背心/衬套实物：用热源模拟火场辐射照射背心外侧，实时对比“普通布料背侧快速飙温”与“气凝胶衬层背侧低温稳态”；同时佩戴传感器触发高热负荷或模拟跌倒，背心立刻震动提示，指挥端大屏同步倒计时与红色救援告警。",
-        realityCheck: "极具社会温度和民生安全价值，极易赢得评委好感，且实物穿戴直观、材料准备和传感器联调门槛都比较友好，12 天内即可做出高完成度样机。需要注意做好柔性气凝胶掉粉封装处理（包覆疏水透气膜），并把 Henriques 皮肤热损伤定量计算模型写入算法以提升学术专业度。",
+        demo: "现场打开桌面透明造雾箱并喷满浓密白雾，里面放置温热仿真人偶与门框障碍：大屏左侧原始可见光画面白茫茫一片几乎全盲，中间原始红外仅见模糊热斑，右侧经跨模态融合后瞬间“穿透浓烟”，清晰呈现门框轮廓、被困人员红框锁定及实时温度标注。",
+        realityCheck: "完全脱离湿法化学与材料试错，把计算机视觉与火场安全两个强项结合得严丝合缝，硬件成本极低、演示直观震撼，且极易在 12 天内完成原型测试并申请软件著作权。需要注意的关键点在于双目像素级空间配准精度，以及用真实造雾箱实测指标（如去烟对比度提升、mAP 检测精度、推理帧率 FPS）证明算法并非简单滤镜叠加。",
         roles: [
-          { who: "热蓄积算法与指挥软件", duty: "构建热传递与热损伤倒计时预警算法、编写单兵姿态识别与后方指挥监控大屏。" },
-          { who: "柔性气凝胶防护材料", duty: "负责防掉粉柔性疏水气凝胶复合隔热内衬制备、热辐射温升实测与传热仿真。" },
-          { who: "可穿戴传感硬件集成", duty: "完成 ESP32、双侧测温、心率血氧与六轴姿态传感器的微型化封装与无线联调。" },
-          { who: "人因工程与申报统筹", duty: "调研消防防护服国标与一线救援痛点、设计穿戴背心样机外观及申报材料统稿。" }
+          { who: "跨模态视觉与AI算法", duty: "主导红外-可见光像素配准、轻量化去烟融合网络与目标检测模型训练及边缘加速部署。" },
+          { who: "火场光学与场景建模", duty: "结合火场烟气光学衰减特性设计多浓度造雾工况测试方案，建立自采浓烟测试数据集。" },
+          { who: "双目硬件与测试箱搭建", duty: "完成可见光+红外双目传感模组结构集成、标定板标定及亚克力透明造雾测试箱制作。" },
+          { who: "搜救大屏与申报统筹", duty: "设计三栏实时对比搜救终端界面、统计对比量化指标（mAP/FPS/PSNR）及申报书统稿。" }
         ],
         table: {
-          trackType: "非混凝土（个体消防防护）",
-          plainOne: "更轻薄隔热、还能实时算“安全撤离倒计时”的消防智能防护衬层",
-          deliverable: "气凝胶柔性防护衬套 + 可穿戴热应激节点 + 指挥端预警软件",
-          hardwareBase: "柔性气凝胶毡 + 常用微型温心率姿态传感器，易成型",
-          cs: "热损伤积分倒计时预测 + 跌倒姿态识别 + 指挥端监控大屏"
+          trackType: "非混凝土（CS视觉+火场搜救）",
+          plainOne: "能穿透火场浓烟看清门框障碍并实时红框定位被困人的双目视觉系统",
+          deliverable: "红外-可见光双目模组 + 跨模态去烟检测算法 + 造雾箱演示大屏",
+          hardwareBase: "零化学实验风险，双目镜头+边缘盒+亚克力造雾箱低成本速成",
+          cs: "跨模态特征融合去烟 + 轻量化实时目标检测 + 三栏对比指挥界面"
         },
-        diagram: "fire-gear"
+        diagram: "smoke-vision"
       }
     ];
 
@@ -1790,7 +1839,7 @@
       `;
 
       const fSerif = `font-family='"Songti SC","STSong","SimSun",Georgia,serif'`;
-      const fMono  = `font-family='"SF Mono","Times New Roman",monospace'`;
+      const fMono = `font-family='"SF Mono","Times New Roman",monospace'`;
 
       if (type === "sandwich-wall") {
         return `
@@ -2109,41 +2158,55 @@
         `;
       }
 
-      /* fire-gear */
+      /* smoke-vision */
       return `
-        <svg viewBox="0 0 840 202" role="img" aria-label="气凝胶轻质热障与单兵热蓄积AI预警原理图">
+        <svg viewBox="0 0 840 202" role="img" aria-label="红外可见光跨模态去烟融合与实时搜救架构图">
           ${defs}
-          <rect x="20" y="30" width="110" height="142" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.4"/>
-          <text x="75" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="var(--burgundy)" ${fMono}>FIRE RADIATION</text>
-          <text x="75" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>火场高热辐射</text>
-          <text x="75" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">持续热流冲击</text>
+          <!-- Left: Dual Modal Input -->
+          <rect x="20" y="24" width="166" height="68" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.3"/>
+          <text x="103" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>BRANCH A · RGB</text>
+          <text x="103" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>可见光高清镜头</text>
+          <text x="103" y="86" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">提取门框与几何边缘纹理</text>
 
-          <rect x="148" y="26" width="142" height="150" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.5"/>
-          <rect x="148" y="26" width="142" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
-          <text x="219" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>AEROGEL LINER</text>
-          <text x="219" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>柔性疏水气凝胶衬层</text>
-          <text x="219" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">超轻薄柔性阻热</text>
-          <text x="219" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">防掉粉透气膜封装</text>
+          <rect x="20" y="108" width="166" height="68" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.3"/>
+          <text x="103" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--burgundy)" ${fMono}>BRANCH B · LWIR</text>
+          <text x="103" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>长波热红外模组</text>
+          <text x="103" y="170" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">穿透浓烟捕获人体热源</text>
 
-          <rect x="312" y="26" width="212" height="150" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.5"/>
-          <rect x="312" y="26" width="212" height="24" fill="var(--steel)" fill-opacity="0.12"/>
-          <text x="418" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>WEARABLE EDGE NODE</text>
-          <text x="418" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>多参数生命体征与热流采集</text>
-          <text x="418" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">内外双侧温度 · 心率血氧 · 六轴跌倒</text>
-          <line x1="330" y1="120" x2="506" y2="120" stroke="var(--rule-mid)" stroke-width="0.9"/>
-          <text x="418" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--steel)" ${fSerif}>皮肤烧伤积分实时推演</text>
+          <!-- Step 2: Registration & Fusion -->
+          <rect x="224" y="24" width="194" height="152" fill="var(--fig-box)" stroke="var(--steel)" stroke-width="1.6"/>
+          <rect x="224" y="24" width="194" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+          <text x="321" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>CROSS-MODAL FUSION</text>
+          <text x="321" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>双目配准与跨模态去烟</text>
+          <text x="321" y="100" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 空间像素级标定对齐</text>
+          <text x="321" y="120" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 双分支注意力特征融合</text>
+          <text x="321" y="140" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 抑制碳烟散射与强热眩光</text>
+          <text x="321" y="164" text-anchor="middle" font-size="10.5" fill="var(--steel)" ${fMono}>LIGHTWEIGHT EDGE NN</text>
 
-          <rect x="558" y="26" width="262" height="150" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.4"/>
-          <rect x="558" y="26" width="262" height="24" fill="var(--navy)" fill-opacity="0.12"/>
-          <text x="689" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>ACTIVE RESCUE ALERT</text>
-          <text x="689" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>安全撤离倒计时 &amp; 指挥端联动</text>
-          <text x="689" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 本地强震动提前提醒撤离</text>
-          <text x="689" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 无线回传热应激等级与跌倒告警</text>
-          <text x="689" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>PRE-BURN PROTECTION SYSTEM</text>
+          <!-- Step 3: Detection -->
+          <rect x="454" y="24" width="166" height="152" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.4"/>
+          <rect x="454" y="24" width="166" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
+          <text x="537" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>TARGET DETECT</text>
+          <text x="537" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>目标实时检出定位</text>
+          <text x="537" y="104" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 被困人员红框锁定</text>
+          <text x="537" y="124" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 高温火源区域测温</text>
+          <text x="537" y="144" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 障碍物轮廓增强</text>
+          <text x="537" y="164" text-anchor="middle" font-size="10.5" fill="var(--ochre)" ${fMono}>20+ FPS REAL-TIME</text>
 
-          <line x1="130" y1="101" x2="146" y2="101" stroke="var(--burgundy)" stroke-width="1.5" marker-end="url(#arrB)"/>
-          <line x1="290" y1="101" x2="310" y2="101" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrO)"/>
-          <line x1="524" y1="101" x2="556" y2="101" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arrN)"/>
+          <!-- Step 4: Output Dashboard -->
+          <rect x="654" y="24" width="166" height="152" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.4"/>
+          <rect x="654" y="24" width="166" height="24" fill="var(--navy)" fill-opacity="0.12"/>
+          <text x="737" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>RESCUE DISPLAY</text>
+          <text x="737" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>三栏透烟搜救终端</text>
+          <text x="737" y="104" text-anchor="middle" font-size="11" fill="var(--ink-muted)">原始盲视 vs 热像</text>
+          <text x="737" y="124" text-anchor="middle" font-size="11" fill="var(--ink-muted)">vs 透烟融合画面</text>
+          <text x="737" y="144" text-anchor="middle" font-size="11" fill="var(--navy)">支持头戴/手持/无人机</text>
+          <text x="737" y="164" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>FOG-BOX LIVE DEMO</text>
+
+          <line x1="186" y1="58" x2="222" y2="74" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+          <line x1="186" y1="142" x2="222" y2="126" stroke="var(--burgundy)" stroke-width="1.4" marker-end="url(#arrB)"/>
+          <line x1="418" y1="100" x2="452" y2="100" stroke="var(--steel)" stroke-width="1.5" marker-end="url(#arrS)"/>
+          <line x1="620" y1="100" x2="652" y2="100" stroke="var(--ochre)" stroke-width="1.5" marker-end="url(#arrO)"/>
         </svg>
       `;
     }
@@ -2383,14 +2446,14 @@
           <div class="record-votes">
             <span class="record-label">讨论勾选：</span>
             ${MEMBERS.map(m => {
-              const checked = marks.includes(m.key);
-              return `
+        const checked = marks.includes(m.key);
+        return `
                 <button class="chk-btn ${checked ? "checked" : ""}" data-member="${m.key}">
                   <span class="chk-box">${checked ? "✓" : ""}</span>
                   ${m.label}
                 </button>
               `;
-            }).join("")}
+      }).join("")}
           </div>
           <div class="memo-box">
             <input class="memo-input" id="memoInput" type="text" placeholder="填写小组讨论纪要备注（本地自动保存）" value="${esc(memo)}" />
@@ -2510,13 +2573,13 @@
           </thead>
           <tbody>
             ${list.map(p => {
-              const idx = PROPOSALS.findIndex(x => x.id === p.id);
-              const marks = getMarks(p.id);
-              const memo = state.memos[p.id];
-              const markText = marks.length
-                ? marks.map(k => MEMBERS.find(m => m.key === k)?.label).join(" / ")
-                : "未勾选";
-              return `
+        const idx = PROPOSALS.findIndex(x => x.id === p.id);
+        const marks = getMarks(p.id);
+        const memo = state.memos[p.id];
+        const markText = marks.length
+          ? marks.map(k => MEMBERS.find(m => m.key === k)?.label).join(" / ")
+          : "未勾选";
+        return `
                 <tr data-idx="${idx}">
                   <td>
                     <span class="t-code">PROPOSAL ${p.id} · ${p.codename}</span>
@@ -2534,7 +2597,7 @@
                   </td>
                 </tr>
               `;
-            }).join("")}
+      }).join("")}
           </tbody>
         </table>
       `;
@@ -2618,4 +2681,5 @@
     renderManuscript(false);
   </script>
 </body>
+
 </html>
