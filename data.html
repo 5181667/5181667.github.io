@@ -1,358 +1,1724 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>代码查询界面</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星露谷物品代码大全 · 864+ 全物品分类速查表</title>
+  <meta name="description" content="星露谷物语 1.6 完整物品代码查询表，支持中文模糊搜索、分类与代码格式筛选、按价格排序、一键复制代码并直接加入星露谷代码工坊生成。" />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f9f9f9;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #f5f2ea;
+      --bg-subtle: #ece7db;
+      --surface: #ffffff;
+      --surface-warm: #fcfaf5;
+      --surface-hover: #f7f4ec;
+      --border: #e3ddd0;
+      --border-strong: #cfc7b4;
+
+      --text: #18211b;
+      --text-secondary: #48564c;
+      --text-muted: #707e74;
+
+      --primary: #2a7849;
+      --primary-hover: #206139;
+      --primary-soft: #e8f4ec;
+      --primary-border: #b3ddc1;
+
+      --amber: #b97018;
+      --amber-hover: #995a0f;
+      --amber-soft: #fdf4e4;
+      --amber-border: #eccf9e;
+
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+
+      --shadow-xs: 0 1px 2px rgba(24, 34, 27, 0.04);
+      --shadow-sm: 0 3px 12px rgba(24, 34, 27, 0.055), 0 1px 2px rgba(24, 34, 27, 0.035);
+      --shadow-md: 0 12px 32px rgba(24, 34, 27, 0.085), 0 2px 8px rgba(24, 34, 27, 0.045);
+      --shadow-lg: 0 22px 54px rgba(18, 28, 21, 0.18), 0 6px 18px rgba(18, 28, 21, 0.08);
+
+      --radius-sm: 9px;
+      --radius-md: 13px;
+      --radius-lg: 17px;
+      --radius-xl: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
     }
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 20px;
-      background-color: #fff;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      border-radius: 8px;
-    }
-    h1 {
-      text-align: center;
-      color: #333;
-    }
-    .search-box {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .search-box input {
-      padding: 10px;
-      width: 100%;
-      max-width: 400px;
-      font-size: 16px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
+
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin-bottom: 20px;
-      transition: all 0.3s ease;
     }
-    .search-box input:focus {
-      border-color: #5c6bc0;
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 440px at 10% -6%, rgba(42, 120, 73, 0.095), transparent 64%),
+        radial-gradient(820px 400px at 90% -4%, rgba(205, 134, 36, 0.1), transparent 64%),
+        radial-gradient(rgba(30, 44, 34, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(72, 86, 76, 0.24);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(72, 86, 76, 0.44);
+    }
+
+    /* ==================== Top Navigation ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 234, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #2d824f 0%, #1d5c36 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 14px rgba(42, 120, 73, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .version-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .brand-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-btn-primary {
+      background: linear-gradient(135deg, #2d804e 0%, #21663c 100%);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 3px 11px rgba(42, 120, 73, 0.24);
+    }
+
+    .nav-btn-primary:hover {
+      background: linear-gradient(135deg, #246d41 0%, #1a5430 100%);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(42, 120, 73, 0.3);
+    }
+
+    /* ==================== Page Container ==================== */
+    .page-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* ==================== Search & Filter Toolbar ==================== */
+    .filter-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 78px 0 46px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text);
+      font-size: 16px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
       outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(42, 120, 73, 0.12);
     }
+
+    .search-right {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .clear-input-btn {
+      display: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .clear-input-btn.visible { display: flex; }
+    .clear-input-btn:hover { background: var(--border); color: var(--text); }
+
+    .toolbar-select {
+      height: 50px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+    .toolbar-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      gap: 4px;
+      height: 50px;
+      align-items: center;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Filter Rows */
+    .filter-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 7px;
+      min-width: 66px;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+      white-space: nowrap;
+    }
+
+    .pill:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 9px rgba(42, 120, 73, 0.22);
+    }
+
+    .pill.fmt.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      box-shadow: 0 3px 9px rgba(185, 112, 24, 0.22);
+    }
+
+    .pill-toggle-more {
+      border-style: dashed;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    /* Meta Stats Strip */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .stats-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-strong {
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-pill input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .reset-btn:hover {
+      border-color: #c73e3a;
+      color: #c73e3a;
+      background: #fdeeee;
+    }
+    .reset-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* ==================== Table View (PC Default) ==================== */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 20px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-    th, td {
-      padding: 12px 15px;
-      border: 1px solid #ddd;
       text-align: left;
-      font-size: 14px;
     }
-    th {
-      background-color: #f4f4f4;
-      color: #333;
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8f6ef;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
     }
-    td {
-      background-color: #fff;
-      color: #666;
+
+    tbody tr {
+      border-bottom: 1px solid #efebe0;
+      transition: background 0.14s ease;
     }
-    tr:nth-child(even) td {
-      background-color: #f9f9f9;
+
+    tbody tr:last-child {
+      border-bottom: none;
     }
-    tr:hover td {
-      background-color: #e0e0e0;
+
+    tbody tr:hover {
+      background: #f9fbf9;
     }
-    @media (max-width: 768px) {
-      .search-box input {
-        width: 90%;
-      }
-      table {
-        font-size: 12px;
-      }
+
+    tbody td {
+      padding: 13px 16px;
+      vertical-align: middle;
+      font-size: 14.5px;
+      color: var(--text-secondary);
     }
-    .filter-container {
-      margin: 20px 0;
-      text-align: center;
+
+    .col-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 150px;
     }
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
+
+    .col-name mark,
+    .col-desc mark,
+    .code-copy-pill mark {
+      background: #fde68a;
+      color: var(--text);
+      border-radius: 3px;
+      padding: 0 2px;
     }
-    .tag {
-      padding: 8px 16px;
-      border-radius: 20px;
-      background: #f0f0f0;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
-      font-size: 14px;
-      color: #666;
-    }
-    .tag:hover {
-      background: #e0e0e0;
-    }
-    .tag.active {
-      background: #3498db;
-      color: white;
-    }
-    .clear-filter {
-      padding: 8px 16px;
-      border-radius: 4px;
-      background: #e74c3c;
-      color: white;
-      border: none;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: all 0.3s ease;
-    }
-    .clear-filter:hover {
-      background: #c0392b;
-    }
-    .table-container {
-      overflow-x: auto;
-      margin-top: 20px;
+
+    .code-copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 5px 10px;
       border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+      white-space: nowrap;
     }
-    @media (max-width: 768px) {
-      .tag {
-        padding: 6px 12px;
-        font-size: 12px;
-      }
-      .tag-group {
-        gap: 6px;
-      }
+
+    .code-copy-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
-    .search-tips, .filter-tips {
-      margin-bottom: 10px;
-      color: #666;
-      font-size: 14px;
+
+    .code-copy-pill.prefixed {
+      background: var(--purple-soft);
+      border-color: #dfd0fb;
+      color: var(--purple);
     }
-    
-    .search-tips p, .filter-tips p {
-      margin: 5px 0;
-      color: #2c3e50;
+
+    .code-copy-pill.copied {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
-    
-    .search-tips {
-      background: #f8f9fa;
-      padding: 10px;
-      border-radius: 6px;
-      border-left: 4px solid #3498db;
-      margin-bottom: 15px;
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
     }
-    
-    .search-tips p {
-      margin: 8px 0;
-      color: #2c3e50;
-      line-height: 1.5;
+
+    .cat-badge:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
     }
-    
-    .search-tips p:last-child {
-      color: #e74c3c;
+
+    .col-desc {
+      max-width: 380px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .col-price {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .col-price.zero {
+      color: var(--text-muted);
       font-weight: 500;
     }
-    
-    .filter-tips {
-      font-size: 13px;
-      color: #7f8c8d;
-      font-style: italic;
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
     }
-    
-    @media (max-width: 768px) {
-      .search-tips, .filter-tips {
-        font-size: 12px;
-        padding: 8px;
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .act-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .act-btn.add-gen {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .act-btn.add-gen:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .act-btn.added {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* ==================== Card Grid View ==================== */
+    .cards-grid {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid.active {
+      display: grid;
+    }
+
+    .table-card.hidden {
+      display: none;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--primary-border);
+    }
+
+    .ic-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ic-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .ic-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ic-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #efebe0;
+    }
+
+    /* ==================== Pagination ==================== */
+    .pager-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pager-info {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .pager-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Empty & Loading State */
+    .empty-state {
+      padding: 56px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .empty-state strong {
+      display: block;
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* ==================== Floating Queue Handoff Bar ==================== */
+    .handoff-dock {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px 12px 18px;
+      border-radius: 16px;
+      background: rgba(22, 29, 25, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+    }
+
+    .handoff-dock.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .handoff-text strong {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .handoff-text span {
+      font-size: 12.5px;
+      color: #a9bfb1;
+    }
+
+    .handoff-go-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: #339158;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.16s;
+      white-space: nowrap;
+    }
+    .handoff-go-btn:hover {
+      background: #2b7d4b;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: #1a241d;
+      color: #f3faf5;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.22s var(--ease);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .site-footer a:hover {
+      color: var(--primary);
+    }
+
+    /* ==================== Responsive ==================== */
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .search-tips p {
-        margin: 6px 0;
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 11px 14px;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+      .brand-title {
+        font-size: 17px;
+      }
+      .brand-sub, .kbd-hint, .hide-sm {
+        display: none;
+      }
+      .page-wrap {
+        padding: 16px 14px 104px;
+        gap: 14px;
+      }
+      .filter-card {
+        padding: 16px;
+      }
+      .search-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-select {
+        width: 100%;
+      }
+      .view-switch {
+        display: none;
+      }
+      .filter-row {
+        flex-direction: column;
+        gap: 7px;
+      }
+      .filter-label {
+        padding-top: 0;
+      }
+      /* Force crisp mobile cards on small screens */
+      .table-card {
+        display: none !important;
+      }
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .handoff-dock {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: space-between;
+      }
+      .toast-host {
+        bottom: 84px;
       }
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>代码查询界面</h1>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">星露谷物品代码大全</span>
+            <span class="version-badge">1.6 速查表</span>
+          </div>
+          <span class="brand-sub">支持模糊搜索 · 分类与格式筛选 · 一键复制或直接加入生成器</span>
+        </div>
+      </div>
 
-  <!-- 搜索框 -->
-  <div class="search-box">
-    <div class="search-tips">
-      <p>💡 提示：直接输入关键词搜索，支持模糊匹配（如：输入"剑"可搜索所有带"剑"的物品）</p>
-      <p>📢 如果需要的物品代码不在列表中，可以私信我添加</p>
+      <nav class="top-actions" aria-label="导航">
+        <a href="https://kdocs.cn/l/cpqTwV0w6Bqq" target="_blank" rel="noopener" class="nav-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span class="hide-sm">共享文档</span>
+        </a>
+        <a href="xlg.html" class="nav-btn nav-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>返回代码生成器</span>
+        </a>
+      </nav>
     </div>
-    <input type="text" id="searchInput" placeholder="请输入名称或代码进行搜索..." onkeyup="searchData()">
+  </header>
+
+  <main class="page-wrap">
+    <!-- Search & Smart Filters -->
+    <section class="card filter-card" aria-label="搜索与筛选">
+      <div class="search-header">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索物品名称、代码、分类或作用（如：五彩碎片、剑、(BC)、74）"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="搜索物品"
+          />
+          <div class="search-right">
+            <button type="button" class="clear-input-btn" id="clearSearchBtn" aria-label="清空搜索">✕</button>
+            <span class="kbd-hint" title="按斜杠键快速聚焦">/</span>
+          </div>
+        </div>
+
+        <select id="sortSelect" class="toolbar-select" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="price-desc">价格：从高到低</option>
+          <option value="price-asc">价格：从低到高</option>
+          <option value="code-asc">代码：A → Z</option>
+          <option value="name-asc">名称：拼音顺序</option>
+        </select>
+
+        <div class="view-switch" role="group" aria-label="视图切换">
+          <button type="button" class="view-btn active" data-view="table">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+            表格
+          </button>
+          <button type="button" class="view-btn" data-view="cards">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            卡片
+          </button>
+        </div>
+      </div>
+
+      <!-- Format Filter -->
+      <div class="filter-row">
+        <span class="filter-label">代码格式</span>
+        <div class="pill-wrap" id="formatPills">
+          <button type="button" class="pill fmt active" data-fmt="all">全部格式</button>
+          <button type="button" class="pill fmt" data-fmt="numeric">纯数字代码 (如 74)</button>
+          <button type="button" class="pill fmt" data-fmt="prefixed">1.6 带前缀 (如 (W)62 / (BC)272)</button>
+          <button type="button" class="pill fmt" data-fmt="text">英文代码 (如 IridiumPickaxe)</button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-row">
+        <span class="filter-label">物品分类</span>
+        <div class="pill-wrap" id="categoryPills"></div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stats-left">
+          <span>共收录 <span class="stat-strong" id="totalCount">0</span> 项 · 当前匹配 <span class="stat-strong" id="filteredCount">0</span> 项</span>
+          <span style="color:var(--text-muted);font-size:13px;">点击代码即可复制，点击「加入生成器」可直接批量带回工坊</span>
+        </div>
+        <div class="stats-right">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="dedupCheckbox" checked />
+            自动合并重复条目
+          </label>
+          <button type="button" class="reset-btn" id="resetFiltersBtn" disabled>重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Table View -->
+    <section class="card table-card" id="tableCard">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>物品名称</th>
+              <th>物品代码（点击复制）</th>
+              <th>分类</th>
+              <th>物品说明 / 作用</th>
+              <th>参考价格</th>
+              <th>快捷操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="6" class="empty-state"><strong>正在加载物品数据...</strong>请稍候</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Card Grid View (also used on Mobile) -->
+    <section class="cards-grid" id="cardsGrid" aria-label="物品卡片列表"></section>
+
+    <!-- Pagination Bar -->
+    <nav class="pager-bar" id="pagerBar" aria-label="分页导航">
+      <span class="pager-info" id="pagerInfo">加载中...</span>
+      <div class="pager-controls" id="pagerControls"></div>
+    </nav>
+
+    <footer class="site-footer">
+      <span>数据来源：星露谷物语 1.6 物品代码库 · 如发现缺少常用物品代码，欢迎通过共享文档补充反馈</span>
+      <div style="display:flex;gap:16px;">
+        <a href="xlg.html">星露谷代码工坊</a>
+        <a href="stardew/notes.html">使用注意事项</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Generator Handoff Bar -->
+  <div class="handoff-dock" id="handoffDock" role="status">
+    <div class="handoff-text">
+      <strong id="handoffCountText">已向生成器加入 0 项</strong>
+      <span>已自动同步至代码工坊清单</span>
+    </div>
+    <a href="xlg.html" class="handoff-go-btn">
+      前往生成代码
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
   </div>
 
-  <!-- 添加标签筛选区域 -->
-  <div class="filter-container">
-    <div class="filter-tips">
-      <p>点击下方标签可按类型和分类筛选，可与搜索框组合使用</p>
-    </div>
-    <div class="tag-group" id="typeFilter">
-      <!-- 类型标签将通过 JavaScript 动态添加 -->
-    </div>
-    <div class="tag-group" id="categoryFilter">
-      <!-- 分类标签将通过 JavaScript 动态添加 -->
-    </div>
-    <button class="clear-filter" onclick="clearFilters()">清除筛选</button>
-  </div>
+  <!-- Toast Host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-  <!-- 数据表格 -->
-  <div class="table-container">
-    <table id="dataTable">
-      <thead>
-        <tr>
-          <th>名称</th>
-          <th>类型</th>
-          <th>代码</th>
-          <th>分类</th>
-          <th>作用</th>
-          <th>价格</th>
-        </tr>
-      </thead>
-      <tbody id="dataBody">
-        <!-- 数据行将会动态插入这里 -->
-      </tbody>
-    </table>
-  </div>
-</div>
+  <script>
+    (function () {
+      'use strict';
 
-<script>
-  let jsonData = [];
-  let activeFilters = {
-    type: null,
-    category: null,
-    search: ''
-  };
+      const STORAGE_KEY = 'xlg_workshop_state_v42';
+      const DATA_URL = 'stardew/data/output.json';
+      const PAGE_SIZE = 50;
+      const PREFERRED_CATS = [
+        '武器', '工具', '矿物', '资源', '特殊物品', '种植工具',
+        '种子', '水果', '蔬菜', '烹饪', '鱼', '古物',
+        '戒指', '书籍', '工匠物品', '打造', '饰品', '动物制品'
+      ];
 
-  // 加载数据
-  fetch('output.json')
-          .then(response => response.json())
-          .then(data => {
-            jsonData = data;
-            initializeFilters();
-            renderData(jsonData);
+      const state = {
+        rawItems: [],
+        items: [],
+        categories: [],
+        search: '',
+        category: 'all',
+        format: 'all',
+        sort: 'default',
+        dedup: true,
+        view: 'table',
+        showAllCats: false,
+        page: 1,
+        addedThisSession: 0,
+        addedCodes: new Set()
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        searchInput: $('searchInput'),
+        clearSearchBtn: $('clearSearchBtn'),
+        sortSelect: $('sortSelect'),
+        formatPills: $('formatPills'),
+        categoryPills: $('categoryPills'),
+        dedupCheckbox: $('dedupCheckbox'),
+        resetFiltersBtn: $('resetFiltersBtn'),
+        totalCount: $('totalCount'),
+        filteredCount: $('filteredCount'),
+        tableCard: $('tableCard'),
+        tableBody: $('tableBody'),
+        cardsGrid: $('cardsGrid'),
+        pagerBar: $('pagerBar'),
+        pagerInfo: $('pagerInfo'),
+        pagerControls: $('pagerControls'),
+        handoffDock: $('handoffDock'),
+        handoffCountText: $('handoffCountText'),
+        toastHost: $('toastHost')
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function highlight(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp(`(${escapedQ})`, 'ig'), '<mark>$1</mark>');
+      }
+
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(msg)}</span>`;
+        els.toastHost.innerHTML = '';
+        els.toastHost.appendChild(el);
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2600);
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function classifyCodeFormat(code) {
+        if (/^\d+$/.test(code)) return 'numeric';
+        if (code.includes('(')) return 'prefixed';
+        return 'text';
+      }
+
+      function normalizeData(rawList) {
+        const cleaned = rawList.map((raw, idx) => {
+          const code = String(raw.代码 ?? '').trim();
+          const name = String(raw.名称 ?? '').trim();
+          if (!code || !name) return null;
+          const catRaw = String(raw.分类 ?? '').trim();
+          const category = (!catRaw || catRaw === '0' || catRaw === '暂无') ? '其他' : (catRaw === '无' ? '综合' : catRaw);
+          let desc = String(raw.作用 ?? '').trim();
+          if (name !== '杂草' && desc === '一束令人讨厌的野草.') desc = '';
+          const price = Number(raw.价格) || 0;
+          return {
+            idx,
+            code,
+            name,
+            category,
+            desc,
+            price,
+            fmt: classifyCodeFormat(code)
+          };
+        }).filter(Boolean);
+
+        state.rawItems = cleaned;
+        rebuildActiveDataset();
+      }
+
+      function rebuildActiveDataset() {
+        if (!state.dedup) {
+          state.items = [...state.rawItems];
+        } else {
+          const map = new Map();
+          state.rawItems.forEach(item => {
+            const key = `${item.code}||${item.name}`;
+            if (!map.has(key)) {
+              map.set(key, { ...item });
+            } else {
+              const prev = map.get(key);
+              if ((prev.category === '综合' || prev.category === '其他') && item.category !== '综合' && item.category !== '其他') {
+                prev.category = item.category;
+              }
+              if (!prev.desc && item.desc) prev.desc = item.desc;
+              if (!prev.price && item.price) prev.price = item.price;
+            }
+          });
+          state.items = Array.from(map.values());
+        }
+
+        // Compute categories sorted cleanly
+        const counts = new Map();
+        state.items.forEach(it => counts.set(it.category, (counts.get(it.category) || 0) + 1));
+        state.categories = Array.from(counts.entries())
+          .sort((a, b) => {
+            const ia = PREFERRED_CATS.indexOf(a[0]);
+            const ib = PREFERRED_CATS.indexOf(b[0]);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return b[1] - a[1];
           })
-          .catch(error => {
-            console.error('无法加载 JSON 数据:', error);
+          .map(([name, count]) => ({ name, count }));
+
+        els.totalCount.textContent = String(state.items.length);
+        renderCategoryPills();
+        renderResults();
+      }
+
+      function renderCategoryPills() {
+        const limit = state.showAllCats ? state.categories.length : 15;
+        const visibleCats = state.categories.slice(0, limit);
+        const hiddenCount = state.categories.length - visibleCats.length;
+
+        let html = `<button type="button" class="pill ${state.category === 'all' ? 'active' : ''}" data-cat="all">全部分类</button>`;
+        html += visibleCats.map(c => `
+          <button type="button" class="pill ${state.category === c.name ? 'active' : ''}" data-cat="${escapeHtml(c.name)}">
+            ${escapeHtml(c.name)} (${c.count})
+          </button>
+        `).join('');
+
+        if (state.categories.length > 15) {
+          html += `<button type="button" class="pill pill-toggle-more" id="toggleCatsBtn">${
+            state.showAllCats ? '收起部分分类' : `展开其余 ${hiddenCount} 个分类`
+          }</button>`;
+        }
+        els.categoryPills.innerHTML = html;
+      }
+
+      function getFilteredAndSorted() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.items.filter(item => {
+          if (state.category !== 'all' && item.category !== state.category) return false;
+          if (state.format !== 'all' && item.fmt !== state.format) return false;
+          if (q) {
+            const hit = item.name.toLowerCase().includes(q)
+              || item.code.toLowerCase().includes(q)
+              || item.category.toLowerCase().includes(q)
+              || item.desc.toLowerCase().includes(q);
+            if (!hit) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'price-desc') {
+          list = [...list].sort((a, b) => b.price - a.price || a.idx - b.idx);
+        } else if (state.sort === 'price-asc') {
+          list = [...list].sort((a, b) => a.price - b.price || a.idx - b.idx);
+        } else if (state.sort === 'code-asc') {
+          list = [...list].sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
+        } else if (state.sort === 'name-asc') {
+          list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+        }
+        return list;
+      }
+
+      function renderResults() {
+        const filtered = getFilteredAndSorted();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+        const q = state.search.trim();
+
+        els.filteredCount.textContent = String(filtered.length);
+        const hasFilter = Boolean(q || state.category !== 'all' || state.format !== 'all' || state.sort !== 'default');
+        els.resetFiltersBtn.disabled = !hasFilter;
+
+        // Render Table
+        if (slice.length === 0) {
+          const emptyHtml = `<div class="empty-state"><strong>没有找到匹配的物品</strong>试试更换关键词或点击「重置筛选」查看全部物品</div>`;
+          els.tableBody.innerHTML = `<tr><td colspan="6" style="padding:0;">${emptyHtml}</td></tr>`;
+          els.cardsGrid.innerHTML = `<div class="card" style="grid-column:1/-1;">${emptyHtml}</div>`;
+        } else {
+          els.tableBody.innerHTML = slice.map(item => {
+            const isAdded = state.addedCodes.has(item.code);
+            const priceText = item.price > 0 ? `${item.price.toLocaleString()} G` : '—';
+            const prefClass = item.fmt === 'prefixed' ? 'prefixed' : '';
+            return `
+              <tr>
+                <td class="col-name">${highlight(item.name, q)}</td>
+                <td>
+                  <button type="button" class="code-copy-pill ${prefClass}" data-copy-raw="${escapeHtml(item.code)}" title="点击复制原始代码">
+                    <span>${highlight(item.code, q)}</span>
+                  </button>
+                </td>
+                <td>
+                  <button type="button" class="cat-badge" data-pick-cat="${escapeHtml(item.category)}" title="筛选该分类">${escapeHtml(item.category)}</button>
+                </td>
+                <td class="col-desc">${item.desc ? highlight(item.desc, q) : '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td class="col-price ${item.price === 0 ? 'zero' : ''}">${priceText}</td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="act-btn" data-copy-bracket="${escapeHtml(item.code)}" title="复制带中括号格式 [${escapeHtml(item.code)}]">复制 [码]</button>
+                    <button type="button" class="act-btn add-gen ${isAdded ? 'added' : ''}" data-add-code="${escapeHtml(item.code)}" data-add-name="${escapeHtml(item.name)}" data-add-cat="${escapeHtml(item.category)}">
+                      ${isAdded ? '已加入 ✓' : '+ 加入生成器'}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          // Render Cards
+          els.cardsGrid.innerHTML = slice.map(item => {
+            const isAdded = state.addedCodes.has(item.code);
+            const priceText = item.price > 0 ? `${item.price.toLocaleString()} G` : '暂无参考价';
+            const prefClass = item.fmt === 'prefixed' ? 'prefixed' : '';
+            return `
+              <article class="item-card">
+                <div>
+                  <div class="ic-top">
+                    <div class="ic-name">${highlight(item.name, q)}</div>
+                    <button type="button" class="code-copy-pill ${prefClass}" data-copy-raw="${escapeHtml(item.code)}">${highlight(item.code, q)}</button>
+                  </div>
+                  <div class="ic-meta" style="margin-bottom:8px;">
+                    <button type="button" class="cat-badge" data-pick-cat="${escapeHtml(item.category)}">${escapeHtml(item.category)}</button>
+                    <span class="col-price ${item.price === 0 ? 'zero' : ''}" style="font-size:13px;">${priceText}</span>
+                  </div>
+                  <p class="ic-desc">${item.desc ? highlight(item.desc, q) : '暂无额外说明'}</p>
+                </div>
+                <div class="ic-footer">
+                  <button type="button" class="act-btn" data-copy-bracket="${escapeHtml(item.code)}">复制 [码]</button>
+                  <button type="button" class="act-btn add-gen ${isAdded ? 'added' : ''}" data-add-code="${escapeHtml(item.code)}" data-add-name="${escapeHtml(item.name)}" data-add-cat="${escapeHtml(item.category)}">
+                    ${isAdded ? '已加入 ✓' : '+ 加入生成器'}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        renderPager(filtered.length, totalPages, start, slice.length);
+      }
+
+      function renderPager(total, totalPages, start, count) {
+        if (total === 0) {
+          els.pagerInfo.textContent = '0 条结果';
+          els.pagerControls.innerHTML = '';
+          return;
+        }
+        els.pagerInfo.textContent = `显示第 ${start + 1} – ${start + count} 项，共 ${total} 项（第 ${state.page} / ${totalPages} 页）`;
+
+        if (totalPages <= 1) {
+          els.pagerControls.innerHTML = '';
+          return;
+        }
+
+        const pages = [];
+        const addPage = (p) => { if (!pages.includes(p) && p >= 1 && p <= totalPages) pages.push(p); };
+        addPage(1);
+        for (let p = state.page - 2; p <= state.page + 2; p++) addPage(p);
+        addPage(totalPages);
+        pages.sort((a, b) => a - b);
+
+        let html = `<button type="button" class="page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''}>上一页</button>`;
+        let prev = 0;
+        pages.forEach(p => {
+          if (prev && p - prev > 1) html += `<span style="padding:0 4px;color:var(--text-muted)">…</span>`;
+          html += `<button type="button" class="page-btn ${p === state.page ? 'active' : ''}" data-page="${p}">${p}</button>`;
+          prev = p;
+        });
+        html += `<button type="button" class="page-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? 'disabled' : ''}>下一页</button>`;
+        els.pagerControls.innerHTML = html;
+      }
+
+      function addToGeneratorStorage(code, name, category) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const saved = raw ? JSON.parse(raw) : {};
+          const items = Array.isArray(saved.selectedItems) ? saved.selectedItems : [];
+          const maxUid = items.reduce((m, it) => Math.max(m, Number(it.uid) || 0), 0);
+          const defaultQty = Math.min(999, Math.max(1, parseInt(saved.defaultQty, 10) || 999));
+          const defaultStar = Math.min(3, Math.max(0, parseInt(saved.defaultStar, 10) || 0));
+
+          items.push({
+            uid: maxUid + 1,
+            code,
+            name,
+            quantity: defaultQty,
+            starLevel: defaultStar
           });
 
-  // 初始化筛选标签
-  function initializeFilters() {
-    // 获取所有唯一的类型和分类
-    const types = [...new Set(jsonData.map(item => item.类型))];
-    const categories = [...new Set(jsonData.map(item => item.分类))];
+          const nextMode = (saved.mode === 'buff' || !saved.mode)
+            ? ((category === '武器' || category === '工具') ? 'tool' : 'multiple')
+            : saved.mode;
 
-    // 渲染类型标签
-    const typeContainer = document.getElementById('typeFilter');
-    types.forEach(type => {
-      if (type) { // 只添加非空类型
-        const tag = document.createElement('button');
-        tag.className = 'tag';
-        tag.textContent = type;
-        tag.onclick = () => toggleFilter('type', type);
-        typeContainer.appendChild(tag);
+          const recent = Array.isArray(saved.recentItems) ? saved.recentItems : [];
+          const nextRecent = [{ code, name }, ...recent.filter(r => r && r.code !== code)].slice(0, 8);
+
+          const nextPayload = {
+            ...saved,
+            mode: nextMode,
+            selectedItems: items,
+            defaultQty,
+            defaultStar,
+            recentItems: nextRecent
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextPayload));
+
+          state.addedThisSession++;
+          state.addedCodes.add(code);
+          els.handoffCountText.textContent = `已向生成器加入 ${state.addedThisSession} 项（清单共 ${items.length} 项）`;
+          els.handoffDock.classList.add('visible');
+          showToast(`已将「${name}」加入代码工坊清单`);
+          return true;
+        } catch (_) {
+          // Fallback if localStorage is blocked: navigate via URL params
+          const mode = (category === '武器' || category === '工具') ? 'tool' : 'multiple';
+          window.location.href = `xlg.html?add=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&mode=${mode}`;
+          return false;
+        }
       }
-    });
 
-    // 渲染分类标签
-    const categoryContainer = document.getElementById('categoryFilter');
-    categories.forEach(category => {
-      if (category) { // 只添加非空分类
-        const tag = document.createElement('button');
-        tag.className = 'tag';
-        tag.textContent = category;
-        tag.onclick = () => toggleFilter('category', category);
-        categoryContainer.appendChild(tag);
+      async function handleItemActionClick(e) {
+        const rawBtn = e.target.closest('[data-copy-raw]');
+        if (rawBtn) {
+          const code = rawBtn.dataset.copyRaw;
+          const ok = await copyText(code);
+          if (ok) {
+            rawBtn.classList.add('copied');
+            const orig = rawBtn.innerHTML;
+            rawBtn.textContent = '已复制 ✓';
+            setTimeout(() => { rawBtn.classList.remove('copied'); rawBtn.innerHTML = orig; }, 1100);
+            showToast(`已复制代码：${code}`);
+          }
+          return;
+        }
+
+        const brkBtn = e.target.closest('[data-copy-bracket]');
+        if (brkBtn) {
+          const code = `[${brkBtn.dataset.copyBracket}]`;
+          const ok = await copyText(code);
+          if (ok) showToast(`已复制：${code}`);
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add-code]');
+        if (addBtn) {
+          const ok = addToGeneratorStorage(addBtn.dataset.addCode, addBtn.dataset.addName, addBtn.dataset.addCat);
+          if (ok) {
+            addBtn.classList.add('added');
+            addBtn.textContent = '已加入 ✓';
+          }
+          return;
+        }
+
+        const catBtn = e.target.closest('[data-pick-cat]');
+        if (catBtn) {
+          state.category = catBtn.dataset.pickCat;
+          state.page = 1;
+          if (!state.categories.slice(0, 15).some(c => c.name === state.category)) {
+            state.showAllCats = true;
+          }
+          renderCategoryPills();
+          renderResults();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
-    });
-  }
 
-  // 切换筛选器状态
-  function toggleFilter(filterType, value) {
-    const tags = document.querySelectorAll(`.tag`);
-    tags.forEach(tag => {
-      if (tag.textContent === value) {
-        tag.classList.toggle('active');
+      function bindEvents() {
+        els.searchInput.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          els.clearSearchBtn.classList.toggle('visible', state.search.length > 0);
+          state.page = 1;
+          renderResults();
+        });
+
+        els.clearSearchBtn.addEventListener('click', () => {
+          state.search = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.remove('visible');
+          state.page = 1;
+          renderResults();
+          els.searchInput.focus();
+        });
+
+        els.sortSelect.addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          state.page = 1;
+          renderResults();
+        });
+
+        document.querySelectorAll('.view-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.view = btn.dataset.view;
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+            els.tableCard.classList.toggle('hidden', state.view !== 'table');
+            els.cardsGrid.classList.toggle('active', state.view === 'cards');
+          });
+        });
+
+        els.formatPills.addEventListener('click', (e) => {
+          const pill = e.target.closest('.pill[data-fmt]');
+          if (!pill) return;
+          state.format = pill.dataset.fmt;
+          state.page = 1;
+          els.formatPills.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
+          renderResults();
+        });
+
+        els.categoryPills.addEventListener('click', (e) => {
+          if (e.target.id === 'toggleCatsBtn') {
+            state.showAllCats = !state.showAllCats;
+            renderCategoryPills();
+            return;
+          }
+          const pill = e.target.closest('.pill[data-cat]');
+          if (!pill) return;
+          state.category = pill.dataset.cat;
+          state.page = 1;
+          renderCategoryPills();
+          renderResults();
+        });
+
+        els.dedupCheckbox.addEventListener('change', (e) => {
+          state.dedup = e.target.checked;
+          state.page = 1;
+          rebuildActiveDataset();
+        });
+
+        els.resetFiltersBtn.addEventListener('click', () => {
+          state.search = '';
+          state.category = 'all';
+          state.format = 'all';
+          state.sort = 'default';
+          state.page = 1;
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.remove('visible');
+          els.sortSelect.value = 'default';
+          els.formatPills.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.fmt === 'all'));
+          renderCategoryPills();
+          renderResults();
+        });
+
+        els.tableBody.addEventListener('click', handleItemActionClick);
+        els.cardsGrid.addEventListener('click', handleItemActionClick);
+
+        els.pagerControls.addEventListener('click', (e) => {
+          const btn = e.target.closest('.page-btn[data-page]');
+          if (!btn || btn.disabled) return;
+          state.page = parseInt(btn.dataset.page, 10);
+          renderResults();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const tag = document.activeElement?.tagName;
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+              e.preventDefault();
+              els.searchInput.focus();
+              els.searchInput.select();
+            }
+          }
+        });
       }
-    });
 
-    if (activeFilters[filterType] === value) {
-      activeFilters[filterType] = null;
-    } else {
-      activeFilters[filterType] = value;
-    }
+      function init() {
+        bindEvents();
+        fetch(DATA_URL)
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(data => normalizeData(data))
+          .catch(() => {
+            const errHtml = `<div class="empty-state"><strong>无法加载 <code>${DATA_URL}</code></strong>如在本地直接双击打开，请通过本地服务器或线上站点访问以加载完整 864 条物品数据。</div>`;
+            els.tableBody.innerHTML = `<tr><td colspan="6" style="padding:0;">${errHtml}</td></tr>`;
+            els.cardsGrid.innerHTML = `<div class="card" style="grid-column:1/-1;">${errHtml}</div>`;
+            els.pagerInfo.textContent = '加载失败';
+          });
+      }
 
-    applyFilters();
-  }
-
-  // 清除所有筛选
-  function clearFilters() {
-    activeFilters = {
-      type: null,
-      category: null,
-      search: document.getElementById('searchInput').value
-    };
-
-    document.querySelectorAll('.tag').forEach(tag => {
-      tag.classList.remove('active');
-    });
-
-    applyFilters();
-  }
-
-  // 搜索功能
-  function searchData() {
-    activeFilters.search = document.getElementById('searchInput').value.toLowerCase();
-    applyFilters();
-  }
-
-  // 应用所有筛选条件
-  function applyFilters() {
-    let filteredData = jsonData.filter(item => {
-      const matchesType = !activeFilters.type || item.类型 === activeFilters.type;
-      const matchesCategory = !activeFilters.category || item.分类 === activeFilters.category;
-      const matchesSearch = !activeFilters.search || 
-        item.名称.toLowerCase().includes(activeFilters.search) || 
-        item.代码.includes(activeFilters.search);
-
-      return matchesType && matchesCategory && matchesSearch;
-    });
-
-    renderData(filteredData);
-  }
-
-  // 渲染数据到表格
-  function renderData(filteredData) {
-    const tableBody = document.getElementById('dataBody');
-    tableBody.innerHTML = '';
-
-    filteredData.forEach(item => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td>${item.名称}</td>
-        <td>${item.类型}</td>
-        <td>${item.代码}</td>
-        <td>${item.分类}</td>
-        <td>${item.作用}</td>
-        <td>${item.价格}</td>
-      `;
-      tableBody.appendChild(row);
-    });
-  }
-</script>
-
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

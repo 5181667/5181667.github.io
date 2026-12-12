@@ -3001,7 +3001,7 @@
       </div>
 
       <div class="side-qr-frame" id="sideQrFrame" title="点击打开双码大图">
-        <img id="sideQrImg" src="wechat.jpg" alt="微信赞赏二维码" loading="lazy" />
+        <img id="sideQrImg" src="stardew/images/wechat.jpg" alt="微信赞赏二维码" loading="lazy" />
       </div>
 
       <button type="button" class="side-supported-btn" id="sideSupportedBtn">我已支持 ♥</button>
@@ -3023,7 +3023,7 @@
   <main class="page-wrap">
     <!-- Optional fallback data notice -->
     <div class="notice-banner" id="fallbackBanner" role="status">
-      <span>当前未能读取外部 <code>output.json</code>（本地直接打开文件时会触发浏览器跨域限制），已自动启用内置常用物品数据，您仍可直接输入任意代码。</span>
+      <span>当前未能读取外部 <code>stardew/data/output.json</code>（本地直接打开文件时会触发浏览器跨域限制），已自动启用内置常用物品数据，您仍可直接输入任意代码。</span>
       <button type="button" class="notice-close" id="closeFallbackBtn" aria-label="关闭提示">✕</button>
     </div>
 
@@ -3335,7 +3335,7 @@
         </div>
         <div class="comm-actions">
           <a href="data.html" target="_blank" rel="noopener" class="btn-outline">物品代码表</a>
-          <a href="notes.html" target="_blank" rel="noopener" class="btn-outline">详细说明</a>
+          <a href="stardew/notes.html" target="_blank" rel="noopener" class="btn-outline">详细说明</a>
           <a href="https://kdocs.cn/l/cpqTwV0w6Bqq" target="_blank" rel="noopener" class="btn-outline">共享文档 ↗</a>
         </div>
       </div>
@@ -3345,7 +3345,7 @@
       <span>星露谷代码工坊 · 仅供单人存档娱乐与学习体验，请勿在联机中影响他人游戏乐趣 · 谢谢使用</span>
       <div class="footer-links">
         <a href="data.html" target="_blank" rel="noopener">完整代码表</a>
-        <a href="notes.html" target="_blank" rel="noopener">使用注意事项</a>
+        <a href="stardew/notes.html" target="_blank" rel="noopener">使用注意事项</a>
         <button type="button" class="footer-text-btn" id="openSupportFooterBtn">支持作者</button>
       </div>
     </footer>
@@ -3386,16 +3386,16 @@
         <div class="qr-dual-grid">
           <div class="qr-box">
             <div class="qr-brand wx">微信赞赏</div>
-            <div class="qr-img-wrap" data-zoom-src="wechat.jpg" data-zoom-caption="微信扫一扫 · 金额随心，非常感谢！" title="点击放大二维码">
-              <img src="wechat.jpg" alt="微信赞赏二维码" loading="lazy" />
+            <div class="qr-img-wrap" data-zoom-src="stardew/images/wechat.jpg" data-zoom-caption="微信扫一扫 · 金额随心，非常感谢！" title="点击放大二维码">
+              <img src="stardew/images/wechat.jpg" alt="微信赞赏二维码" loading="lazy" />
             </div>
             <div class="qr-caption">微信扫一扫 · 点击可放大</div>
           </div>
 
           <div class="qr-box">
             <div class="qr-brand ali">支付宝赞赏</div>
-            <div class="qr-img-wrap" data-zoom-src="zfb.jpg" data-zoom-caption="支付宝扫一扫 · 金额随心，非常感谢！" title="点击放大二维码">
-              <img src="zfb.jpg" alt="支付宝赞赏二维码" loading="lazy" />
+            <div class="qr-img-wrap" data-zoom-src="stardew/images/zfb.jpg" data-zoom-caption="支付宝扫一扫 · 金额随心，非常感谢！" title="点击放大二维码">
+              <img src="stardew/images/zfb.jpg" alt="支付宝赞赏二维码" loading="lazy" />
             </div>
             <div class="qr-caption">支付宝扫一扫 · 点击可放大</div>
           </div>
@@ -3548,7 +3548,7 @@
         </div>
 
         <div class="modal-footer-row" style="margin-top:22px;">
-          <a href="notes.html" target="_blank" rel="noopener" class="link-subtle">查看原图文说明页 ↗</a>
+          <a href="stardew/notes.html" target="_blank" rel="noopener" class="link-subtle">查看原图文说明页 ↗</a>
           <button type="button" class="btn-primary" style="height:42px;padding:0 18px;font-size:14.5px;" data-close-modal="guideModal">我看懂了</button>
         </div>
       </div>
@@ -4249,7 +4249,7 @@
       }
 
       function loadItemsData() {
-        fetch('output.json')
+        fetch('stardew/data/output.json')
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.json();
@@ -5124,7 +5124,7 @@
               t.classList.toggle('active', active);
               t.setAttribute('aria-selected', String(active));
             });
-            els.sideQrImg.src = kind === 'wx' ? 'wechat.jpg' : 'zfb.jpg';
+            els.sideQrImg.src = kind === 'wx' ? 'stardew/images/wechat.jpg' : 'stardew/images/zfb.jpg';
             els.sideQrImg.alt = kind === 'wx' ? '微信赞赏二维码' : '支付宝赞赏二维码';
           });
         });
@@ -5240,6 +5240,26 @@
         });
       }
 
+      function consumeIncomingParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const addCode = params.get('add');
+          const addName = params.get('name');
+          const targetMode = params.get('mode');
+          if (targetMode && ['multiple', 'tool', 'mobile'].includes(targetMode)) {
+            state.mode = targetMode;
+          }
+          if (addCode && addCode.trim()) {
+            if (state.mode === 'buff') state.mode = 'multiple';
+            addItemDirect(addCode.trim(), addName ? addName.trim() : '');
+            showToast(`已从物品代码表添加「${addName ? addName.trim() : addCode.trim()}」`, 'success');
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+          }
+        } catch (_) {}
+      }
+
       // ==================== Init ====================
       function init() {
         loadSavedState();
@@ -5250,6 +5270,7 @@
         applySupportedBadgeState();
         renderRecentStrip();
         bindEvents();
+        consumeIncomingParams();
         applyModeUI();
         loadItemsData();
       }
