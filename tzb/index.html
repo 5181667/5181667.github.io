@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年“挑战杯”候选选题论证研讨材料</title>
+  <style>
+    /* ==========================================================================
+       Academic Monograph & Engineering Brief Design System
+       Formal · Restrained · High-Contrast · Offline-Ready · Zero External CDNs
+       ========================================================================== */
+    :root {
+      --bg-page: #f2f3f5;
+      --bg-sidebar: #f7f8fa;
+      --bg-paper: #ffffff;
+      --bg-tinted: #f8f9fb;
+      --bg-plain: #fbf8f2;
+      --bg-hover: #edf1f5;
+      --bg-active: #eaf0f6;
+
+      --ink-primary: #141c24;
+      --ink-body: #2c3a47;
+      --ink-muted: #596979;
+      --ink-faint: #8494a4;
+
+      --navy: #1b365d;
+      --navy-soft: rgba(27, 54, 93, 0.07);
+      --navy-line: rgba(27, 54, 93, 0.24);
+
+      --steel: #1d6f6e;
+      --steel-soft: rgba(29, 111, 110, 0.08);
+
+      --ochre: #9a6523;
+      --ochre-soft: rgba(154, 101, 35, 0.08);
+
+      --burgundy: #8b342a;
+      --burgundy-soft: rgba(139, 52, 42, 0.07);
+
+      --rule-light: #e2e7ed;
+      --rule-mid: #cbd4de;
+      --rule-strong: #1b365d;
+
+      --fig-bg: #fcfcfd;
+      --fig-box: #ffffff;
+      --fig-line: #94a3b8;
+
+      --shadow-paper: 0 1px 3px rgba(16, 24, 40, 0.04), 0 8px 24px -10px rgba(16, 24, 40, 0.08);
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", "Times New Roman", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0e131a;
+      --bg-sidebar: #121821;
+      --bg-paper: #161e29;
+      --bg-tinted: #1b2533;
+      --bg-plain: #1f1d18;
+      --bg-hover: #1e2938;
+      --bg-active: #1f2e42;
+
+      --ink-primary: #edf2f7;
+      --ink-body: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --ink-faint: #64748b;
+
+      --navy: #7ea8de;
+      --navy-soft: rgba(126, 168, 222, 0.12);
+      --navy-line: rgba(126, 168, 222, 0.32);
+
+      --steel: #58b8b5;
+      --steel-soft: rgba(88, 184, 181, 0.12);
+
+      --ochre: #d9a154;
+      --ochre-soft: rgba(217, 161, 84, 0.13);
+
+      --burgundy: #d9776c;
+      --burgundy-soft: rgba(217, 119, 108, 0.12);
+
+      --rule-light: #253142;
+      --rule-mid: #334257;
+      --rule-strong: #7ea8de;
+
+      --fig-bg: #121923;
+      --fig-box: #182230;
+      --fig-line: #475569;
+
+      --shadow-paper: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       Two-Pane Academic Workspace
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 304px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left Academic Table of Contents */
+    .toc-pane {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .toc-header {
+      padding: 20px 20px 15px;
+      border-bottom: 2px solid var(--rule-strong);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toc-doc-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .toc-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .icon-action {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--rule-mid);
+      border-radius: 3px;
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .icon-action:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .toc-list::-webkit-scrollbar-thumb {
+      background: var(--rule-mid);
+    }
+
+    .toc-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      padding: 10px 10px 5px;
+      margin-top: 4px;
+      border-bottom: 1px solid var(--rule-light);
+      margin-bottom: 4px;
+      font-family: var(--font-serif);
+    }
+
+    .toc-group-label:first-child {
+      margin-top: 0;
+      padding-top: 4px;
+    }
+
+    .toc-item {
+      width: 100%;
+      border: none;
+      border-left: 2.5px solid transparent;
+      background: transparent;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .toc-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .toc-item.active {
+      background: var(--bg-active);
+      border-left-color: var(--navy);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      padding-top: 2px;
+    }
+
+    .toc-item.active .toc-num {
+      color: var(--navy);
+    }
+
+    .toc-meta {
+      min-width: 0;
+    }
+
+    .toc-name-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .toc-name {
+      font-family: var(--font-serif);
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .toc-marks {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .toc-mark-sq {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+    }
+
+    .toc-brief {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .toc-footer {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .matrix-btn {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--navy);
+      border-radius: 3px;
+      background: var(--bg-paper);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .matrix-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .matrix-btn:hover {
+      color: #0e131a;
+    }
+
+    .toc-kbd {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    /* ==========================================================================
+       Right Academic Manuscript Sheet
+       ========================================================================== */
+    .manuscript-wrap {
+      padding: 28px 36px 48px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .manuscript {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-light);
+      border-top: 3px solid var(--rule-strong);
+      border-radius: 3px;
+      box-shadow: var(--shadow-paper);
+      animation: pageReveal 0.22s ease;
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Manuscript Header */
+    .ms-head {
+      padding: 28px 40px 24px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .ms-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .ms-meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .meta-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-sep {
+      color: var(--rule-mid);
+    }
+
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      margin-right: 4px;
+    }
+
+    .pager-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--rule-mid);
+      border-radius: 2px;
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.14s ease;
+    }
+
+    .pager-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .ms-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.3vw, 27px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+
+    .ms-codename-line {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .ms-codename-line strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Accessible Overview Box */
+    .plain-talk-box {
+      background: var(--bg-plain);
+      border: 1px solid var(--rule-light);
+      border-left: 3.5px solid var(--burgundy);
+      border-radius: 2px;
+      padding: 15px 20px;
+    }
+
+    .plain-talk-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .plain-talk-body {
+      font-size: 14.5px;
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+
+    /* Manuscript Body */
+    .ms-body {
+      padding: 28px 40px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .sec-num {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .sec-name {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .sec-sub {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    /* Formal Technical Figure + 3D Concept Render Showcase */
+    .figure-frame {
+      background: var(--fig-bg);
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      padding: 14px 18px 14px;
+    }
+
+    .fig-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .fig-tabs {
+      display: inline-flex;
+      border: 1px solid var(--rule-mid);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .fig-tab {
+      border: none;
+      border-right: 1px solid var(--rule-mid);
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .fig-tab:last-child {
+      border-right: none;
+    }
+
+    .fig-tab:hover {
+      color: var(--ink-primary);
+      background: var(--bg-hover);
+    }
+
+    .fig-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .fig-tab.active {
+      color: #0e131a;
+    }
+
+    .fig-zoom-hint {
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fig-render-stage {
+      position: relative;
+      background: #f5f7fa;
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .fig-render-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .fig-render-stage:hover .fig-render-img {
+      transform: scale(1.015);
+    }
+
+    [data-theme="dark"] .fig-render-img {
+      filter: brightness(0.94) contrast(1.02);
+    }
+
+    .fig-legend {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      padding: 10px 14px;
+      background: var(--bg-tinted);
+      border: 1px solid var(--rule-light);
+      font-size: 12.2px;
+      color: var(--ink-body);
+    }
+
+    .fig-legend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1.5;
+    }
+
+    .fig-legend-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .fig-both-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fig-sub-divider {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-light);
+    }
+
+    .fig-svg-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .fig-svg-box svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
+
+    .fig-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule-light);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .fig-caption strong {
+      color: var(--ink-primary);
+    }
+
+    /* Fullscreen Image Lightbox */
+    .lightbox-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 20, 0.84);
+      backdrop-filter: blur(6px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-mask.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1240px;
+      width: 100%;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-mid);
+      border-radius: 3px;
+      padding: 12px;
+      cursor: default;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #f5f7fa;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px 2px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .t-thumb {
+      display: block;
+      width: 112px;
+      height: 63px;
+      object-fit: cover;
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      margin-top: 7px;
+      background: #f5f7fa;
+    }
+
+    /* Dual Column */
+    .dual-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .academic-p {
+      font-size: 13.8px;
+      color: var(--ink-body);
+      line-height: 1.78;
+      text-align: justify;
+    }
+
+    .sub-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    .sub-tag.plain {
+      color: var(--burgundy);
+    }
+
+    /* Formal Deliverables List */
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .module-row {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 20px;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .module-row:last-child {
+      border-bottom: none;
+    }
+
+    .module-row:nth-child(even) {
+      background: var(--bg-tinted);
+    }
+
+    .mod-left {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mod-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mod-academic {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      line-height: 1.68;
+      margin-bottom: 6px;
+    }
+
+    .mod-plain {
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--bg-plain);
+      border-left: 2px solid var(--ochre);
+      padding: 5px 10px;
+      line-height: 1.6;
+    }
+
+    .mod-plain strong {
+      color: var(--ochre);
+      font-weight: 700;
+    }
+
+    /* Demo & Feasibility Assessment */
+    .honest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .honest-box {
+      border: 1px solid var(--rule-light);
+      background: var(--bg-tinted);
+      border-radius: 2px;
+      padding: 16px 18px;
+    }
+
+    .honest-box.plain-note {
+      background: var(--bg-plain);
+      border-color: rgba(154, 101, 35, 0.25);
+    }
+
+    .honest-box h4 {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .honest-box p {
+      font-size: 13.4px;
+      color: var(--ink-body);
+      line-height: 1.72;
+    }
+
+    /* Formal Division Table */
+    .roles-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+      font-size: 13px;
+    }
+
+    .roles-table th,
+    .roles-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule-light);
+      vertical-align: top;
+    }
+
+    .roles-table thead th {
+      background: var(--bg-tinted);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .roles-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .role-tag {
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    /* Bottom Discussion Record Bar */
+    .record-bar {
+      background: var(--bg-tinted);
+      border-top: 1px solid var(--rule-light);
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .record-votes {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .record-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .chk-btn {
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--rule-mid);
+      border-radius: 2px;
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .chk-btn:hover {
+      border-color: var(--navy);
+      color: var(--ink-primary);
+    }
+
+    .chk-box {
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--rule-mid);
+      border-radius: 1px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 9px;
+      line-height: 1;
+    }
+
+    .chk-btn.checked {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chk-btn.checked {
+      color: #0e131a;
+    }
+
+    .chk-btn.checked .chk-box {
+      border-color: currentColor;
+    }
+
+    .memo-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .memo-input {
+      width: 100%;
+      height: 30px;
+      border: 1px solid var(--rule-mid);
+      border-radius: 2px;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 0 10px;
+      outline: none;
+    }
+
+    .memo-input:focus {
+      border-color: var(--navy);
+    }
+
+    .memo-input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    /* ==========================================================================
+       Formal Three-Line Table Comparison Modal
+       ========================================================================== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 19, 26, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 1220px;
+      max-height: 88vh;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-mid);
+      border-top: 3px solid var(--rule-strong);
+      border-radius: 3px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-top {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .modal-filters {
+      display: inline-flex;
+      border: 1px solid var(--rule-mid);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .mf-btn {
+      border: none;
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .mf-btn:first-child {
+      border-right: 1px solid var(--rule-mid);
+    }
+
+    .mf-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .mf-btn.active {
+      color: #0e131a;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 20px 24px 24px;
+    }
+
+    .acad-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: 13px;
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 2px solid var(--rule-strong);
+    }
+
+    .acad-table th,
+    .acad-table td {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .acad-table thead th {
+      background: var(--bg-tinted);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--rule-mid);
+      position: sticky;
+      top: 0;
+    }
+
+    .acad-table tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .acad-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .acad-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .t-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .t-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .t-memo {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--burgundy);
+    }
+
+    .empty-tip {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .workspace { grid-template-columns: 1fr; }
+      .toc-pane {
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-right: none;
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .toc-header { padding: 12px 16px; }
+      .toc-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 12px;
+        gap: 6px;
+        align-items: center;
+      }
+      .toc-group-label {
+        display: none;
+      }
+      .toc-item {
+        width: auto;
+        min-width: 152px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 2px;
+        padding: 8px 10px;
+        flex-shrink: 0;
+      }
+      .toc-item.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--navy);
+      }
+      .toc-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px;
+      }
+      .matrix-btn {
+        width: auto;
+        padding: 0 14px;
+        height: 30px;
+        font-size: 12px;
+      }
+      .toc-kbd { display: none; }
+      .manuscript-wrap { padding: 18px 14px 36px; }
+    }
+
+    @media (max-width: 740px) {
+      .ms-head, .ms-body, .record-bar {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .dual-col, .honest-grid, .module-row, .fig-legend {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .memo-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="workspace">
+    <!-- Left Academic Table of Contents -->
+    <aside class="toc-pane">
+      <div class="toc-header">
+        <div>
+          <div class="toc-doc-code">PROPOSAL BRIEF · 2027</div>
+          <div class="toc-title">挑战杯选题论证目录</div>
+          <div class="toc-sub">混凝土储电方向 × 非混凝土安全新方向</div>
+        </div>
+        <button class="icon-action" id="themeBtn" title="切换纸面/深色阅读模式" aria-label="切换主题">
+          <svg id="themeSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="toc-list" id="tocList" aria-label="选题目录"></nav>
+
+      <div class="toc-footer">
+        <button class="matrix-btn" id="openMatrixBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          横向对照表（表 1）
+        </button>
+        <div class="toc-kbd">键盘 ← / → 切换选题</div>
+      </div>
+    </aside>
+
+    <!-- Right Academic Brief Sheet -->
+    <main class="manuscript-wrap">
+      <article class="manuscript" id="manuscript"></article>
+    </main>
+  </div>
+
+  <!-- Three-Line Table Comparison Modal -->
+  <div class="modal-mask" id="matrixModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-label="候选选题横向对照表">
+      <div class="modal-top">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span class="modal-title">表 1 &nbsp; 八项候选选题技术路线与实施特征横向对照</span>
+          <div class="modal-filters">
+            <button class="mf-btn active" id="mfAll">全部 8 项</button>
+            <button class="mf-btn" id="mfMarked">仅看已勾选 (<span id="markedCount">0</span>)</button>
+          </div>
+        </div>
+        <button class="icon-action" id="closeMatrixBtn" title="关闭 (Esc)" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="matrixBody"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen 3D Render Lightbox -->
+  <div class="lightbox-mask" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="三维实物概念渲染放大预览" />
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <button class="icon-action" id="closeLightboxBtn" title="关闭 (Esc)" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Embedded 3D CAD Concept Renders (Standalone Offline Base64 Data URIs)
+       ========================================================================== */
+    const RENDERS = {"01": "renders/01.jpg", "02": "renders/02.jpg", "03": "renders/03.jpg", "04": "renders/04.jpg", "05": "renders/05.jpg", "06": "renders/06.jpg", "07": "renders/07.jpg", "08": "renders/08.jpg"};
+
+    const RENDER_META = {
+      "01": {
+        caption: "图 1A  “智砼安储”四层复合结构储能墙板三维爆炸概念渲染图",
+        legend: [
+          "前层：半透明轻质单晶光伏发电面板（带精细银色汇流栅线）",
+          "夹层：疏水纳米二氧化硅气凝胶隔热保水层（磨砂雾蓝质感）",
+          "芯层：炭黑/碳纤维导电水泥储电板、金属集流网与铜极耳",
+          "背板：拉丝铝框绝缘混凝土背板与侧置透明亚克力 ESP32 采集盒"
+        ]
+      },
+      "02": {
+        caption: "图 1A  “砼盾智储”本质不燃消防应急自供电储能砌块三维剖切渲染图",
+        legend: [
+          "外壳：陶瓷灰耐火混凝土砌块主体（局部剖切展示内部封装）",
+          "内衬：环形包覆的疏水气凝胶防火隔热层",
+          "芯体：三组叠层碳基导电水泥超级电容器单元、白色隔膜与铜极耳",
+          "负载：顶部阻燃线缆直连应急疏散指示灯与烟雾/温度传感探头"
+        ]
+      },
+      "03": {
+        caption: "图 1A  “宽温智砼”宽温域气凝胶封装水泥超级电容器模组三维剖切图",
+        legend: [
+          "外框：拉丝阳极氧化铝合金封装框架与顶部正负金属接线柱",
+          "保温壳：全包覆厚壁疏水气凝胶保水热缓冲层",
+          "90° 剖切内部：交替排布的导电水泥电极片、浅青色抗冻凝胶隔膜与铜箔",
+          "监测端：外置深蓝传感接线盒与伸入内外层的双路不锈钢测温探针"
+        ]
+      },
+      "04": {
+        caption: "图 1A  “穹盾智幕”1m×1.4m 平灾融合气凝胶光伏智能排烟天幕台架三维概念图",
+        legend: [
+          "台架主体：工业铝型材框架 + 高透亚克力围壁（清晰呈现内部公共中庭）",
+          "分区天幕：气凝胶光伏复合玻璃顶棚，左侧迎风闭合、右侧背风由电动推杆顶升 35°",
+          "气象感知：四角集成三杯风速仪、风向标与金线雨水感应板",
+          "智控中枢：右上角边缘控制盒，依据风向矢量与烟雾信号执行防倒灌排烟"
+        ]
+      },
+      "05": {
+        caption: "图 1A  “焰盾智舱”锂电储能模组间气凝胶-相变复合防火隔板三维概念图",
+        legend: [
+          "模组环境：拉丝铝制电池架局部剖切，内置多组蓝壳方形锂离子电芯",
+          "复合隔板（上提展示）：灰青色阻燃定形相变吸热芯层 + 白色磨砂气凝胶隔热层",
+          "热气传感：隔板顶部嵌装双路不锈钢热电偶探针与金属气体传感器",
+          "预警板卡：深蓝边缘 AI 监测 PCB 及排线，实时捕获温升与产气异常"
+        ]
+      },
+      "06": {
+        caption: "图 1A  “智光气窗”气候自适应气凝胶-动态调光光伏复合窗双室测试箱渲染图",
+        legend: [
+          "实验载体：双室透明亚克力与哑白铝框对照测试箱",
+          "三层阶梯剖切：外层半透明光伏栅格玻璃 + 中层气凝胶绝热腔 + 内层动态调光膜",
+          "动态切换：内层调光膜呈现左侧透明采光至右侧深色雾化遮阳平滑过渡",
+          "智控组件：铝框侧置光学照度/温度传感器与微型调光驱动控制盒"
+        ]
+      },
+      "07": {
+        caption: "图 1A  “智疏火眼”AI烟气推演与动态变向消防疏散微缩沙盘三维概念图",
+        legend: [
+          "建筑沙盘：拉丝铝底板 + 哑白 3D 打印多走廊建筑墙体 + 透明亚克力外围墙",
+          "模拟火源：后角房间内暖红光热源灯，模拟局部起火封锁态势",
+          "动态诱导牌：走廊墙面嵌入式微型 LED 点阵屏，危险口切红叉、安全路亮绿箭头改道",
+          "传感与主控：走廊上方透明跨桥集成微型温烟探头，暗槽布线汇至前端 ESP32 主控板"
+        ]
+      },
+      "08": {
+        caption: "图 1A  “焰护智甲”气凝胶轻质热障与单兵热蓄积预警防护背心三维概念图",
+        legend: [
+          "外层防护：深海军灰阻燃芳纶编织耐磨外壳",
+          "胸口阶梯剖切：中层柔性疏水气凝胶隔热毡 + 内层透气蜂窝网布衬里",
+          "监测终端：上胸战术袋内置密封型边缘采集模块（带青/琥珀双色状态光条）",
+          "生命感知：引出内外双侧测温探线与光学心率血氧传感单元，实时计算撤离倒计时"
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       Team Checkboxes: 组长 / 队员1 / 队员2 / 队员3
+       ========================================================================== */
+    const MEMBERS = [
+      { key: "m1", label: "组长",  color: "#1b365d" },
+      { key: "m2", label: "队员1", color: "#9a6523" },
+      { key: "m3", label: "队员2", color: "#1d6f6e" },
+      { key: "m4", label: "队员3", color: "#8b342a" }
+    ];
+
+    /* ==========================================================================
+       8 Curated Proposals:
+       - Group A (01–03): Retained Concrete Electrical Storage Directions
+       - Group B (04–08): Non-Concrete Directions (Aerogel / Safety / AI / Skylight)
+       ========================================================================== */
+    const PROPOSALS = [
+      /* -------------------- GROUP A: 混凝土储电交叉精选 (01-03) -------------------- */
+      {
+        id: "01",
+        group: "concrete",
+        groupTitle: "一、混凝土储电交叉方向（01–03）",
+        codename: "智砼安储",
+        shortDesc: "零碳建筑光-储-热-安一体化外墙板",
+        domain: "混凝土储电 · 零碳建筑围护结构",
+        track: "科技发明制作 A 类 · E. 能源化工",
+        title: "面向零碳安全建筑的AI赋能气凝胶-水泥基一体化结构储能墙板系统",
+        plainHero: "把普通水泥墙板改造成“挂在建筑外墙上、烧不着的大型充电宝”：最外层贴光伏板发电，中间夹一层气凝胶隔热保水层（既挡冬冷夏热，又锁住水分防止电容干涸），内部用掺炭黑的导电水泥存电，再配合 AI 配比算法与监控网页。相比楼内安装怕起火、十年就得更换的锂电池，直接让墙体本身安全存电，既不占室内空间，又能与建筑同寿命。",
+        academicPain: "光伏建筑一体化（BIPV）推广中存在显著的发用电时序错配，而常规电化学锂电池部署于楼宇内部面临热失控火灾风险、循环寿命（8–10年）远低于建筑设计寿命（50年）以及室内空间占用等瓶颈；另一方面，现有实验室尺度的导电水泥基超级电容器若直接暴露于室外建筑围护结构，受严寒冻结与夏季暴晒干湿循环影响，极易出现电解质失水干涸与电容量断崖衰减。",
+        plainPain: "核心卡在两个现实问题：① 锂电池存在起火爆炸隐患，居民楼和高层建筑不敢大面积往墙体里塞；② 目前公开报道的储电水泥大多在 25℃ 恒温室内测得，一旦用到真实室外外墙，冬天受冻电解液结冰、夏天暴晒水分蒸干，很快就会失效。",
+        figCaption: "图 1  “光-储-热-安”四层复合储能墙板剖面结构与智能能量管控闭环示意图",
+        deliverables: [
+          {
+            name: "四层三明治复合储能墙板（缩比实物）",
+            academic: "由外至内依次集成微型轻质光伏面板、疏水气凝胶隔热保水封装层、纳米炭黑/短切碳纤维改性水泥基超级电容器芯层及纤维增强绝缘背板，支持多模块低压直流串并联拼接。",
+            plain: "前期先用几十元耗材（炭黑、碳纤维、水泥、KCl 溶液与碳布）制备 6 片薄电极，组装为 3 个单体串联并贴合疏水气凝胶层，完成点亮红色 LED 灯珠的原理验证；明年春季再升级为 4–6 块可拼接示范墙。"
+          },
+          {
+            name: "AI 多目标逆向配比优化引擎（Python）",
+            academic: "基于公开导电/储电混凝土实验数据库构建机器学习代理模型（XGBoost/随机森林）与 SHAP 可解释性分析，耦合多目标遗传算法（NSGA-II）求解抗压强度、体积比电容与成本的帕累托最优解集。",
+            plain: "传统水泥配方靠人工试配，单轮养护需 28 天。先整理 150 组公开文献数据训练 AI，输入抗压强度和电容目标后直接反推最优配比，既节省试错周期又提升创新深度。"
+          },
+          {
+            name: "边缘感知与建筑光储监控平台（软硬联动）",
+            academic: "通过 ESP32 与电压/电流/温湿度传感节点实时监测荷电状态（SOC）及气凝胶内外温差，结合建筑围护结构能耗模拟评估全年光伏消纳率与碳减排效益。",
+            plain: "用 20 元左右的 ESP32 芯片接入传感器，连到自研网页大屏。墙板一充放电或单侧加热，大屏上的电压曲线、气凝胶隔热温差和建筑节能账单实时联动更新。"
+          }
+        ],
+        demo: "桌面摆放 4–6 块拼接的缩比外墙模型：用灯照光伏板给水泥墙板充电，断电后点亮微缩房屋的室内 LED 和应急小灯；同时拿热风吹气凝胶外侧，大屏实时展示“外面烫手、里面凉快、电压照样稳”。",
+        realityCheck: "把储电材料、气凝胶隔热、AI 算法与建筑模拟几项优势整合到了一起，后续发论文和报专利都很顺畅。主要难点在于水泥超级电容器首次手工制备需要 2–3 轮工艺调试（分散、防短路），且模块较多，汇报时必须紧扣“气凝胶防温湿失效 + AI 优配比控电”一条主线。",
+        roles: [
+          { who: "储电材料与算法模块", duty: "统筹总方案、导电水泥芯层配方制备、Python AI 逆向配比模型、ESP32 采集与监控大屏开发。" },
+          { who: "气凝胶与热工模块", duty: "疏水气凝胶隔热保水封装层制备、高低温温差防护实测及围护结构传热仿真。" },
+          { who: "实验制备与数据模块", duty: "收集整理 150 组文献数据集、协助薄片试块拌合养护、基础抗压/电学测试与综述撰写。" },
+          { who: "结构建模与效益模块", duty: "绘制四层墙板三维结构爆炸图、全生命周期成本与碳足迹核算、申报书规范排版。" }
+        ],
+        table: {
+          trackType: "含混凝土储电",
+          plainOne: "能发电、保温、存电、还不着火的模块化建筑外墙板",
+          deliverable: "四层储能墙板实物 + AI配比引擎 + 实时监控大屏",
+          hardwareBase: "需从零制备储电水泥片并封装气凝胶",
+          cs: "AI多目标配比寻优 + ESP32采集与数字孪生监控"
+        },
+        diagram: "sandwich-wall"
+      },
+      {
+        id: "02",
+        group: "concrete",
+        groupTitle: "一、混凝土储电交叉方向（01–03）",
+        codename: "砼盾智储",
+        shortDesc: "火场烧不爆的消防应急自供电砌块",
+        domain: "混凝土储电 · 建筑消防应急安全",
+        track: "科技发明制作 A 类 · E. 能源化工 / A. 机械与控制",
+        title: "“砼盾智储”——面向建筑消防应急的本质不燃气凝胶复合水泥基自供电砌块",
+        plainHero: "打造一种“着火烧不爆、断电照样亮”的消防应急电源砖：把楼道、地下车库或隧道的墙砖改造成水泥电池，外层裹上气凝胶隔火。平时缓慢存电，一旦火情导致市电烧断，墙砖直接给“安全出口”指示灯和烟雾报警器供电。由于应急标志只需几瓦小功率，水泥砖现有的存电量完全够用，巧妙避开了能量密度不如锂电池的短板。",
+        academicPain: "高层建筑疏散通道、地下车库及综合管廊的消防应急照明与火灾传感节点，目前高度依赖易老化且在高温热辐射下存在爆燃隐患的锂离子电池，或火灾中极易受损断路的外部供电线缆；与此同时，水泥基电化学储能体系虽天然具备 A 级不燃特性，但其体积能量密度在大功率民用负荷场景仍面临工程推广质疑。",
+        plainPain: "锂电池放进火场有起火爆燃风险，外拉电线一遇明火又容易烧断；反观水泥存电，虽然目前很难带动空调这类大功率电器，但用来点亮几瓦的“安全出口”指示灯和烟感探头，却恰恰是精准匹配。",
+        figCaption: "图 1  火场极端热冲击下气凝胶-水泥基应急储能砌块自供电工作机理示意图",
+        deliverables: [
+          {
+            name: "本质不燃复合储能砌块（核心实物）",
+            academic: "以耐高温导电水泥基固态超级电容器（或锌-水泥混合体系）为储能芯体，外覆疏水气凝胶防火绝热保护壳体，兼具结构抗冲击性、A 级不燃特性及火场热防护能力。",
+            plain: "把串联好的储电水泥单体装进带气凝胶防火壳的砖块模具里，做成一块真正能拿在手里、火烤不着、摔不碎的安全电源砖。"
+          },
+          {
+            name: "断电无缝切换与低功耗传感电路",
+            academic: "设计市电浮充/弱光微能补给回路与断电毫秒级切换开关，直接驱动低功耗 LED 消防应急指示标志及无线烟雾/温度监测节点。",
+            plain: "搭一套简洁可靠的切换电路：平时接电浮充，答辩现场手一拔插头模拟停电，“安全出口”小灯牌零闪烁继续常亮，烟温探头同步往电脑报火警。"
+          },
+          {
+            name: "楼宇应急备电安全监测软件",
+            academic: "实时采集各砌块节点的端电压、备用续航时长估算与异常高温状态，构建楼宇应急照明电源全寿命可视化安全看板。",
+            plain: "在电脑端做出消防中控室风格的安全看板，每块应急砖还有多少电、哪个通道温度飙升，实时亮灯定位告警。"
+          }
+        ],
+        demo: "现场把串联的储能水泥砖接上微型“安全出口”灯牌和温烟探头：当着评委面拔掉电源插头，灯牌稳稳常亮并无线报火警；旁边播放提前录好的对比视频——喷枪烤锂电池冒烟起火 vs 烤水泥砖电压纹丝不动。",
+        realityCheck: "这套方案逻辑闭环非常严密，评委很难用“能量密度低”挑刺，同时高度契合智能安全工程特色，现场拔电常亮与高温灼烧视频的视觉冲击力很强。实操上如果纯超级电容器续航偏短，可改用“水泥砂浆隔膜 + 锌箔负极 + 导电水泥正极”的简易锌-水泥电池，电压更高、亮灯更稳。",
+        roles: [
+          { who: "储电材料与软件模块", duty: "耐高温储电水泥芯体制备、断电自动切换与无线传感电路、消防备电安全监控看板。" },
+          { who: "气凝胶与防火模块", duty: "气凝胶高温防火绝热外壳结构设计及模拟火场单侧炙烤背温测试。" },
+          { who: "实验制备与测试模块", duty: "砌块成型养护、高温炙烤前后电压保持率对比实验与国内外消防应急电源调研。" },
+          { who: "结构建模与统筹模块", duty: "应急砌块装配三维图、火场对比测试视频剪辑、消防应用经济效益测算与排版。" }
+        ],
+        table: {
+          trackType: "含混凝土储电",
+          plainOne: "着火烧不爆、断电后直接点亮“安全出口”灯的储能墙砖",
+          deliverable: "A级不燃储能砌块 + 断电无缝切换模块 + 消防备电看板",
+          hardwareBase: "需制备水泥储电芯体（可选超电或锌-水泥）",
+          cs: "备电健康度监测 + 断电/火情实时无线告警界面"
+        },
+        diagram: "fire-block"
+      },
+      {
+        id: "03",
+        group: "concrete",
+        groupTitle: "一、混凝土储电交叉方向（01–03）",
+        codename: "宽温智砼",
+        shortDesc: "攻克冬冻夏晒的宽温域水泥超级电容器",
+        domain: "混凝土储电 · 宽温域材料与状态诊断",
+        track: "科技发明制作 A 类 · E. 能源化工",
+        title: "宽温域本质安全型气凝胶-水泥基结构超级电容器及智慧安全管控系统",
+        plainHero: "专门解决储电混凝土“怕冷、怕热、怕干涸”的工程难题。常规储电水泥在恒温实验室表现不错，但真正用于室外建筑时，冬天零下十几度电解液结冰就充不进电，夏天暴晒水分蒸干也会很快失效。通过内部改用抗冻凝胶、外部包裹气凝胶保温保水，并配备状态诊断软件，使其在四季户外环境下都能稳定工作。",
+        academicPain: "水泥基超级电容器依赖孔隙内电解质离子迁移实现双电层电荷存储，在真实户外严寒（-15℃ 以下）工况下水系电解液易冻结导致离子电导率骤降，而在夏季高温（50–60℃）与干湿交替下孔隙水迅速散失并引发自放电加剧，严重制约其建筑工程化服役可靠性。",
+        plainPain: "目前大多数储电混凝土研究停留在 25℃ 恒温室内测试，尚未解决冬季结冰、夏季失水的室外服役难题。聚焦“宽温域全季节稳定运行”，切入点非常明确。",
+        figCaption: "图 1  -15℃ 至 60℃ 宽温域工况下三级热-湿-电协同防护与状态诊断原理图",
+        deliverables: [
+          {
+            name: "三级宽温域复合储电单元",
+            academic: "构建“防冻保水凝胶电解质 + 炭黑/碳纤维双导电网络水泥基体 + 疏水气凝胶热障密封层”协同体系，显著提升 -15℃ 至 60℃ 极端温区下的比电容保持率。",
+            plain: "重点配出一种既抗冻又不轻易漏水干涸的凝胶电解质，配好导电水泥片，再用疏水气凝胶密密实实封装起来，做成耐高低温的储能块。"
+          },
+          {
+            name: "高低温与干湿循环对比实测数据",
+            academic: "系统开展常温、低温冷冻、高温热老化及干湿交替条件下有无气凝胶封装试样的电容保持率、等效串联内阻（ESR）与抗压强度对比测试。",
+            plain: "做一组极具说服力的对照实验：把包了气凝胶和没包气凝胶的试块同时放低温箱冰、拿热源烤，画出两条差距巨大的电压保持曲线。"
+          },
+          {
+            name: "SOC / SOH 智慧安全诊断软件",
+            academic: "采集充放电电压、内阻漂移及环境温湿度时序数据，利用机器学习算法实现荷电状态（SOC）估计、健康度（SOH）退化追踪与受潮漏电早期预警。",
+            plain: "开发类似电池健康度检测的监测软件，随时显示每块水泥当前剩余电量与内阻老化趋势，提前触发受潮或性能衰减告警。"
+          }
+        ],
+        demo: "现场准备常温、冰浴低温、热风加热三组微型对照装置：同样充电后，没封装的普通储电水泥在冷热冲击下灯珠很快变暗熄灭，而气凝胶宽温模块依旧稳稳亮灯，屏幕实时同步两条对比曲线。",
+        realityCheck: "科学问题聚焦且严谨，属于高校评审专家非常认可的“攻克行业共性短板”型选题。后续关键在于明年春季扎扎实实补齐多轮高低温循环箱对照实测数据，以及联系校内电化学工作站完成专业 CV/GCD 表征。",
+        roles: [
+          { who: "储电与诊断算法模块", duty: "抗冻凝胶电解质与导电水泥体系研发、SOC/SOH 诊断算法与监控端开发。" },
+          { who: "气凝胶与传热模块", duty: "疏水气凝胶保水隔热封装工艺、热瞬态响应测试与多场传热仿真。" },
+          { who: "高低温实验测试模块", duty: "常温/低温/高温及干湿循环对照实验测试、抗压强度测定与文献综述。" },
+          { who: "机理制图与统筹模块", duty: "宽温防护机理剖面图绘制、多工况对比图表美化、成本评估与申报统稿。" }
+        ],
+        table: {
+          trackType: "含混凝土储电",
+          plainOne: "冬天不结冰、夏天不干涸、一年四季稳稳存电的水泥电容器",
+          deliverable: "宽温域复合储能单元 + 高低温对比数据库 + SOC/SOH诊断软件",
+          hardwareBase: "需制备凝胶电解质水泥片并配合高低温测试",
+          cs: "温度/电压/内阻时序建模 + 电量估计与退化安全预警"
+        },
+        diagram: "wide-temp"
+      },
+
+      /* -------------------- GROUP B: 非混凝土储能 · 气凝胶与智能安全新方向 (04-08) -------------------- */
+      {
+        id: "04",
+        group: "non-concrete",
+        groupTitle: "二、非混凝土储能新方向（04–08）",
+        codename: "穹盾智幕",
+        shortDesc: "盘活1m×1.4m天幕：平灾融合节能与防倒灌排烟",
+        domain: "大空间建筑安全 · 气凝胶光伏天幕重构",
+        track: "科技发明制作 A 类 · A. 机械与控制 / E. 能源化工",
+        title: "面向大空间公共建筑的“平灾融合”气凝胶光伏天幕节能与防倒灌智能排烟系统",
+        plainHero: "把实验室现成的 1m×1.4m 电动可升降天幕台架和整套气象传感器彻底“脱胎换骨”：不再只讲单一的建筑节能，而是升级为“平时发电保温省空调、火灾时看风向自动开背风窗高效排烟”的双模智能安全天幕。机场、高铁站、商场大玻璃顶一旦失火，盲目全开天窗会被大风把浓烟倒压回室内；系统借助实时风速风向传感和 AI 决策，精准开启背风侧天幕排烟，同时用气凝胶隔热层压制顶部热辐射。",
+        academicPain: "大跨度公共建筑（高铁站、航站楼、商业中庭）采光顶棚同时面临两大难题：常态运行下太阳得热大、能耗占比高达 30%–45%；而火灾紧急工况下，高大空间热烟羽流上升快，传统固定顶棚或无风向识别的机械排烟天窗极易遭遇外部强风产生“风压倒灌”，导致有毒烟气迅速沉降危及人员疏散。",
+        plainPain: "原来单纯做“节能天幕”容易被评委质疑功能可替代、缺真实数据；但改成“平时光热发电节能 + 灾时逆风压智能排烟”，直接切中大型公共建筑消防防排烟刚需，而且手头 1m×1.4m 的电动台架、风速风向雨水温湿度传感器、真光伏玻璃和气凝胶玻璃样片全都能合法重构盘活！",
+        figCaption: "图 1  大空间公共建筑气凝胶光伏天幕“常态光热节能—灾时防倒灌排烟”双模式智能联动架构图",
+        deliverables: [
+          {
+            name: "1m×1.4m 工业级重构天幕实验台（硬件升级）",
+            academic: "拆除原简易装饰外壳，改用透明亚克力/铝型材结构框，实装真实半透明光伏玻璃与气凝胶玻璃复合单元，实现分区独立电动开合，集成风速、风向、温湿度、烟雾与光照多维传感网络。",
+            plain: "不用从零买昂贵机械件！花几百元给现有 1m×1.4m 台架换掉皱壁纸外壳、把实验室真气凝胶玻璃和光伏玻璃嵌进去、加装烟雾探头与分区舵机/推杆，瞬间从粗糙纸箱变身专业工程样机。"
+          },
+          {
+            name: "防风倒灌排烟与光热协同 AI 控制算法",
+            academic: "结合 CFD/FDS 烟气-室外风场耦合仿真数据集训练轻量化决策模型（替代纯纸面口号），常态执行“采光-发电-自然通风”多目标优化，火警触发瞬间依据实时风向矢量自动关闭迎风侧、开启背风侧天窗。",
+            plain: "彻底补齐原来“嘴上写强化学习、实际没写代码”的最大短板：用真 Python 算法接管控制板，台风吹左边就自动开右边天窗，有真实控制响应曲线和 CFD 烟气对比云图。"
+          },
+          {
+            name: "平灾双模数字孪生监控与实测数据平台",
+            academic: "实时记录天幕发电功率、气凝胶内外温差、不同风向下的模拟排烟效率与天窗开合角度，形成完整的实测对比数据库与可视化中控界面。",
+            plain: "电脑大屏一键切换“平时节能模式 / 火场排烟模式”，现场拿风扇吹不同方向、用超声波造雾机释放模拟烟雾，大屏和 1.4 米大天幕同步动作，极易打动评委。"
+          }
+        ],
+        demo: "现场把重构后的大尺寸智能天幕搬到展台（或高清录播+缩比联调）：① 平时光照下展示真实发电读数与气凝胶隔热温差；② 触发模拟烟雾与风扇侧风，系统瞬间识别风向，自动关闭迎风侧、抬起背风侧天幕快速抽走模拟烟雾，大屏同步显示风向矢量与排烟曲线。",
+        realityCheck: "最大优势是“手里已有 1m×1.4m 电动台架 + 传感器 + 真气凝胶和光伏样片”，硬件起步极快，零化学合成翻车风险，且完美贴合建筑防排烟与智能安全工程特色。务必注意两点合规与提质底线：① 绝不可照搬原企划书空话，须重新做真实 CFD 仿真、实测温差/发电/排烟数据和原创代码；② 彻底换掉原来的廉价贴纸外观与不透光白板，真材实料才有底气冲高奖。",
+        roles: [
+          { who: "控制算法与软件模块", duty: "编写真实 AI 决策与防倒灌控制代码、ESP32/单片机硬件联调及平灾双模数字孪生大屏。" },
+          { who: "气凝胶与光热测试", duty: "实装气凝胶-光伏复合玻璃样片，实测导热温差、透光与发电曲线并开展全年节能模拟。" },
+          { who: "防排烟仿真与实验", duty: "开展不同风向/风速下大空间火灾烟气 CFD/FDS 仿真，负责模拟烟雾排烟对比实测。" },
+          { who: "台架工业化改造与统筹", duty: "负责 1m×1.4m 台架外壳透明化/铝型材颜值重构、机械分区开合调试及申报材料撰写。" }
+        ],
+        table: {
+          trackType: "非混凝土（盘活现有实物）",
+          plainOne: "平时光伏气凝胶节能、着火时看风向自动防倒灌排烟的智能天幕",
+          deliverable: "重构 1m×1.4m 真样机 + 防倒灌AI算法 + CFD烟气仿真与大屏",
+          hardwareBase: "已有 1m×1.4m 电动架、全套气象传感器及真玻璃样片",
+          cs: "真实控制代码 + 风向识别防倒灌决策 + 双模数字孪生监控"
+        },
+        diagram: "sky-smoke"
+      },
+      {
+        id: "05",
+        group: "non-concrete",
+        groupTitle: "二、非混凝土储能新方向（04–08）",
+        codename: "焰盾智舱",
+        shortDesc: "锂电储能舱气凝胶-相变抑热隔板与AI预警",
+        domain: "新型储能消防安全 · 热失控阻断与预警",
+        track: "科技发明制作 A 类 · E. 能源化工 / A. 机械与控制",
+        title: "面向锂电储能电站的“气凝胶-相变”梯度抑热防火隔板及多模态AI热失控早期预警系统",
+        plainHero: "直击当前新能源行业最头疼的“锂电池储能电站起火连环爆”痛点。在相邻电池模组之间装一块“吸热 + 隔热”双层复合安全隔板：里面一层定形相变材料像海绵一样疯狂吸收异常升温热量，外面一层气凝胶死死挡住高温传给隔壁电池，防止“火烧连营”；同时在隔板上嵌传感器，用 AI 算法提前几分钟从电压、温升和微弱气体里嗅出热失控苗头并拉响警报。",
+        academicPain: "随着大型电化学储能电站与工商业储能柜爆发式增长，单颗锂离子电芯发生内短路热失控后释放巨大热量，易在数分钟内引燃相邻模组引发级联热蔓延火灾；单一隔热棉蓄热能力不足、纯相变材料易燃泄露，且传统基于固定温度阈值的 BMS 报警往往滞后于不可逆热失控临界点。",
+        plainPain: "锂电储能柜起火最致命的是“一颗烧坏、整柜连爆”，且等传统温度报警响起时其实已经救不回来了。咱们用气凝胶隔热 + 相变材料吸热把火按死在单颗模组里，再用 AI 提前捕捉微弱异常把预警窗口大幅提前。",
+        figCaption: "图 1  锂电储能模组间“相变吸热—气凝胶隔热”梯度热失控阻断与多模态 AI 早期预警架构图",
+        deliverables: [
+          {
+            name: "气凝胶-定形相变梯度抑热隔板实物",
+            academic: "将阻燃改性定形相变储能层（高潜热吸热削峰）与纳米气凝胶超绝热层（超低导热阻热）复合为薄型模块隔板，平时平抑充放电温差，灾时大幅延缓相邻模组温升至热失控阈值以下。",
+            plain: "利用课题组现成的气凝胶毡/颗粒，复配市售阻燃相变材料做成几毫米厚的复合隔板，在实验室用电热棒模拟电芯热失控，直观测出隔壁背温被压低几百度。"
+          },
+          {
+            name: "多模态早期热失控 AI 预警模型",
+            academic: "融合电池端电压微跌落、表面温升速率（dT/dt）及特征产气（CO/H₂/VOC）多源时序信号，利用轻量级时序异常检测网络（LSTM/XGBoost）实现热失控早期精准预警。",
+            plain: "收集公开锂电热失控数据集叠加实验室加热模拟数据，训练出比传统“超温报警”早得多的 AI 早期预测模型，显著降低误报率。"
+          },
+          {
+            name: "储能舱热安全模拟测试箱与预警大屏",
+            academic: "搭建双腔体热蔓延对照模拟舱（普通隔板 vs 复合梯度隔板），内置热电偶阵列与气体传感器，实时向预警终端投射热蔓延对比曲线与安全分级状态。",
+            plain: "做一个桌面透明对比模拟舱：两边同时开高温加热棒，装普通隔板那边瞬间爆表报警，装咱们气凝胶-相变隔板这边稳如泰山，现场一目了然。"
+          }
+        ],
+        demo: "现场启动桌面双腔对比测试箱，用电加热器模拟 300℃ 电芯热失控：大屏实时画出“普通隔板背温飙升触发红色热蔓延”与“气凝胶-相变梯度板背温平稳受控”两条曲线，同时展示 AI 多模态模型提前捕捉异常并触发分级预警。",
+        realityCheck: "踩中“十五五”新型储能安全头号卡脖子痛点，与智能安全工程学院、电力电气消防安全重点实验室和气凝胶方向天然绝配。实验门槛比储电水泥低得多（只需热工加热台、热电偶、气体传感器即可出硬核对比曲线，无需电化学工作站），非常适合快速出高含金量成果。",
+        roles: [
+          { who: "多模态AI与预警软件", duty: "训练热失控早期异常检测算法、开发 ESP32 热电偶/气体采集节点及储能安全预警大屏。" },
+          { who: "气凝胶-相变复合材料", duty: "负责定形相变材料与气凝胶梯度复合隔板制备、导热与 DSC 潜热分析及传热仿真。" },
+          { who: "模拟热蔓延对照实验", duty: "搭建双腔高温热蔓延模拟测试台，开展多工况背温抑制与热阻断对比实测。" },
+          { who: "三维结构与行业调研", duty: "绘制储能舱集成结构三维图、整理新型储能安全事故与竞品对比数据、申报统稿。" }
+        ],
+        table: {
+          trackType: "非混凝土（储能消防安全）",
+          plainOne: "夹在锂电池之间吸热隔火、防连环爆炸并提前 AI 报警的复合板",
+          deliverable: "气凝胶-相变防火隔板 + 双腔热蔓延对比箱 + AI早期预警系统",
+          hardwareBase: "利用课题组气凝胶 + 常规热工加热与温气传感即可成型",
+          cs: "电压/温升速率/产气多模态 AI 异常检测与热蔓延预警大屏"
+        },
+        diagram: "bess-shield"
+      },
+      {
+        id: "06",
+        group: "non-concrete",
+        groupTitle: "二、非混凝土储能新方向（04–08）",
+        codename: "智光气窗",
+        shortDesc: "冬透夏遮的气候自适应气凝胶动态调光光伏窗",
+        domain: "零碳建筑围护 · 气凝胶光学动态调控",
+        track: "科技发明制作 A 类 · E. 能源化工",
+        title: "气候自适应“气凝胶-动态调光”光伏复合节能窗及室内光热环境AI智控系统",
+        plainHero: "专门解决传统气凝胶玻璃“冬夏两难”的固有缺陷：普通气凝胶玻璃虽然极度保温，但透光状态是死的——夏天阳光刺眼照进屋还是热，冬天想要多晒点免费太阳光又被雾度挡住。把气凝胶绝热层与电致/热致变色动态调光膜、半透明光伏层复合到一块窗里，配合室内光照/温度传感器和 AI 算法，让窗户像“智能变色墨镜”一样按天气自动切换采光、遮阳和发电模式。",
+        academicPain: "现有颗粒状或块体气凝胶节能玻璃（AGS）及光伏气凝胶窗（PAGS）属于光学特性静态固定围护结构，难以兼顾夏季强烈太阳辐射遮阳防眩光与冬季最大化被动太阳得热采光的季节性矛盾，导致不同气候区全年综合节能潜力受限。",
+        plainPain: "静态节能玻璃最大的问题是“不能随机应变”：夏天想要它深色遮阳、冬天想要它透亮晒太阳，老款玻璃只能二选一。加上动态调光层和 AI 环境智控，让一块窗户实现冬暖夏凉、防眩光还自己发电。",
+        figCaption: "图 1  气候自适应气凝胶-动态调光光伏复合窗夏/冬双态光热调控机理与 AI 闭环控制图",
+        deliverables: [
+          {
+            name: "气凝胶-动态调光-光伏三功能复合窗样件",
+            academic: "在中空玻璃腔体内集成纳米气凝胶绝热层、液晶/电致变色动态调光薄膜（PDLC/EC）及半透明光伏发电单元，实现 U 值低至隔热级且可见光透过率可连续/分档动态调控。",
+            plain: "把实验室现成的气凝胶玻璃和半透明光伏玻璃，叠加成本很低的电控调光膜（几十元一片），通电/断电瞬间演示“透明采光 ↔ 雾化遮阳”切换，观感极佳。"
+          },
+          {
+            name: "室内光热舒适度 AI 自适应控制算法",
+            academic: "基于室外太阳辐照度、室内照度、人体热舒适指标（PMV）及光伏出力数据，建立多目标模型预测控制（MPC）策略，自动权衡自然采光照明节能与空调冷热负荷。",
+            plain: "配一套光照和温度探头，写个智能控制算法：太阳太毒自动变暗防晒省空调，阴天自动变透省电灯，还能手动在手机/网页端随时调亮度。"
+          },
+          {
+            name: "双室缩比光热对比舱与全年能耗仿真",
+            academic: "构建“普通中空窗 vs 智能气凝胶调光光伏窗”双室模拟测试箱，实测室内温升与照度均匀性，并结合多气候区能耗仿真验证全年综合节能率。",
+            plain: "做两个并排小房间模型，同一盏强光太阳灯照着，现场能直接看到智能窗瞬间变暗遮阳、房间里温度低好几度、光伏表还在持续发电。"
+          }
+        ],
+        demo: "现场用高功率模拟太阳灯照射双室对比模型箱：一键切换强光夏季模式，复合窗瞬间雾化遮阳、屏蔽眩光且光伏板稳定发电；切换冬季弱光模式，窗户迅速恢复高透引入自然光，大屏同步展示两室实时温差与全年省电曲线。",
+        realityCheck: "与现有气凝胶玻璃、半透明光伏气凝胶窗的国家级/省级研究基础一脉相承，学术论文好发、实验器材（气凝胶样片、光学/热工测仪）几乎现成，且电控调光膜成本极低、现场变色效果极具科技美感。难点在于需讲清楚复合界面光学透过率损失与发电/隔热的定量平衡关系。",
+        roles: [
+          { who: "光热智控与AI算法", duty: "编写光热舒适度自适应控制算法、ESP32 照度/温湿度采集与动态调光驱动及监控大屏。" },
+          { who: "气凝胶光学热工研究", duty: "负责气凝胶-调光膜-光伏复合窗光学透过率、导热系数测试与建筑光热能耗模拟。" },
+          { who: "双室对比舱与实验", duty: "搭建缩比双室模拟太阳辐照对比舱，完成夏/冬多工况温升、照度与发电实测。" },
+          { who: "界面结构与效益分析", duty: "绘制复合窗多层结构与光路图、核算全生命周期建筑节能经济效益及申报材料撰写。" }
+        ],
+        table: {
+          trackType: "非混凝土（动态智能窗）",
+          plainOne: "像智能墨镜一样冬透夏遮、隔热防眩光还能发电的气凝胶窗",
+          deliverable: "复合调光气凝胶窗样件 + 双室光热对比箱 + AI光热智控软件",
+          hardwareBase: "复用实验室气凝胶/光伏玻璃样片 + 低成本电控调光膜",
+          cs: "光热舒适度多目标控制算法 + 调光驱动与对比可视化界面"
+        },
+        diagram: "smart-window"
+      },
+      {
+        id: "07",
+        group: "non-concrete",
+        groupTitle: "二、非混凝土储能新方向（04–08）",
+        codename: "智疏火眼",
+        shortDesc: "AI秒级烟气推演与动态改向消防疏散系统",
+        domain: "智慧消防安全 · 边缘AI与动态应急疏散",
+        track: "科技发明制作 A 类 · A. 机械与控制",
+        title: "基于AI代理加速推演的建筑火灾烟气态势感知与动态避险疏散诱导系统",
+        plainHero: "不依赖任何化学材料合成，专注解决火灾中“传统安全出口牌指死路”的救命难题。商场、地铁或教学楼着火时，固定指示牌可能正把人群引向浓烟封死的出口；这套系统通过楼内温烟传感器感知火源，用 AI 代理模型在几十毫秒内推演出未来几分钟浓烟往哪飘，然后自动改变楼道里智能指示牌的箭头方向，像实时导航一样把人往最安全、无烟的出口带。",
+        academicPain: "复杂大型建筑及地下空间火灾中，高温有毒烟气蔓延速度极快且受通风门窗状态剧烈影响；传统固定式消防疏散标志无法随火势动态调整，易误导人员闯入烟气封锁区；而高精度 CFD/FDS 火灾数值仿真单次计算动辄耗时数小时，根本无法用于火场实时在线推演决策。",
+        plainPain: "专业火灾仿真软件算一次烟往哪飘要好几个小时，火早就烧完了；而普通安全出口灯箭头是画死的，出口着火了它还指着你往里跑。用 AI 学会火灾仿真规律实现毫秒级预测，再自动改写指示灯箭头，直接把死标志变成活导航。",
+        figCaption: "图 1  “物联网温烟感知—AI 毫秒级烟气代理推演—动态避险疏散诱导”闭环系统架构图",
+        deliverables: [
+          {
+            name: "AI 火灾烟气毫秒级代理预测引擎（核心软件）",
+            academic: "预先运行多火源位置、多热释放速率的 FDS/PyroSim 火灾仿真构建样本库，训练神经网络/图神经网络代理模型，将烟气能见度与温度场预测耗时从小时级压缩至毫秒级。",
+            plain: "提前用 FDS 跑几十组不同起火点的火灾模拟数据喂给 AI；真正发生火警时，AI 根据几个传感器读数，不到 0.1 秒就能预测出 3 分钟后哪条走廊会被浓烟封死。"
+          },
+          {
+            name: "动态改向智能疏散诱导终端（硬件样机）",
+            academic: "设计基于 ESP32 + 双向 LED 点阵屏的分布式智能疏散指示灯牌，接收主控端动态最短安全路径指令，实时切换左转、右转、直行或“前方危险禁行”红叉标识。",
+            plain: "做一个微缩商场/教学楼沙盘，装上 4–6 块几块钱一块的 LED 点阵小指示牌和温烟探头，火源点在哪，沙盘上的小箭头立刻哗啦啦全部自动改向避开火点！"
+          },
+          {
+            name: "火场态势与动态路径规划数字孪生大屏",
+            academic: "在三维建筑平面/立体模型上实时渲染预测烟气扩散热力图、危险走廊封锁状态及动态重规划的最优逃生路线（改进 Dijkstra/A* 算法）。",
+            plain: "答辩大屏上显示整栋楼的逃生地图：哪里起火变红、浓烟往哪扩、最优逃生绿线怎么实时绕开危险区，与桌面沙盘硬件毫秒级同步。"
+          }
+        ],
+        demo: "桌面摆放带多条通道的微缩建筑沙盘，内嵌多个可双向变箭头的智能指示灯牌和温烟探头：评委随机指定 A 出口或 B 走廊“模拟起火”（用热风或小烟源触发探头），不到 1 秒钟，大屏热力图预警，沙盘里所有指示牌箭头瞬间自动翻转，把逃生路径精准改道至安全出口。",
+        realityCheck: "完全脱离湿法化学与材料合成，彻底避免材料试错翻车风险，对计算机本科 + 安全工程（火灾动力学/应急疏散）的组合堪称降维打击，且极其容易在 12 天内就做出流畅的软硬件联动 Demo 和软著。需要注意的点是：必须用真实的 FDS/PyroSim 仿真数据训练代理模型并对比推演精度，证明 AI 预测有严谨的火灾物理依据。",
+        roles: [
+          { who: "AI推演与路径算法", duty: "训练烟气扩散 AI 代理加速模型、编写改进动态安全路径算法与三维逃生可视化大屏。" },
+          { who: "FDS火灾仿真建模", duty: "利用 PyroSim/FDS 构建典型复杂建筑多火源烟气蔓延仿真数据集，验证预测精度。" },
+          { who: "物联网与诱导硬件", duty: "制作微缩沙盘模型，完成 ESP32 温烟传感器组网与双向可变 LED 点阵指示灯牌联调。" },
+          { who: "安全标准与效益分析", duty: "调研建筑消防疏散规范与应急场景，完成疏散时间缩短量化评估及申报书统稿。" }
+        ],
+        table: {
+          trackType: "非混凝土（纯AI+消防安全）",
+          plainOne: "毫秒预测火场浓烟走向、自动改变安全出口箭头方向的活导航",
+          deliverable: "AI烟气秒级推演软件 + 可变向LED沙盘硬件 + 态势预警大屏",
+          hardwareBase: "零材料合成风险，ESP32+LED点阵+传感器即可快速成型",
+          cs: "FDS数据驱动AI代理模型 + 动态A*路径规划 + 三维大屏联动"
+        },
+        diagram: "fire-evac"
+      },
+      {
+        id: "08",
+        group: "non-concrete",
+        groupTitle: "二、非混凝土储能新方向（04–08）",
+        codename: "焰护智甲",
+        shortDesc: "气凝胶超薄热防护层 + 消防员热蓄积AI预警",
+        domain: "个体安全防护装备 · 气凝胶穿戴与智能监测",
+        track: "科技发明制作 A 类 · A. 机械与控制 / E. 能源化工",
+        title: "基于疏水气凝胶轻质热障与边缘AI热蓄积预测的消防员智能防护预警背心/头盔衬套",
+        plainHero: "把气凝胶的超轻超隔热优势用在消防员和高温抢险人员的贴身安全装备上：传统消防服笨重闷热，最危险的是“热蓄积隐形烫伤”——外面烤久了热量慢慢透进来，消防员专心救火根本来不及察觉，等感到烫时已经严重烧伤。在防护服/头盔内胆复合轻薄透气气凝胶热障层，并嵌入微型温湿度、心率和跌倒传感器，用边缘 AI 实时算出“安全撤离倒计时”，提前发出强震动与远程告警。",
+        academicPain: "消防救援及冶金抢险人员在高温热辐射环境中面临严峻的体表二度烧伤与热射病威胁；传统多层芳纶隔热衬层厚重且透气差，而现有单兵呼救器多为“静止倒地后被动报警”，缺乏对防护服内侧热通量累积（Henriques 烧伤积分）与生理热应激的提前定量预警。",
+        plainPain: "火场里消防员最容易遭遇“不知不觉被烫伤或热昏迷”，普通呼救器要等人都倒地不动了才响。咱们一方面用轻薄气凝胶内衬大幅挡热减负，另一方面靠芯片和 AI 实时倒数“还能安全坚持几分钟”，把事后呼救变成事前保命。",
+        figCaption: "图 1  气凝胶轻质热障复合防护结构与基于热蓄积模型的单兵安全预警系统原理图",
+        deliverables: [
+          {
+            name: "柔性疏水气凝胶复合隔热内衬样件",
+            academic: "以柔性纤维增强气凝胶毡结合微孔透气膜制备轻质薄型防护内衬，显著降低热传导系数并减轻穿戴重量，通过模拟热辐射测试验证皮肤侧温升抑制效果。",
+            plain: "利用实验室柔性气凝胶毡复合阻燃布料做出轻便的背心/头盔防护内衬实物，用红外热像仪一拍就能看到极佳的隔热减温效果。"
+          },
+          {
+            name: "边缘 AI 热蓄积烧伤倒计时预警模块",
+            academic: "集成防护层内外双侧温度探头、微型心率血氧及六轴姿态传感器（MPU6050），结合热传递与皮肤烧伤积分预测模型，实时推算剩余安全作业时长并识别跌倒失能。",
+            plain: "把火柴盒大小的采集主板缝在防护内衬里，实时监测外层多烫、贴身多热、心跳多快、人有没有摔倒，自动倒计时提醒撤离。"
+          },
+          {
+            name: "单兵热安全与指挥端联动监控软件",
+            academic: "通过低功耗无线模块将前线单兵内外温差、心率热应激等级、安全倒计时与跌倒状态实时回传至后方指挥看板，支持分级声光震动预警。",
+            plain: "后方电脑大屏像单兵生命体征雷达一样，同时显示队员所处热辐射强度、剩余安全时间与姿态状态，一旦超限或跌倒立刻弹窗声光告警。"
+          }
+        ],
+        demo: "现场展示穿戴式智能气凝胶热防护背心/衬套实物：用热源模拟火场辐射照射背心外侧，实时对比“普通布料背侧快速飙温”与“气凝胶衬层背侧低温稳态”；同时佩戴传感器触发高热负荷或模拟跌倒，背心立刻震动提示，指挥端大屏同步倒计时与红色救援告警。",
+        realityCheck: "极具社会温度和民生安全价值，极易赢得评委好感，且实物穿戴直观、材料准备和传感器联调门槛都比较友好，12 天内即可做出高完成度样机。需要注意做好柔性气凝胶掉粉封装处理（包覆疏水透气膜），并把 Henriques 皮肤热损伤定量计算模型写入算法以提升学术专业度。",
+        roles: [
+          { who: "热蓄积算法与指挥软件", duty: "构建热传递与热损伤倒计时预警算法、编写单兵姿态识别与后方指挥监控大屏。" },
+          { who: "柔性气凝胶防护材料", duty: "负责防掉粉柔性疏水气凝胶复合隔热内衬制备、热辐射温升实测与传热仿真。" },
+          { who: "可穿戴传感硬件集成", duty: "完成 ESP32、双侧测温、心率血氧与六轴姿态传感器的微型化封装与无线联调。" },
+          { who: "人因工程与申报统筹", duty: "调研消防防护服国标与一线救援痛点、设计穿戴背心样机外观及申报材料统稿。" }
+        ],
+        table: {
+          trackType: "非混凝土（个体消防防护）",
+          plainOne: "更轻薄隔热、还能实时算“安全撤离倒计时”的消防智能防护衬层",
+          deliverable: "气凝胶柔性防护衬套 + 可穿戴热应激节点 + 指挥端预警软件",
+          hardwareBase: "柔性气凝胶毡 + 常用微型温心率姿态传感器，易成型",
+          cs: "热损伤积分倒计时预测 + 跌倒姿态识别 + 指挥端监控大屏"
+        },
+        diagram: "fire-gear"
+      }
+    ];
+
+    /* ==========================================================================
+       Scientific Journal-Style Technical SVG Schematics (All 8 Diagrams)
+       ========================================================================== */
+    function renderTechnicalFigure(type) {
+      const defs = `
+        <defs>
+          <pattern id="patPV" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M 12 0 L 0 0 0 12" fill="none" stroke="var(--navy)" stroke-opacity="0.16" stroke-width="0.7"/>
+          </pattern>
+          <pattern id="patAerogel" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="0.9" fill="var(--ochre)" fill-opacity="0.28"/>
+            <circle cx="7.5" cy="7.5" r="0.7" fill="var(--ochre)" fill-opacity="0.22"/>
+          </pattern>
+          <pattern id="patConcrete" width="16" height="16" patternUnits="userSpaceOnUse">
+            <polygon points="3,4 6,3 5,6" fill="var(--steel)" fill-opacity="0.2"/>
+            <circle cx="12" cy="11" r="1.1" fill="var(--steel)" fill-opacity="0.22"/>
+            <line x1="8" y1="2" x2="11" y2="5" stroke="var(--steel)" stroke-opacity="0.25" stroke-width="0.8"/>
+          </pattern>
+          <pattern id="patHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="var(--fig-line)" stroke-opacity="0.3" stroke-width="1"/>
+          </pattern>
+          <marker id="arrN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--navy)"/>
+          </marker>
+          <marker id="arrS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--steel)"/>
+          </marker>
+          <marker id="arrO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ochre)"/>
+          </marker>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--burgundy)"/>
+          </marker>
+        </defs>
+      `;
+
+      const fSerif = `font-family='"Songti SC","STSong","SimSun",Georgia,serif'`;
+      const fMono  = `font-family='"SF Mono","Times New Roman",monospace'`;
+
+      if (type === "sandwich-wall") {
+        return `
+          <svg viewBox="0 0 840 205" role="img" aria-label="四层复合储能墙板结构剖面图">
+            ${defs}
+            <line x1="20" y1="16" x2="500" y2="16" stroke="var(--fig-line)" stroke-width="1"/>
+            <line x1="20" y1="12" x2="20" y2="20" stroke="var(--fig-line)" stroke-width="1"/>
+            <line x1="500" y1="12" x2="500" y2="20" stroke="var(--fig-line)" stroke-width="1"/>
+            <text x="260" y="13" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)" ${fMono}>COMPOSITE WALL CROSS-SECTION (OUTDOOR → INDOOR)</text>
+
+            <rect x="20" y="30" width="96" height="148" fill="url(#patPV)" stroke="var(--navy)" stroke-width="1.3"/>
+            <rect x="20" y="30" width="96" height="24" fill="var(--navy)" fill-opacity="0.1"/>
+            <text x="68" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>(a) BIPV</text>
+            <text x="68" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>轻质光伏板</text>
+            <text x="68" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">太阳光捕获</text>
+            <text x="68" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">直流电输入</text>
+
+            <rect x="128" y="30" width="114" height="148" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.3"/>
+            <rect x="128" y="30" width="114" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
+            <text x="185" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>(b) AEROGEL</text>
+            <text x="185" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>疏水气凝胶层</text>
+            <text x="185" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">隔热防失水</text>
+            <text x="185" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">宽温热缓冲</text>
+            <text x="185" y="148" text-anchor="middle" font-size="11" fill="var(--ink-muted)">A 级防火封装</text>
+
+            <rect x="254" y="30" width="152" height="148" fill="url(#patConcrete)" stroke="var(--steel)" stroke-width="1.6"/>
+            <rect x="254" y="30" width="152" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+            <text x="330" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>(c) STORAGE CORE</text>
+            <text x="330" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>水泥基储电芯层</text>
+            <text x="330" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">纳米炭黑/碳纤维双网络</text>
+            <text x="330" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">凝胶电解质 · 双电层储能</text>
+            <text x="330" y="148" text-anchor="middle" font-size="11" fill="var(--steel)">本质不燃 · 同寿命</text>
+
+            <rect x="418" y="30" width="82" height="148" fill="url(#patHatch)" stroke="var(--fig-line)" stroke-width="1.2"/>
+            <text x="459" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>绝缘背板</text>
+            <text x="459" y="112" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">室内电气</text>
+            <text x="459" y="128" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">完全隔离</text>
+
+            <rect x="546" y="30" width="274" height="66" fill="var(--fig-box)" stroke="var(--navy)" stroke-width="1.2"/>
+            <text x="683" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>边缘感知与低压直流控制单元 (ESP32)</text>
+            <text x="683" y="76" text-anchor="middle" font-size="11" fill="var(--ink-muted)">采集端电压 / 电流 / 气凝胶内外温差 → 驱动安全负载</text>
+
+            <rect x="546" y="112" width="274" height="66" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.2"/>
+            <text x="683" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--navy)" ${fSerif}>AI 逆向配比引擎 &amp; 智慧安全监控平台</text>
+            <text x="683" y="158" text-anchor="middle" font-size="11" fill="var(--ink-muted)">XGBoost/NSGA-II 寻优 · SOC 诊断 · 异常预警</text>
+
+            <line x1="116" y1="104" x2="126" y2="104" stroke="var(--navy)" stroke-width="1.3" marker-end="url(#arrN)"/>
+            <line x1="242" y1="104" x2="252" y2="104" stroke="var(--ochre)" stroke-width="1.3" marker-end="url(#arrO)"/>
+            <line x1="500" y1="64" x2="544" y2="64" stroke="var(--steel)" stroke-width="1.4" marker-end="url(#arrS)"/>
+            <line x1="500" y1="145" x2="544" y2="145" stroke="var(--navy)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrN)"/>
+            <line x1="683" y1="96" x2="683" y2="110" stroke="var(--navy)" stroke-width="1.2" marker-end="url(#arrN)"/>
+            <text x="683" y="195" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)" ${fMono}>CYBER-PHYSICAL MONITORING &amp; AI OPTIMIZATION</text>
+          </svg>
+        `;
+      }
+
+      if (type === "fire-block") {
+        return `
+          <svg viewBox="0 0 840 198" role="img" aria-label="火场本质安全应急储能砌块机理图">
+            ${defs}
+            <rect x="20" y="34" width="132" height="132" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.3"/>
+            <text x="86" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--burgundy)" ${fMono}>HEAT / OUTAGE</text>
+            <text x="86" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>火灾断电冲击</text>
+            <text x="86" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">外部供电线路损毁</text>
+            <text x="86" y="135" text-anchor="middle" font-size="11" fill="var(--ink-muted)">常规锂电热失控风险</text>
+
+            <rect x="190" y="26" width="136" height="148" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.4"/>
+            <rect x="190" y="26" width="136" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
+            <text x="258" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>THERMAL BARRIER</text>
+            <text x="258" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>气凝胶防火热障</text>
+            <text x="258" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">超低导热系数</text>
+            <text x="258" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">显著压低背火面温升</text>
+            <text x="258" y="154" text-anchor="middle" font-size="10.5" fill="var(--ochre)" ${fMono}>ΔT 显著衰减</text>
+
+            <rect x="352" y="26" width="166" height="148" fill="url(#patConcrete)" stroke="var(--steel)" stroke-width="1.6"/>
+            <rect x="352" y="26" width="166" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+            <text x="435" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>INTRINSICALLY SAFE</text>
+            <text x="435" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>水泥基应急储电砌块</text>
+            <text x="435" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">A 级不燃 · 零起火爆炸</text>
+            <text x="435" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">断电毫秒级无缝接管供电</text>
+            <text x="435" y="154" text-anchor="middle" font-size="10.5" fill="var(--steel)" ${fMono}>mW–W 级稳压输出</text>
+
+            <rect x="562" y="26" width="258" height="66" fill="var(--fig-box)" stroke="var(--steel)" stroke-width="1.3"/>
+            <text x="691" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>“安全出口”消防应急指示常亮</text>
+            <text x="691" y="72" text-anchor="middle" font-size="11" fill="var(--ink-muted)">精准匹配小功率刚性应急疏散照明负荷</text>
+
+            <rect x="562" y="108" width="258" height="66" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.3"/>
+            <text x="691" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="var(--navy)" ${fSerif}>楼宇消防备电安全监控看板</text>
+            <text x="691" y="154" text-anchor="middle" font-size="11" fill="var(--ink-muted)">实时追踪各砌块节点健康度与火警坐标</text>
+
+            <line x1="152" y1="100" x2="188" y2="100" stroke="var(--burgundy)" stroke-width="1.6" marker-end="url(#arrB)"/>
+            <line x1="326" y1="100" x2="350" y2="100" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <path d="M 518 76 L 560 59" fill="none" stroke="var(--steel)" stroke-width="1.4" marker-end="url(#arrS)"/>
+            <path d="M 518 124 L 560 141" fill="none" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+          </svg>
+        `;
+      }
+
+      if (type === "wide-temp") {
+        return `
+          <svg viewBox="0 0 840 198" role="img" aria-label="宽温域三级防护与状态诊断原理图">
+            ${defs}
+            <rect x="20" y="26" width="144" height="64" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.2"/>
+            <text x="92" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--navy)" ${fSerif}>严寒低温 (-15℃)</text>
+            <text x="92" y="72" text-anchor="middle" font-size="11" fill="var(--ink-muted)">防孔隙电解液冻结</text>
+
+            <rect x="20" y="108" width="144" height="64" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.2"/>
+            <text x="92" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--burgundy)" ${fSerif}>夏季高温 (60℃)</text>
+            <text x="92" y="154" text-anchor="middle" font-size="11" fill="var(--ink-muted)">防失水干涸与自放电</text>
+
+            <rect x="204" y="20" width="346" height="158" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.4"/>
+            <text x="377" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ochre)" ${fSerif}>外层防护：疏水气凝胶保水与宽温热缓冲封装</text>
+
+            <rect x="224" y="52" width="306" height="110" fill="url(#patConcrete)" stroke="var(--steel)" stroke-width="1.6"/>
+            <text x="377" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>抗冻凝胶电解质 + 导电双网络水泥</text>
+            <text x="377" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">纳米炭黑高比表储能 · 短切碳纤维桥联增韧</text>
+            <line x1="250" y1="122" x2="504" y2="122" stroke="var(--rule-mid)" stroke-width="0.9"/>
+            <text x="377" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--steel)" ${fMono}>WIDE-TEMP STABILITY · ESR CONTROLLED</text>
+
+            <rect x="590" y="26" width="230" height="146" fill="var(--fig-box)" stroke="var(--navy)" stroke-width="1.3"/>
+            <rect x="590" y="26" width="230" height="24" fill="var(--navy)" fill-opacity="0.1"/>
+            <text x="705" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>DIAGNOSTICS &amp; SAFETY</text>
+            <text x="705" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>SOC / SOH 状态诊断</text>
+            <text x="705" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">端电压 / 内阻 / 温度时序采集</text>
+            <text x="705" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">容量衰减与受潮异常早期预警</text>
+            <text x="705" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>REAL-TIME TELEMETRY</text>
+
+            <line x1="164" y1="58" x2="202" y2="72" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+            <line x1="164" y1="140" x2="202" y2="126" stroke="var(--burgundy)" stroke-width="1.4" marker-end="url(#arrB)"/>
+            <line x1="550" y1="99" x2="588" y2="99" stroke="var(--steel)" stroke-width="1.5" marker-end="url(#arrS)"/>
+          </svg>
+        `;
+      }
+
+      if (type === "sky-smoke") {
+        return `
+          <svg viewBox="0 0 840 205" role="img" aria-label="平灾融合气凝胶光伏天幕节能与防倒灌排烟架构图">
+            ${defs}
+            <!-- Left: Normal Energy Mode -->
+            <rect x="20" y="24" width="238" height="156" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.3"/>
+            <rect x="20" y="24" width="238" height="24" fill="var(--navy)" fill-opacity="0.12"/>
+            <text x="139" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>MODE A · 常态零碳运行</text>
+            <rect x="38" y="60" width="202" height="32" fill="url(#patPV)" stroke="var(--navy)" stroke-width="1"/>
+            <text x="139" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)" ${fSerif}>气凝胶光伏复合玻璃 (PAGS)</text>
+            <text x="139" y="114" text-anchor="middle" font-size="11.5" fill="var(--ink-body)">· 太阳发电 + 气凝胶超级绝热</text>
+            <text x="139" y="135" text-anchor="middle" font-size="11.5" fill="var(--ink-body)">· 过渡季自动开合自然通风</text>
+            <text x="139" y="156" text-anchor="middle" font-size="11.5" fill="var(--navy)">· 显著压低大空间空调能耗</text>
+
+            <!-- Center: Sensor + AI Brain (1m x 1.4m Rig) -->
+            <rect x="292" y="24" width="222" height="156" fill="var(--fig-box)" stroke="var(--steel)" stroke-width="1.6"/>
+            <rect x="292" y="24" width="222" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+            <text x="403" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>1m×1.4m RIG + AI BRAIN</text>
+            <text x="403" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>多维气象与烟雾感知中枢</text>
+            <text x="403" y="99" text-anchor="middle" font-size="11" fill="var(--ink-muted)">风向 · 风速 · 温湿度 · 雨量 · 烟感</text>
+            <line x1="312" y1="112" x2="494" y2="112" stroke="var(--rule-light)" stroke-width="1"/>
+            <text x="403" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--steel)" ${fSerif}>CFD 驱动 AI 分区开合决策</text>
+            <text x="403" y="154" text-anchor="middle" font-size="11" fill="var(--ink-muted)">实时数字孪生大屏 · 电动分区联动</text>
+
+            <!-- Right: Fire Anti-Backdraft Mode -->
+            <rect x="548" y="24" width="272" height="156" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.4"/>
+            <rect x="548" y="24" width="272" height="24" fill="var(--burgundy)" fill-opacity="0.12"/>
+            <text x="684" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--burgundy)" ${fMono}>MODE B · 灾时防风倒灌排烟</text>
+
+            <!-- Mini wind & roof schematic inside right box -->
+            <line x1="564" y1="86" x2="616" y2="86" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arrN)"/>
+            <text x="590" y="79" text-anchor="middle" font-size="10" fill="var(--navy)">室外强风</text>
+            <!-- Windward closed -->
+            <line x1="624" y1="90" x2="684" y2="90" stroke="var(--ink-primary)" stroke-width="2.5"/>
+            <text x="654" y="106" text-anchor="middle" font-size="10.5" fill="var(--burgundy)" font-weight="700">迎风侧关闭</text>
+            <!-- Leeward open -->
+            <line x1="696" y1="90" x2="754" y2="68" stroke="var(--steel)" stroke-width="2.5"/>
+            <text x="748" y="106" text-anchor="middle" font-size="10.5" fill="var(--steel)" font-weight="700">背风侧开启</text>
+            <!-- Smoke out arrow -->
+            <path d="M 716 144 Q 724 116 742 82" fill="none" stroke="var(--burgundy)" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrB)"/>
+            <text x="684" y="164" text-anchor="middle" font-size="11" fill="var(--ink-body)">阻断风压倒灌 · 负压高速抽出热烟羽流</text>
+
+            <line x1="258" y1="102" x2="290" y2="102" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+            <line x1="514" y1="102" x2="546" y2="102" stroke="var(--burgundy)" stroke-width="1.5" marker-end="url(#arrB)"/>
+          </svg>
+        `;
+      }
+
+      if (type === "bess-shield") {
+        return `
+          <svg viewBox="0 0 840 202" role="img" aria-label="锂电储能舱气凝胶相变梯度隔板与AI预警原理图">
+            ${defs}
+            <!-- Cell A: Runaway -->
+            <rect x="20" y="32" width="128" height="138" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.5"/>
+            <text x="84" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--burgundy)" ${fMono}>CELL A · FAULT</text>
+            <text x="84" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>热失控故障电芯</text>
+            <text x="84" y="116" text-anchor="middle" font-size="11" fill="var(--burgundy)">温度骤升 &gt; 300℃</text>
+            <text x="84" y="136" text-anchor="middle" font-size="11" fill="var(--ink-muted)">释放特征气体 VOC/CO</text>
+
+            <!-- Layer 1: PCM -->
+            <rect x="174" y="26" width="118" height="150" fill="url(#patHatch)" stroke="var(--steel)" stroke-width="1.5"/>
+            <rect x="174" y="26" width="118" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+            <text x="233" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>PCM ABSORB</text>
+            <text x="233" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>阻燃相变吸热层</text>
+            <text x="233" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">高潜热海量吸热</text>
+            <text x="233" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">强力削平热冲击峰</text>
+
+            <!-- Layer 2: Aerogel -->
+            <rect x="304" y="26" width="118" height="150" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.5"/>
+            <rect x="304" y="26" width="118" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
+            <text x="363" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>AEROGEL BLOCK</text>
+            <text x="363" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>气凝胶超隔热层</text>
+            <text x="363" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">极低导热系数</text>
+            <text x="363" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">阻断热量向邻芯传导</text>
+
+            <!-- Cell B: Protected -->
+            <rect x="448" y="32" width="124" height="138" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.4"/>
+            <text x="510" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>CELL B · SAFE</text>
+            <text x="510" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>相邻受保护模组</text>
+            <text x="510" y="116" text-anchor="middle" font-size="11" fill="var(--steel)">背温稳控安全阈值内</text>
+            <text x="510" y="136" text-anchor="middle" font-size="11" fill="var(--ink-muted)">阻断级联热蔓延</text>
+
+            <!-- AI Warning Box -->
+            <rect x="606" y="32" width="214" height="138" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.4"/>
+            <rect x="606" y="32" width="214" height="24" fill="var(--navy)" fill-opacity="0.12"/>
+            <text x="713" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>MULTI-MODAL AI</text>
+            <text x="713" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>热失控早期预警系统</text>
+            <text x="713" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">融合 电压 + dT/dt + 气体</text>
+            <text x="713" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">提前数分钟捕获微弱异常</text>
+            <text x="713" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>EARLY WARNING TERMINAL</text>
+
+            <line x1="148" y1="101" x2="172" y2="101" stroke="var(--burgundy)" stroke-width="1.6" marker-end="url(#arrB)"/>
+            <line x1="292" y1="101" x2="302" y2="101" stroke="var(--steel)" stroke-width="1.3"/>
+            <line x1="422" y1="101" x2="446" y2="101" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrO)"/>
+            <line x1="572" y1="101" x2="604" y2="101" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+          </svg>
+        `;
+      }
+
+      if (type === "smart-window") {
+        return `
+          <svg viewBox="0 0 840 202" role="img" aria-label="气候自适应气凝胶动态调光光伏窗机理图">
+            ${defs}
+            <!-- Glazing Stack -->
+            <rect x="20" y="28" width="94" height="146" fill="url(#patPV)" stroke="var(--navy)" stroke-width="1.3"/>
+            <text x="67" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--navy)" ${fMono}>PV LAYER</text>
+            <text x="67" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>半透明光伏</text>
+            <text x="67" y="114" text-anchor="middle" font-size="11" fill="var(--ink-muted)">立面发电</text>
+
+            <rect x="124" y="28" width="112" height="146" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.4"/>
+            <text x="180" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ochre)" ${fMono}>AEROGEL</text>
+            <text x="180" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>气凝胶绝热层</text>
+            <text x="180" y="114" text-anchor="middle" font-size="11" fill="var(--ink-muted)">超低 U 值保温</text>
+
+            <rect x="246" y="28" width="118" height="146" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.6"/>
+            <text x="305" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--steel)" ${fMono}>PDLC / EC</text>
+            <text x="305" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>动态调光膜层</text>
+            <text x="305" y="114" text-anchor="middle" font-size="11" fill="var(--steel)">透光/雾化瞬切</text>
+
+            <!-- Dual Season States -->
+            <rect x="406" y="24" width="186" height="68" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.2"/>
+            <text x="499" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--burgundy)" ${fSerif}>夏季强光：雾化遮阳态</text>
+            <text x="499" y="70" text-anchor="middle" font-size="11" fill="var(--ink-muted)">屏蔽太阳眩光 · 压低空调冷负荷</text>
+
+            <rect x="406" y="110" width="186" height="68" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.2"/>
+            <text x="499" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--navy)" ${fSerif}>冬季弱光：高透得热态</text>
+            <text x="499" y="156" text-anchor="middle" font-size="11" fill="var(--ink-muted)">引入自然采光 · 气凝胶锁住室暖</text>
+
+            <!-- AI Controller -->
+            <rect x="628" y="28" width="192" height="146" fill="var(--fig-box)" stroke="var(--navy)" stroke-width="1.4"/>
+            <rect x="628" y="28" width="192" height="24" fill="var(--navy)" fill-opacity="0.1"/>
+            <text x="724" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>AI LIGHT-HEAT MPC</text>
+            <text x="724" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>光热舒适度智控</text>
+            <text x="724" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">照度 + 辐照 + PMV 感知</text>
+            <text x="724" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">自动切换调光档位</text>
+            <text x="724" y="154" text-anchor="middle" font-size="10.5" fill="var(--steel)" ${fMono}>CLOSED-LOOP SAVINGS</text>
+
+            <path d="M 364 80 L 404 58" fill="none" stroke="var(--burgundy)" stroke-width="1.4" marker-end="url(#arrB)"/>
+            <path d="M 364 122 L 404 144" fill="none" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+            <line x1="592" y1="58" x2="626" y2="76" stroke="var(--navy)" stroke-width="1.3" marker-end="url(#arrN)"/>
+            <line x1="592" y1="144" x2="626" y2="126" stroke="var(--navy)" stroke-width="1.3" marker-end="url(#arrN)"/>
+          </svg>
+        `;
+      }
+
+      if (type === "fire-evac") {
+        return `
+          <svg viewBox="0 0 840 202" role="img" aria-label="AI毫秒级烟气推演与动态疏散诱导架构图">
+            ${defs}
+            <rect x="20" y="28" width="166" height="144" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.3"/>
+            <text x="103" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--burgundy)" ${fMono}>01 · IOT SENSING</text>
+            <text x="103" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>火场温烟传感网</text>
+            <text x="103" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">多节点实时采集温度</text>
+            <text x="103" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">精准定位起火走廊</text>
+            <text x="103" y="152" text-anchor="middle" font-size="10.5" fill="var(--burgundy)" ${fMono}>ESP32 MESH</text>
+
+            <rect x="218" y="28" width="194" height="144" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.5"/>
+            <text x="315" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>02 · AI SURROGATE</text>
+            <text x="315" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>烟气毫秒级代理推演</text>
+            <text x="315" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">FDS 离线仿真库训练</text>
+            <text x="315" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">小时级仿真 → 毫秒预测</text>
+            <text x="315" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>PREDICTED SMOKE FIELD</text>
+
+            <rect x="444" y="28" width="172" height="144" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.4"/>
+            <text x="530" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>03 · ROUTING</text>
+            <text x="530" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>动态安全路径规划</text>
+            <text x="530" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">改进 A* / Dijkstra 算法</text>
+            <text x="530" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">自动屏蔽烟气封锁通道</text>
+            <text x="530" y="152" text-anchor="middle" font-size="10.5" fill="var(--steel)" ${fMono}>SAFE PATH MATRIX</text>
+
+            <rect x="648" y="28" width="172" height="144" fill="var(--fig-box)" stroke="var(--steel)" stroke-width="1.6"/>
+            <text x="734" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>04 · ACTUATION</text>
+            <text x="734" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>智能变向诱导灯牌</text>
+            <text x="734" y="110" text-anchor="middle" font-size="11" fill="var(--ink-muted)">双向 LED 实时翻转箭头</text>
+            <text x="734" y="128" text-anchor="middle" font-size="11" fill="var(--burgundy)">危险口自动切红叉禁行</text>
+            <text x="734" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>LIVE SANDTABLE DEMO</text>
+
+            <line x1="186" y1="100" x2="216" y2="100" stroke="var(--burgundy)" stroke-width="1.4" marker-end="url(#arrB)"/>
+            <line x1="412" y1="100" x2="442" y2="100" stroke="var(--navy)" stroke-width="1.4" marker-end="url(#arrN)"/>
+            <line x1="616" y1="100" x2="646" y2="100" stroke="var(--steel)" stroke-width="1.5" marker-end="url(#arrS)"/>
+          </svg>
+        `;
+      }
+
+      /* fire-gear */
+      return `
+        <svg viewBox="0 0 840 202" role="img" aria-label="气凝胶轻质热障与单兵热蓄积AI预警原理图">
+          ${defs}
+          <rect x="20" y="30" width="110" height="142" fill="var(--burgundy-soft)" stroke="var(--burgundy)" stroke-width="1.4"/>
+          <text x="75" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="var(--burgundy)" ${fMono}>FIRE RADIATION</text>
+          <text x="75" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>火场高热辐射</text>
+          <text x="75" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">持续热流冲击</text>
+
+          <rect x="148" y="26" width="142" height="150" fill="url(#patAerogel)" stroke="var(--ochre)" stroke-width="1.5"/>
+          <rect x="148" y="26" width="142" height="24" fill="var(--ochre)" fill-opacity="0.12"/>
+          <text x="219" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ochre)" ${fMono}>AEROGEL LINER</text>
+          <text x="219" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>柔性疏水气凝胶衬层</text>
+          <text x="219" y="112" text-anchor="middle" font-size="11" fill="var(--ink-muted)">超轻薄柔性阻热</text>
+          <text x="219" y="130" text-anchor="middle" font-size="11" fill="var(--ink-muted)">防掉粉透气膜封装</text>
+
+          <rect x="312" y="26" width="212" height="150" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.5"/>
+          <rect x="312" y="26" width="212" height="24" fill="var(--steel)" fill-opacity="0.12"/>
+          <text x="418" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--steel)" ${fMono}>WEARABLE EDGE NODE</text>
+          <text x="418" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)" ${fSerif}>多参数生命体征与热流采集</text>
+          <text x="418" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">内外双侧温度 · 心率血氧 · 六轴跌倒</text>
+          <line x1="330" y1="120" x2="506" y2="120" stroke="var(--rule-mid)" stroke-width="0.9"/>
+          <text x="418" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--steel)" ${fSerif}>皮肤烧伤积分实时推演</text>
+
+          <rect x="558" y="26" width="262" height="150" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="1.4"/>
+          <rect x="558" y="26" width="262" height="24" fill="var(--navy)" fill-opacity="0.12"/>
+          <text x="689" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--navy)" ${fMono}>ACTIVE RESCUE ALERT</text>
+          <text x="689" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink-primary)" ${fSerif}>安全撤离倒计时 &amp; 指挥端联动</text>
+          <text x="689" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 本地强震动提前提醒撤离</text>
+          <text x="689" y="128" text-anchor="middle" font-size="11" fill="var(--ink-muted)">· 无线回传热应激等级与跌倒告警</text>
+          <text x="689" y="152" text-anchor="middle" font-size="10.5" fill="var(--navy)" ${fMono}>PRE-BURN PROTECTION SYSTEM</text>
+
+          <line x1="130" y1="101" x2="146" y2="101" stroke="var(--burgundy)" stroke-width="1.5" marker-end="url(#arrB)"/>
+          <line x1="290" y1="101" x2="310" y2="101" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrO)"/>
+          <line x1="524" y1="101" x2="556" y2="101" stroke="var(--navy)" stroke-width="1.5" marker-end="url(#arrN)"/>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       State & Local Persistence
+       ========================================================================== */
+    const STORE_KEY = "challenge_cup_curated_v5";
+    const stored = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+
+    const state = {
+      index: 0,
+      figMode: "3d", // "3d" | "schematic" | "both"
+      onlyMarked: false,
+      marks: stored.marks || {},
+      memos: stored.memos || {}
+    };
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        marks: state.marks,
+        memos: state.memos
+      }));
+      const count = PROPOSALS.filter(p => (state.marks[p.id] || []).length > 0).length;
+      document.getElementById("markedCount").textContent = count;
+    }
+
+    function getMarks(id) {
+      return state.marks[id] || [];
+    }
+
+    function toggleMark(id, key) {
+      const set = new Set(getMarks(id));
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      state.marks[id] = [...set];
+      saveState();
+      renderTOC();
+      renderManuscript(false);
+    }
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* ==========================================================================
+       Render Left TOC (With 2 Clean Academic Section Dividers)
+       ========================================================================== */
+    function renderTOC() {
+      const list = document.getElementById("tocList");
+      let lastGroup = "";
+      let html = "";
+
+      PROPOSALS.forEach((p, i) => {
+        if (p.group !== lastGroup) {
+          html += `<div class="toc-group-label">${p.groupTitle}</div>`;
+          lastGroup = p.group;
+        }
+        const active = i === state.index;
+        const marks = getMarks(p.id);
+        const sqs = marks.map(k => {
+          const m = MEMBERS.find(x => x.key === k);
+          return m ? `<span class="toc-mark-sq" style="background:${m.color}" title="${m.label} 已勾选"></span>` : "";
+        }).join("");
+
+        html += `
+          <button class="toc-item ${active ? "active" : ""}" data-idx="${i}">
+            <span class="toc-num">${p.id}</span>
+            <div class="toc-meta">
+              <div class="toc-name-line">
+                <span class="toc-name">${p.codename}</span>
+                <span class="toc-marks">${sqs}</span>
+              </div>
+              <div class="toc-brief">${p.shortDesc}</div>
+            </div>
+          </button>
+        `;
+      });
+
+      list.innerHTML = html;
+      list.querySelectorAll(".toc-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.index = Number(btn.dataset.idx);
+          renderTOC();
+          renderManuscript(true);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       Render Main Academic Brief
+       ========================================================================== */
+    function renderManuscript(animate = true) {
+      const p = PROPOSALS[state.index];
+      const marks = getMarks(p.id);
+      const memo = state.memos[p.id] || "";
+      const el = document.getElementById("manuscript");
+
+      if (animate) {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+      }
+
+      el.innerHTML = `
+        <header class="ms-head">
+          <div class="ms-kicker-row">
+            <div class="ms-meta-tags">
+              <span class="meta-code">PROPOSAL ${p.id}</span>
+              <span class="meta-sep">|</span>
+              <span>${p.domain}</span>
+              <span class="meta-sep">|</span>
+              <span>${p.track}</span>
+            </div>
+            <div class="pager">
+              <span class="pager-count">${state.index + 1} / ${PROPOSALS.length}</span>
+              <button class="pager-btn" id="prevBtn" title="上一项 (←)" aria-label="上一项">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="pager-btn" id="nextBtn" title="下一项 (→)" aria-label="下一项">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <h1 class="ms-title">${p.title}</h1>
+          <div class="ms-codename-line">方案简称：<strong>${p.codename}</strong> &nbsp;·&nbsp; ${p.shortDesc}</div>
+
+          <div class="plain-talk-box">
+            <div class="plain-talk-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              通俗概览 · 核心定位
+            </div>
+            <div class="plain-talk-body">${p.plainHero}</div>
+          </div>
+        </header>
+
+        <div class="ms-body">
+          <section>
+            <div class="figure-frame">
+              <div class="fig-toolbar">
+                <div class="fig-tabs" role="tablist" aria-label="图示切换">
+                  <button class="fig-tab ${state.figMode === "3d" ? "active" : ""}" data-fig="3d">图 1A · 三维实物渲染</button>
+                  <button class="fig-tab ${state.figMode === "schematic" ? "active" : ""}" data-fig="schematic">图 1B · 工程机理框图</button>
+                  <button class="fig-tab ${state.figMode === "both" ? "active" : ""}" data-fig="both">双图对照</button>
+                </div>
+                <span class="fig-zoom-hint">${state.figMode === "schematic" ? "矢量剖面结构示意" : "点击三维渲染图可放大全屏查看"}</span>
+              </div>
+              ${renderFigureContent(p)}
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <span class="sec-num">一、</span>
+              <h2 class="sec-name">研究背景与待解决的工程问题</h2>
+              <span class="sec-sub">学术立意 × 通俗拆解</span>
+            </div>
+            <div class="dual-col">
+              <div>
+                <span class="sub-tag">正式学术表述</span>
+                <p class="academic-p">${p.academicPain}</p>
+              </div>
+              <div>
+                <span class="sub-tag plain">通俗解读</span>
+                <p class="academic-p">${p.plainPain}</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <span class="sec-num">二、</span>
+              <h2 class="sec-name">拟研发实物载体与软件模块</h2>
+              <span class="sec-sub">学术构成与落地思路对照</span>
+            </div>
+            <div class="module-list">
+              ${p.deliverables.map((d, idx) => `
+                <div class="module-row">
+                  <div class="mod-left">
+                    <span class="mod-idx">MODULE 0${idx + 1}</span>
+                    ${d.name}
+                  </div>
+                  <div>
+                    <div class="mod-academic">${d.academic}</div>
+                    <div class="mod-plain"><strong>落地思路：</strong>${d.plain}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <span class="sec-num">三、</span>
+              <h2 class="sec-name">答辩演示构想与实操可行性分析</h2>
+              <span class="sec-sub">客观评估工作量与实施边界</span>
+            </div>
+            <div class="honest-grid">
+              <div class="honest-box">
+                <h4>答辩现场展示构想（Demo 画面）</h4>
+                <p>${p.demo}</p>
+              </div>
+              <div class="honest-box plain-note">
+                <h4>实操评估（落地优势与主要难点）</h4>
+                <p>${p.realityCheck}</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <span class="sec-num">四、</span>
+              <h2 class="sec-name">团队成员协同分工方案</h2>
+              <span class="sec-sub">四人模块职责划分</span>
+            </div>
+            <table class="roles-table">
+              <thead>
+                <tr>
+                  <th style="width:24%">分工模块</th>
+                  <th>拟承担核心研究与制作任务</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${p.roles.map(r => `
+                  <tr>
+                    <td class="role-tag">${r.who}</td>
+                    <td>${r.duty}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <footer class="record-bar">
+          <div class="record-votes">
+            <span class="record-label">讨论勾选：</span>
+            ${MEMBERS.map(m => {
+              const checked = marks.includes(m.key);
+              return `
+                <button class="chk-btn ${checked ? "checked" : ""}" data-member="${m.key}">
+                  <span class="chk-box">${checked ? "✓" : ""}</span>
+                  ${m.label}
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <div class="memo-box">
+            <input class="memo-input" id="memoInput" type="text" placeholder="填写小组讨论纪要备注（本地自动保存）" value="${esc(memo)}" />
+          </div>
+        </footer>
+      `;
+
+      document.getElementById("prevBtn").addEventListener("click", () => move(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => move(1));
+
+      el.querySelectorAll(".fig-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.figMode = tab.dataset.fig;
+          renderManuscript(false);
+        });
+      });
+
+      const renderStage = el.querySelector(".fig-render-stage");
+      if (renderStage) {
+        renderStage.addEventListener("click", () => openLightbox(p.id));
+      }
+
+      el.querySelectorAll(".chk-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleMark(p.id, btn.dataset.member));
+      });
+
+      document.getElementById("memoInput").addEventListener("input", (e) => {
+        state.memos[p.id] = e.target.value;
+        saveState();
+      });
+    }
+
+    function renderFigureContent(p) {
+      const rm = RENDER_META[p.id];
+      const imgSrc = RENDERS[p.id] || "";
+      const block3D = `
+        <div class="fig-render-stage" title="点击放大全屏预览">
+          <img class="fig-render-img" src="${imgSrc}" alt="${rm.caption}" />
+        </div>
+        <div class="fig-legend">
+          ${rm.legend.map((item, i) => `
+            <div class="fig-legend-item">
+              <span class="fig-legend-idx">0${i + 1}</span>
+              <span>${item}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="fig-caption"><strong>${rm.caption.split("  ")[0]}</strong>&nbsp;&nbsp;${rm.caption.split("  ")[1] || ""}</div>
+      `;
+      const schemCap = p.figCaption.replace("图 1", "图 1B");
+      const blockSchem = `
+        <div class="fig-svg-box">${renderTechnicalFigure(p.diagram)}</div>
+        <div class="fig-caption"><strong>${schemCap.split("  ")[0]}</strong>&nbsp;&nbsp;${schemCap.split("  ")[1] || ""}</div>
+      `;
+
+      if (state.figMode === "3d") return block3D;
+      if (state.figMode === "schematic") return blockSchem;
+      return `
+        <div class="fig-both-stack">
+          <div>${block3D}</div>
+          <div class="fig-sub-divider">SCHEMATIC ARCHITECTURE · 系统工作原理对照</div>
+          <div>${blockSchem}</div>
+        </div>
+      `;
+    }
+
+    /* Fullscreen 3D Lightbox */
+    const lightboxModal = document.getElementById("lightboxModal");
+    function openLightbox(id) {
+      document.getElementById("lightboxImg").src = RENDERS[id] || "";
+      document.getElementById("lightboxCap").textContent = RENDER_META[id].caption;
+      lightboxModal.classList.add("open");
+      lightboxModal.setAttribute("aria-hidden", "false");
+    }
+    function closeLightbox() {
+      lightboxModal.classList.remove("open");
+      lightboxModal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    function move(delta) {
+      state.index = (state.index + delta + PROPOSALS.length) % PROPOSALS.length;
+      renderTOC();
+      renderManuscript(true);
+    }
+
+    /* ==========================================================================
+       Formal Three-Line Comparison Modal
+       ========================================================================== */
+    const matrixModal = document.getElementById("matrixModal");
+
+    function renderMatrix() {
+      const body = document.getElementById("matrixBody");
+      const list = state.onlyMarked
+        ? PROPOSALS.filter(p => getMarks(p.id).length > 0)
+        : PROPOSALS;
+
+      if (list.length === 0) {
+        body.innerHTML = `<div class="empty-tip">尚未勾选任何候选方案。可在各方案页底栏勾选成员意向，或切换至「全部 8 项」浏览完整对照表。</div>`;
+        return;
+      }
+
+      body.innerHTML = `
+        <table class="acad-table">
+          <thead>
+            <tr>
+              <th style="width:22%">候选选题（点击跳转）</th>
+              <th style="width:12%">技术路线</th>
+              <th style="width:17%">通俗定位</th>
+              <th style="width:16%">核心实物与软件</th>
+              <th style="width:17%">硬件起步基础</th>
+              <th style="width:16%">计算机/AI角色与勾选</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(p => {
+              const idx = PROPOSALS.findIndex(x => x.id === p.id);
+              const marks = getMarks(p.id);
+              const memo = state.memos[p.id];
+              const markText = marks.length
+                ? marks.map(k => MEMBERS.find(m => m.key === k)?.label).join(" / ")
+                : "未勾选";
+              return `
+                <tr data-idx="${idx}">
+                  <td>
+                    <span class="t-code">PROPOSAL ${p.id} · ${p.codename}</span>
+                    <div class="t-name">${p.title}</div>
+                    <img class="t-thumb" src="${RENDERS[p.id] || ""}" alt="${p.codename} 三维概念图" />
+                  </td>
+                  <td style="font-weight:600;color:var(--navy);">${p.table.trackType}</td>
+                  <td>${p.table.plainOne}</td>
+                  <td>${p.table.deliverable}</td>
+                  <td>${p.table.hardwareBase}</td>
+                  <td>
+                    <div>${p.table.cs}</div>
+                    <div style="margin-top:6px;font-size:11.5px;color:var(--navy);font-weight:600;">勾选：${markText}</div>
+                    ${memo ? `<div class="t-memo">备注：${esc(memo)}</div>` : ""}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      body.querySelectorAll("tbody tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          state.index = Number(tr.dataset.idx);
+          closeMatrix();
+          renderTOC();
+          renderManuscript(true);
+        });
+      });
+    }
+
+    function openMatrix() {
+      renderMatrix();
+      matrixModal.classList.add("open");
+      matrixModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeMatrix() {
+      matrixModal.classList.remove("open");
+      matrixModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openMatrixBtn").addEventListener("click", openMatrix);
+    document.getElementById("closeMatrixBtn").addEventListener("click", closeMatrix);
+    matrixModal.addEventListener("click", (e) => {
+      if (e.target === matrixModal) closeMatrix();
+    });
+
+    const mfAll = document.getElementById("mfAll");
+    const mfMarked = document.getElementById("mfMarked");
+    mfAll.addEventListener("click", () => {
+      state.onlyMarked = false;
+      mfAll.classList.add("active");
+      mfMarked.classList.remove("active");
+      renderMatrix();
+    });
+    mfMarked.addEventListener("click", () => {
+      state.onlyMarked = true;
+      mfMarked.classList.add("active");
+      mfAll.classList.remove("active");
+      renderMatrix();
+    });
+
+    /* Keyboard Navigation & Theme Toggle */
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "Escape" && lightboxModal.classList.contains("open")) {
+        closeLightbox();
+        return;
+      }
+      if (e.key === "Escape" && matrixModal.classList.contains("open")) {
+        closeMatrix();
+        return;
+      }
+      if (matrixModal.classList.contains("open") || lightboxModal.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowRight") move(1);
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    const themeSvg = document.getElementById("themeSvg");
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("challenge_cup_theme_v5", theme);
+      themeSvg.innerHTML = theme === "dark"
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+    setTheme(localStorage.getItem("challenge_cup_theme_v5") || "light");
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+
+    /* Init */
+    saveState();
+    renderTOC();
+    renderManuscript(false);
+  </script>
+</body>
+</html>
